@@ -1,0 +1,970 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "meiui",
+  "homepage": "https://meiui.jshmlnd.dev",
+  "items": [
+    {
+      "name": "search-dock",
+      "type": "registry:component",
+      "title": "Search Dock",
+      "description": "Search bar with a command-style modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react",
+        "cmdk"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/search-dock/search-dock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "Gradient stat card with count-up value and a fanning stack.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/stat-card/stat-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/stat-card/stat-card-presets.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/stat-card/card-glow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-card",
+      "type": "registry:component",
+      "title": "Pricing Card",
+      "description": "Pricing card with a monthly/yearly toggle and animated price.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/pricing-card/pricing-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/stat-card/card-glow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Animated stack of dismissible notification cards.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/notification-stack/notification-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cookie-consent",
+      "type": "registry:component",
+      "title": "Cookie Consent",
+      "description": "Cookie consent card that morphs into a pill.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/cookie-consent/cookie-consent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "payment-confirm",
+      "type": "registry:component",
+      "title": "Payment Confirm",
+      "description": "Payment confirmation card with pending, sent and failed states, in three looks: plain, a rainbow wave, or a credits top-up with a green burst.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/payment-confirm/payment-confirm.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/payment-confirm/payment-wave.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "github-star-button",
+      "type": "registry:component",
+      "title": "GitHub Star Button",
+      "description": "Star button with a pop, ring burst and rolling digit counter.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/github-star-button/github-star-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "celebrate-button",
+      "type": "registry:component",
+      "title": "Celebrate Button",
+      "description": "Button that bursts into confetti and a check mark on click.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/celebrate-button/celebrate-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/celebrate-button/confetti.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:component",
+      "title": "File Dropzone",
+      "description": "Drag-and-drop upload zone with validation and a selected-files list.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/file-dropzone/file-dropzone.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/file-dropzone/file-utils.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "invite-form",
+      "type": "registry:component",
+      "title": "Invite Form",
+      "description": "Invite card with email validation, an animated role menu and an access tooltip.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/invite-form/invite-form.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-accordion",
+      "type": "registry:component",
+      "title": "FAQ Accordion",
+      "description": "Single-open accordion of rounded cards with a plus/minus toggle and animated height.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/faq-accordion/faq-accordion.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "Colour picker with saturation area, hue and opacity sliders, format switching, recent colours and swatches.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/color-picker/color-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/color-picker/color.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/scrub-slider/scrub-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-calendar",
+      "type": "registry:component",
+      "title": "Media Calendar",
+      "description": "Month calendar with artwork thumbnails that morph into a detail card with replace and remove actions.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/media-calendar/media-calendar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gooey-pill",
+      "type": "registry:component",
+      "title": "Gooey Pill",
+      "description": "Pill nav with one stretchy blob that overshoots on a spring.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/gooey-pill/gooey-pill.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "highlight-text",
+      "type": "registry:component",
+      "title": "Highlight Text",
+      "description": "Paragraph whose key phrases get a staggered marker sweep when scrolled into view.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/highlight-text/highlight-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "notify-button",
+      "type": "registry:component",
+      "title": "Notify Button",
+      "description": "Subscribe toggle with a ringing bell, popping badge and rolling label.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/notify-button/notify-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "command-status",
+      "type": "registry:component",
+      "title": "Command Status",
+      "description": "Terminal command pill with a live timer and a drawn check or cross.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/command-status/command-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "code-input",
+      "type": "registry:component",
+      "title": "Code Input",
+      "description": "One-time-code field of digit boxes with blinking caret, pop-in digits and invalid shake.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/code-input/code-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scrub-slider",
+      "type": "registry:component",
+      "title": "Scrub Slider",
+      "description": "Drag-to-scrub value pill with spring fill and a change bubble.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/scrub-slider/scrub-slider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide to Confirm",
+      "description": "Drag-to-confirm thumb with pending and success states.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/slide-to-confirm/slide-to-confirm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "task-checkbox",
+      "type": "registry:component",
+      "title": "Task Checkbox",
+      "description": "Todo, done and cancelled task checkbox with a drawn check and strike-through.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/task-checkbox/task-checkbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "swipe-list",
+      "type": "registry:component",
+      "title": "Swipe List",
+      "description": "Rows that swipe left to reveal Archive and Delete actions, with keyboard support.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/swipe-list/swipe-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "logo-marquee",
+      "type": "registry:component",
+      "title": "Logo Marquee",
+      "description": "An endless row of logos from image files, icon libraries or SVG components.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/logo-marquee/logo-marquee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ghost-type",
+      "type": "registry:component",
+      "title": "Ghost Type",
+      "description": "A headline that types itself and accepts AI-style ghost completions.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/ghost-type/ghost-type.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dither-wave",
+      "type": "registry:component",
+      "title": "Dither Wave",
+      "description": "Flowing waves drawn in a retro ordered dither, behind your content.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/dither-wave/dither-wave.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ascii-waves",
+      "type": "registry:component",
+      "title": "Ascii Waves",
+      "description": "A background of waves made of ASCII characters.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/ascii-waves/ascii-waves.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shader-gradient",
+      "type": "registry:component",
+      "title": "Shader Gradient",
+      "description": "Smooth, flowing gradients: pools of color that drift and melt into each other.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/shader-gradient/shader-gradient.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "shader-ray",
+      "type": "registry:component",
+      "title": "Shader Ray",
+      "description": "Smooth, flowing rays of colored light that fan out from the top edge.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/shader-ray/shader-ray.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Fourteen buttons in one: plain styles, actions with progress, toggles, a stepper, sign in / sign up and a menu.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/button/button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:component",
+      "title": "Dropdown",
+      "description": "Five animated dropdowns in one: a select, a form field, a split button, an activity card and a gooey select.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/dropdown/dropdown.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:component",
+      "title": "Navigation Menu",
+      "description": "Site or app navigation as a collapsible sidebar, a responsive navbar, a mega menu or a magnifying dock, with optional icons and submenus.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/navigation-menu/navigation-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:component",
+      "title": "Footer",
+      "description": "A page footer in five layouts: link columns, a single row, centered, with a newsletter form, or over a giant wordmark.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/footer/footer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "Animated toasts you call from anywhere: one that asks to accept or decline, one that follows a promise, one that counts down, and one that stays until closed.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/toast/toast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "floating-label-input",
+      "type": "registry:component",
+      "title": "Floating Label Input",
+      "description": "Text field or dropdown whose label springs up out of the way, with an error line that slides open.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/floating-label-input/floating-label-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "animated-checkbox",
+      "type": "registry:component",
+      "title": "Animated Checkbox",
+      "description": "Form checkbox that squishes when pressed, fills with a spring and draws its check mark, with a partly selected state.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/animated-checkbox/animated-checkbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gooey-autofill",
+      "type": "registry:component",
+      "title": "Gooey Autofill",
+      "description": "Text field whose own suggestions drip out of it like liquid, in place of the browser's autofill popup.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/gooey-autofill/gooey-autofill.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "neurolink",
+      "type": "registry:component",
+      "title": "Neurolink",
+      "description": "Background of drifting nodes that link up, pass signals along and connect to the pointer.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/neurolink/neurolink.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vertical-accordion",
+      "type": "registry:component",
+      "title": "Vertical Accordion",
+      "description": "Upright image panels with sideways titles that spring open on hover to fill with their image.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/vertical-accordion/vertical-accordion.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hero-dithering",
+      "type": "registry:component",
+      "title": "Hero Dithering",
+      "description": "Hero section over a slowly flowing gradient drawn in retro dithered dots, with six color variants.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/hero-dithering/hero-dithering.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/hero-dithering/hero-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vortex",
+      "type": "registry:component",
+      "title": "Vortex",
+      "description": "Hero section with its text beside a turning vortex of dithered dots, in seven color variants.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/vortex/vortex.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/hero-dithering/hero-parts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cta-button",
+      "type": "registry:component",
+      "title": "CTA Button",
+      "description": "Call-to-action button with a light running around its edge and an arrow badge that floods it on hover, in seven themes.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/cta-button/cta-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-cards",
+      "type": "registry:component",
+      "title": "Feature Cards",
+      "description": "Grid of feature cards that rises into view and reacts to the pointer, in four styles and seven themes.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/feature-cards/feature-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scrollbar",
+      "type": "registry:component",
+      "title": "Scrollbar",
+      "description": "Animated scrollbar that replaces the browser's own, in a box or on the whole page, in four styles and seven themes.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/scrollbar/scrollbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "Animated tooltips in five variations: plain, rich, keyboard shortcut, cursor and gooey.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/tooltip/tooltip.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "A row of options to pick one or several from, in five animated variations: pill, gooey, underline, keycaps and expanding icons.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/toggle-group/toggle-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "search",
+      "type": "registry:component",
+      "title": "Search",
+      "description": "An animated search field in five variations: plain, morphing, gooey, typewriter and a panel of suggestions.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/search/search.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:component",
+      "title": "Rich Text Editor",
+      "description": "A text editor with animated tools in four variations: toolbar, bubble, dock and slash menu.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/rich-text-editor/rich-text-editor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "loading-skeleton",
+      "type": "registry:component",
+      "title": "Loading Skeleton",
+      "description": "Animated placeholders in six layouts and four animations that adapt to the room they get and dissolve into your content.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/loading-skeleton/loading-skeleton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
