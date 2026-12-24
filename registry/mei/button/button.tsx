@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { DropdownMenu } from "radix-ui";
 import { Check, LoaderCircle, Minus, Pin, Plus, Save, Send, Star, ThumbsDown, ThumbsUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 
 type Common = {
   size?: "sm" | "md" | "lg";
@@ -18,7 +19,14 @@ type Common = {
 // motion redefines the drag and animation handlers with its own types
 type Native = Omit<React.ComponentProps<"button">, keyof Common | "onClick" | "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "style">;
 
-type PlainProps = Common & Native & { variant?: "primary" | "secondary" | "outline" | "ghost"; onClick?: React.MouseEventHandler<HTMLButtonElement> };
+type PlainVariant = "primary" | "secondary" | "outline" | "ghost";
+type PlainProps = Common & Native & { variant?: PlainVariant; href?: undefined; onClick?: React.MouseEventHandler<HTMLButtonElement> };
+type LinkProps = Common & Omit<React.ComponentProps<"a">, keyof Common | "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart" | "style"> & {
+  variant?: PlainVariant;
+  /** Makes it a link that looks like a button. */
+  href: string;
+  disabled?: undefined;
+};
 type ActionProps = Common & Native & {
   variant: "save" | "delete" | "download" | "send";
   /** Return a promise to show a spinner until it settles. If it rejects, the button goes back to its first state. */
@@ -62,7 +70,7 @@ type LikeProps = Common & {
 export type ButtonMenuItem = { label: string; icon?: React.ReactNode; onSelect?: () => void; destructive?: boolean };
 type MoreProps = Common & { variant: "more"; items: ButtonMenuItem[]; /** Accessible name. */ label?: string };
 
-export type ButtonProps = PlainProps | ActionProps | ToggleProps | AuthProps | StepperProps | LikeProps | MoreProps;
+export type ButtonProps = PlainProps | LinkProps | ActionProps | ToggleProps | AuthProps | StepperProps | LikeProps | MoreProps;
 export type ButtonVariant = NonNullable<ButtonProps["variant"]>;
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 28 };
@@ -134,9 +142,10 @@ function RollNumber({ value }: { value: number }) {
   return <Roll text={value.toLocaleString("en-US")} dir={last.dir} />;
 }
 
-function PlainButton({ variant = "primary", size = "md", radius = 12, color, className, ...props }: PlainProps) {
+function PlainButton({ variant = "primary", size = "md", radius = 12, color, className, ...props }: PlainProps | LinkProps) {
   const reduce = useReducedMotion();
-  return <motion.button type="button" whileTap={reduce ? undefined : { scale: 0.96 }} style={look(radius, color)} className={cn(base, sizes[size], skins[variant], className)} {...props} />;
+  const shared = { whileTap: reduce ? undefined : { scale: 0.96 }, style: look(radius, color), className: cn(base, sizes[size], skins[variant], className) };
+  return props.href !== undefined ? <motion.a {...shared} {...props} /> : <motion.button type="button" {...shared} {...props} />;
 }
 
 const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" } as const;

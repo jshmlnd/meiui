@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { animate, AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { animate, AnimatePresence, motion } from "motion/react";
 import { Check, Coins, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 import { measureWave, PaymentWave, type WaveKind } from "./payment-wave";
+import { tint } from "@/registry/mei/tint/tint";
 
 export type PaymentDetail = { label: string; value: string; doneLabel?: string; doneValue?: string };
 
@@ -19,6 +21,8 @@ type Common = {
   retryLabel?: string;
   /** Shown after a failure; in `card` and `wave` the recipient's name follows it. */
   failedText?: string;
+  /** Any CSS color for the button. Its label turns black or white to suit. */
+  color?: string;
   className?: string;
 };
 
@@ -115,12 +119,13 @@ function FailedBadge() {
   );
 }
 
-function PlainCard({ recipient, avatarSrc, amount, currency = "USD", details, onConfirm, onDone, confirmLabel = "Confirm", doneLabel = "Done", retryLabel = "Try again", failedText = "Couldn't send to", className }: TransferProps) {
+function PlainCard({ recipient, avatarSrc, amount, currency = "USD", details, onConfirm, onDone, confirmLabel = "Confirm", doneLabel = "Done", retryLabel = "Try again", failedText = "Couldn't send to", color, className }: TransferProps) {
   const reduce = useReducedMotion();
   const { success, pending, failed, confirm, buttonRef } = usePayment(onConfirm);
 
   return (
     <div
+      style={tint(color)}
       className={cn(
         "w-full max-w-xs rounded-3xl border border-border bg-card bg-linear-to-br from-primary/10 via-transparent to-transparent p-4 text-card-foreground",
         className,
@@ -224,7 +229,7 @@ const waves: Record<WaveKind, { fringe: [string, string]; /** Seconds until the 
 };
 
 /** The card that `wave` and `credits` share: a header, a panel and a button, swept by one wave on success. */
-function WaveCard({ kind, icon, header, panel, announce, failedText, onDone, payment, labels, className }: {
+function WaveCard({ kind, icon, header, panel, announce, failedText, onDone, payment, labels, color, className }: {
   kind: WaveKind;
   icon: React.ReactNode;
   header: React.ReactNode;
@@ -235,6 +240,7 @@ function WaveCard({ kind, icon, header, panel, announce, failedText, onDone, pay
   onDone?: () => void;
   payment: ReturnType<typeof usePayment>;
   labels: Record<"idle" | "pending" | "done" | "retry", string>;
+  color?: string;
   className?: string;
 }) {
   const { success, pending, failed, confirm, buttonRef } = payment;
@@ -252,7 +258,7 @@ function WaveCard({ kind, icon, header, panel, announce, failedText, onDone, pay
   const label = done ? labels.done : pending ? labels.pending : failed ? labels.retry : labels.idle;
   return (
     <Sweep value={sweep}>
-      <div ref={card} className={cn("relative w-full max-w-xs overflow-hidden rounded-[2rem] border border-border bg-card p-4 text-card-foreground shadow-sm", className)}>
+      <div ref={card} style={tint(color)} className={cn("relative w-full max-w-xs overflow-hidden rounded-[2rem] border border-border bg-card p-4 text-card-foreground shadow-sm", className)}>
         {/* the content leans toward the wave as it gathers, then lets go */}
         <motion.div animate={success && !reduce ? { y: [0, lean, 0], scaleX: [1, 0.97, 1] } : {}} transition={{ duration: 0.7, times: [0, 0.35, 1], ease: "easeInOut" }}>
           <div className="flex flex-col items-center pt-2 text-center">
@@ -293,11 +299,12 @@ function WaveCard({ kind, icon, header, panel, announce, failedText, onDone, pay
   );
 }
 
-function TransferCard({ recipient, avatarSrc, amount, currency = "USD", details, onConfirm, onDone, confirmLabel = "Confirm", doneLabel = "Done", retryLabel = "Try again", failedText = "Couldn't send to", className }: TransferProps) {
+function TransferCard({ recipient, avatarSrc, amount, currency = "USD", details, onConfirm, onDone, confirmLabel = "Confirm", doneLabel = "Done", retryLabel = "Try again", failedText = "Couldn't send to", color, className }: TransferProps) {
   const payment = usePayment(onConfirm);
   const name = <span className="font-medium text-foreground">{recipient}</span>;
   return (
     <WaveCard
+      color={color}
       kind="rainbow"
       payment={payment}
       icon={<Avatar recipient={recipient} src={avatarSrc} />}
@@ -326,12 +333,13 @@ function TransferCard({ recipient, avatarSrc, amount, currency = "USD", details,
   );
 }
 
-function CreditsCard({ balance, amount, currency = "USD", perks = [], title = "Add credits", doneTitle = "Credits added", icon = <Coins />, onConfirm, onDone, confirmLabel, pendingLabel = "Processing...", doneLabel = "Done", retryLabel = "Try again", failedText = "Payment didn't go through", className }: CreditsProps) {
+function CreditsCard({ balance, amount, currency = "USD", perks = [], title = "Add credits", doneTitle = "Credits added", icon = <Coins />, onConfirm, onDone, confirmLabel, pendingLabel = "Processing...", doneLabel = "Done", retryLabel = "Try again", failedText = "Payment didn't go through", color, className }: CreditsProps) {
   const reduce = useReducedMotion();
   const payment = usePayment(onConfirm);
   const total = money(balance + amount, currency);
   return (
     <WaveCard
+      color={color}
       kind="green"
       payment={payment}
       icon={<span className="flex size-full items-center justify-center rounded-full bg-muted text-muted-foreground [&_svg]:size-5" aria-hidden>{icon}</span>}

@@ -1,11 +1,11 @@
 "use client";
 
-import { dither, HeroText, type HeroTextProps } from "@/registry/mei/hero-dithering/hero-parts";
+import { dither, HeroText, type HeroTextProps } from "@/registry/mei/dithering/hero-parts";
 import { ShaderCanvas } from "@/registry/mei/shader-gradient/shader-canvas";
 import { cn } from "@/lib/utils";
 
 /** Each runs from the middle of the vortex to its rim. */
-const gradients = {
+export const vortexColors = {
   blue: ["#00B3FF"],
   aurora: ["#8B7CFF", "#22C7B8", "#8CFFC9"],
   sunset: ["#C026A8", "#FF5C6C", "#FFC24D"],
@@ -15,7 +15,7 @@ const gradients = {
   mono: ["#6E6E76", "#FFFFFF"],
 };
 
-export type VortexVariant = keyof typeof gradients;
+export type VortexVariant = keyof typeof vortexColors;
 
 export type VortexProps = HeroTextProps & {
   variant?: VortexVariant;
@@ -47,7 +47,7 @@ vec3 shade(vec2 px) {
 }`;
 
 /** A hero section with its text beside a turning vortex of dithered dots. */
-export function Vortex({ variant = "blue", colors = gradients[variant], size = 100, pixelSize = 2, speed, className, ...text }: VortexProps) {
+export function Vortex({ variant = "blue", colors = vortexColors[variant], size = 100, pixelSize = 2, speed, className, ...text }: VortexProps) {
   return (
     <div style={{ background: ground }} className={cn("@container grid w-full items-center text-white", className)}>
       <div style={{ "--share": `${Math.max(1, size / 100)}fr` } as React.CSSProperties} className="grid items-center gap-10 px-6 py-10 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,var(--share))] @4xl:px-11">

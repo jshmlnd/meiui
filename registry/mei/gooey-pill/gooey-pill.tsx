@@ -3,6 +3,7 @@
 import * as React from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
+import { tint } from "@/registry/mei/tint/tint";
 
 export type GooeyPillItem = { label: string; href: string };
 
@@ -12,6 +13,14 @@ const DAMPING = 22;
 const trailing = { stiffness: STIFFNESS * 0.38, damping: DAMPING * 0.75 };
 const ARRIVE = 0.97;
 
+const trays = {
+  tray: "bg-muted shadow-xl shadow-black/40",
+  outline: "inset-ring inset-ring-foreground/25",
+  bare: "",
+  underline: "",
+};
+export type GooeyPillVariant = keyof typeof trays;
+
 export function GooeyPill({
   items,
   defaultActive = 0,
@@ -19,6 +28,8 @@ export function GooeyPill({
   onChange,
   speed = 1,
   springIntensity = 1,
+  variant = "tray",
+  color,
   className,
 }: {
   items: GooeyPillItem[];
@@ -29,9 +40,14 @@ export function GooeyPill({
   speed?: number;
   /** How much the blob overshoots and wobbles: 0 settles smoothly, 1 is the default, 2 is very bouncy. */
   springIntensity?: number;
+  /** What is around the links: a filled tray, only an outline, nothing, or nothing with the blob as a line below. */
+  variant?: GooeyPillVariant;
+  /** Any CSS color for the blob. The label on it turns black or white to suit. */
+  color?: string;
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const line = variant === "underline";
   const filterId = `goo-${React.useId().replace(/[^A-Za-z0-9_-]/g, "")}`;
   const [inner, setInner] = React.useState(defaultActive);
   const active = activeProp ?? inner;
@@ -120,8 +136,12 @@ export function GooeyPill({
   }, [items.length, left, right]);
 
   return (
-    <nav className={cn("relative inline-flex max-w-full items-center gap-1 rounded-full bg-muted p-1 shadow-xl shadow-black/40", className)}>
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ filter: `url(#${filterId})` }}>
+    <nav style={tint(color)} className={cn("relative inline-flex max-w-full items-center gap-1 rounded-full p-1", trays[variant], className)}>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        // the filter would melt a thin line away
+        style={line ? undefined : { filter: `url(#${filterId})` }}>
         <svg width="0" height="0" className="absolute">
           <defs>
             <filter id={filterId} x="-50%" y="-150%" width="200%" height="400%">
@@ -131,7 +151,7 @@ export function GooeyPill({
             </filter>
           </defs>
         </svg>
-        <motion.div className="absolute inset-y-1 left-0 rounded-full bg-primary" style={{ x: left, width, opacity: measured ? 1 : 0 }} />
+        <motion.div className={cn("absolute left-0 rounded-full bg-primary", line ? "bottom-1 h-0.5" : "inset-y-1")} style={{ x: left, width, opacity: measured ? 1 : 0 }} />
       </div>
       {items.map((item, i) => (
         <a
@@ -147,8 +167,8 @@ export function GooeyPill({
           }}
           className={cn(
             "relative z-10 rounded-full px-3 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:px-4",
-            i === shown ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-            i === shown && !measured && "bg-primary",
+            i === shown ? (line ? "text-foreground" : "text-primary-foreground") : "text-muted-foreground hover:text-foreground",
+            i === shown && !measured && !line && "bg-primary",
           )}
         >
           {item.label}

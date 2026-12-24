@@ -1,4 +1,4 @@
-// Shared by Hero Dithering and Vortex: the dot pattern and the block of text.
+// Shared by Dithering and Vortex: the dot pattern and the block of text.
 import { cn } from "@/lib/utils";
 
 /** GLSL for ShaderCanvas: turns a tone into on/off dots. */

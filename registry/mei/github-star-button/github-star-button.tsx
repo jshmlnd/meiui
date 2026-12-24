@@ -13,7 +13,20 @@ export type GithubStarButtonProps = {
   onStarredChange?: (starred: boolean) => void;
   href?: string;
   label?: string;
+  variant?: GithubStarButtonVariant;
+  /** Any CSS color for the star. */
+  color?: string;
   className?: string;
+};
+
+export type GithubStarButtonVariant = keyof typeof looks;
+
+// the button, then the count in it
+const looks = {
+  pill: ["rounded-full border border-border bg-card px-5 py-3 hover:bg-muted", "rounded-full bg-muted px-2.5 py-0.5"],
+  split: ["overflow-hidden rounded-xl border border-border bg-card pl-4 hover:bg-muted/60", "flex items-center self-stretch border-l border-border bg-muted px-4 py-3"],
+  outline: ["rounded-full border border-foreground/30 px-5 py-3 hover:bg-muted/60", "px-0.5"],
+  tinted: ["rounded-full border border-(--star)/35 bg-(--star)/12 px-5 py-3 hover:bg-(--star)/20", "rounded-full bg-(--star)/20 px-2.5 py-0.5"],
 };
 
 // One character slot. `roll` = same digit count as before, so only changed slots move;
@@ -60,6 +73,8 @@ export function GithubStarButton({
   onStarredChange,
   href,
   label = "Star on GitHub",
+  variant = "pill",
+  color = "#FACC15",
   className,
 }: GithubStarButtonProps) {
   const reduce = !!useReducedMotion();
@@ -94,8 +109,10 @@ export function GithubStarButton({
       type="button"
       aria-pressed={starred}
       onClick={toggle}
+      style={{ "--star": color } as React.CSSProperties}
       className={cn(
-        "inline-flex items-center gap-3 rounded-full border border-border bg-card px-5 py-3 text-base font-semibold text-foreground outline-none transition-colors motion-reduce:transition-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex items-center gap-3 text-base font-semibold text-foreground outline-none transition-colors motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring",
+        looks[variant][0],
         className,
       )}
     >
@@ -104,7 +121,7 @@ export function GithubStarButton({
           <motion.span
             key={burst}
             data-burst
-            className="absolute inset-0 rounded-full border-2 border-[#FACC15]"
+            className="absolute inset-0 rounded-full border-2 border-(--star)"
             initial={{ scale: 0.6, opacity: 0.8 }}
             animate={{ scale: 2, opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
@@ -116,11 +133,11 @@ export function GithubStarButton({
           transition={reduce ? { duration: 0 } : { duration: 0.35 }}
           className="flex"
         >
-          <Star className="size-6" style={starred ? { color: "#FACC15", fill: "#FACC15" } : undefined} />
+          <Star className="size-6" style={starred ? { color, fill: color } : undefined} />
         </motion.span>
       </span>
       <span>{label}</span>
-      <span className="rounded-full bg-muted px-2.5 py-0.5 text-sm font-medium tabular-nums text-muted-foreground">
+      <span className={cn("text-sm font-medium tabular-nums", variant === "tinted" ? "text-foreground" : "text-muted-foreground", looks[variant][1])}>
         <span className="sr-only">, {text} stars</span>
         <span aria-hidden className="relative inline-flex" data-dir={dir} data-roll={rolling}>
           <AnimatePresence initial={false} mode="popLayout">

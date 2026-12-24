@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { NavigationMenu as Primitive } from "radix-ui";
 import { ChevronDown, Menu, PanelLeft, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 
 export type NavigationItem = {
   label: string;

@@ -2,8 +2,19 @@
 
 import { ShaderCanvas } from "@/registry/mei/shader-gradient/shader-canvas";
 
+export const shaderRayColors = {
+  violet: ["#2B1BD6", "#4A1DF7", "#7B6CFF", "#6A1CFF"],
+  sunset: ["#FF3D6E", "#FF6A3D", "#FFB347", "#FF5C8A"],
+  ocean: ["#0B5CFF", "#1FA2FF", "#6FE3FF", "#2563EB"],
+  aurora: ["#00C48C", "#34E3B0", "#8CFFC9", "#4C8DFF"],
+  ember: ["#FF2E00", "#FF7A1A", "#FFC24D", "#FF4D1A"],
+  mono: ["#8A8A94", "#D8D8DE", "#FFFFFF", "#A6A6B0"],
+};
+export type ShaderRayVariant = keyof typeof shaderRayColors;
+
 export type ShaderRayProps = {
-  /** One to six CSS colors, spread across the fan from left to right. */
+  variant?: ShaderRayVariant;
+  /** Your own instead of a variant: one to six CSS colors, spread across the fan from left to right. */
   colors?: string[];
   /** Any CSS color behind the light. Dark colors show the rays best. */
   background?: string;
@@ -44,7 +55,7 @@ vec3 shade(vec2 px) {
 }`;
 
 /** A fan of colored light slowly sweeping down, behind whatever you put inside. */
-export function ShaderRay({ colors = ["#2B1BD6", "#4A1DF7", "#7B6CFF", "#6A1CFF"], background = "#010005", origin = 0.5, spread = 65, rays = 14, reach = 1.1, grain = 0.5, speed, children, className }: ShaderRayProps) {
+export function ShaderRay({ variant = "violet", colors = shaderRayColors[variant], background = "#010005", origin = 0.5, spread = 65, rays = 14, reach = 1.1, grain = 0.5, speed, children, className }: ShaderRayProps) {
   return (
     <ShaderCanvas shade={shade} colors={colors} values={{ backdrop: background, origin, spread: (Math.max(1, spread) * Math.PI) / 180, rays, reach: Math.max(0.05, reach), grain }} speed={speed} background={background} className={className}>
       {children}

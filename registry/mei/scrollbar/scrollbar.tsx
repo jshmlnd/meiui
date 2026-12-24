@@ -4,7 +4,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-const themes = {
+export const scrollbarThemes = {
   // follows the site's own primary color, light and dark
   mono: ["var(--primary)", "var(--primary)"],
   aurora: ["#22C7B8", "#8CFFC9"],
@@ -15,7 +15,7 @@ const themes = {
   olive: ["#8A9A3B", "#D3DB8C"],
 } satisfies Record<string, [string, string]>;
 
-export type ScrollbarTheme = keyof typeof themes;
+export type ScrollbarTheme = keyof typeof scrollbarThemes;
 /**
  * pill: a slim thumb that widens under the pointer and stretches as you scroll.
  * gooey: drops trail behind the thumb and melt back into it.
@@ -162,9 +162,10 @@ export function Scrollbar({ children, variant = "pill", theme = "mono", colors, 
 
   useEffect(() => {
     const el = page ? document.documentElement : view.current!;
+    const bar = strip.current!; // the ref is already empty when this last measures
     const measure = () => {
       const room = el.scrollHeight - el.clientHeight;
-      const long = strip.current!.offsetHeight;
+      const long = bar.offsetHeight;
       const size = knob ?? clamp((long * el.clientHeight) / el.scrollHeight, MIN_THUMB, long);
       track.set(long);
       thumb.set(size);
@@ -185,10 +186,10 @@ export function Scrollbar({ children, variant = "pill", theme = "mono", colors, 
       if (el.scrollTop !== before) e.preventDefault();
     };
     const source = page ? window : el;
-    const wheel = page ? null : strip.current;
+    const wheel = page ? null : bar;
     const observer = new ResizeObserver(measure); // also measures once at the start
     observer.observe(el);
-    observer.observe(strip.current!);
+    observer.observe(bar);
     observer.observe(content.current ?? document.body);
     source.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
@@ -214,7 +215,7 @@ export function Scrollbar({ children, variant = "pill", theme = "mono", colors, 
     setDragging(false);
   };
 
-  const [from, to] = colors ?? themes[theme];
+  const [from, to] = colors ?? scrollbarThemes[theme];
   const inset = `calc(4px + ${(100 - length) / 2}%)`;
   const barElement = (
     <div

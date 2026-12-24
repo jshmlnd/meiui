@@ -124,16 +124,16 @@ function Row({
           e.preventDefault();
         }}
         // outline and tinted mix the colour into the page background, so only the solid variants flip the text
-        data-tone={background && (variant === "filled" || variant === "card" || variant === "gradient") && isLightColor(background) ? "light" : undefined}
+        data-tone={background && (variant === "filled" || variant === "card" || variant === "gradient") ? (isLightColor(background) ? "light" : "dark") : undefined}
         className={cn("group relative z-10 flex cursor-grab ring-inset items-center gap-3 rounded-2xl p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing", rowStyles[variant])}
       >
         <span id={hintId} className="sr-only">Press Left Arrow for actions</span>
-        {showIcons && <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-background/50 text-foreground group-data-[tone=light]:bg-black/10 group-data-[tone=light]:text-neutral-950 [&_svg]:size-5">{item.icon}</span>}
+        {showIcons && <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-background/50 text-foreground group-data-[tone=light]:bg-black/10 group-data-[tone=light]:text-neutral-950 group-data-[tone=dark]:bg-white/15 group-data-[tone=dark]:text-white [&_svg]:size-5">{item.icon}</span>}
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-semibold text-foreground group-data-[tone=light]:text-neutral-950">{item.title}</span>
-          {item.subtitle && <span className="block truncate text-xs text-muted-foreground group-data-[tone=light]:text-neutral-950/60">{item.subtitle}</span>}
+          <span className="block truncate text-sm font-semibold text-foreground group-data-[tone=light]:text-neutral-950 group-data-[tone=dark]:text-white">{item.title}</span>
+          {item.subtitle && <span className="block truncate text-xs text-muted-foreground group-data-[tone=light]:text-neutral-950/70 group-data-[tone=dark]:text-white/80">{item.subtitle}</span>}
         </span>
-        {item.meta && <span className="shrink-0 text-xs text-muted-foreground group-data-[tone=light]:text-neutral-950/60">{item.meta}</span>}
+        {item.meta && <span className="shrink-0 text-xs text-muted-foreground group-data-[tone=light]:text-neutral-950/70 group-data-[tone=dark]:text-white/80">{item.meta}</span>}
       </motion.div>
       <motion.div
         style={{ opacity: actionsOpacity }}

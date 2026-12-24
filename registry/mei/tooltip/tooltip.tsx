@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, u
 import { Tooltip as Primitive } from "radix-ui";
 import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { paint, tint } from "@/registry/mei/tint/tint";
 
 /**
  * default: a small label that springs out of its trigger.
@@ -32,6 +33,8 @@ export type TooltipProps = {
   delay?: number;
   /** Lets the pointer reach what the tooltip covers. For short labels in tight places; people can't hover such a tooltip to read on. */
   passThrough?: boolean;
+  /** Any CSS color for the tooltip. Its text turns black or white to suit. */
+  color?: string;
   /** Merged onto the tooltip. */
   className?: string;
 };
@@ -202,7 +205,7 @@ function Gooey({ label, className }: { label: string; className?: string }) {
 }
 
 /** A tooltip on hover and keyboard focus. Touch screens have neither, so never put anything there that people can't do without. */
-export function Tooltip({ label, children, variant = "default", description, media, keys = [], side = "top", delay, passThrough = false, className }: TooltipProps) {
+export function Tooltip({ label, children, variant = "default", description, media, keys = [], side = "top", delay, passThrough = false, color, className }: TooltipProps) {
   const [open, setOpen] = useState(false);
   const grouped = useContext(Grouped);
   const at = useMotionValue<Point>(null);
@@ -234,6 +237,7 @@ export function Tooltip({ label, children, variant = "default", description, med
               sideOffset={cursor ? GAP : variant === "gooey" ? 4 : 8}
               avoidCollisions={!cursor}
               collisionPadding={8}
+              style={{ ...tint(color), ...paint(color) }}
               // the cursor tooltip takes no room at its starting point, so nothing under it is blocked
               className={cn("group/tip z-50 select-none", (cursor || passThrough) && "pointer-events-none", cursor && "absolute bottom-0 left-0 w-max -translate-x-1/2")}
             >

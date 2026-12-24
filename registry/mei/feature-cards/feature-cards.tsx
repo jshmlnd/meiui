@@ -4,9 +4,10 @@ import { motion, useReducedMotion, useSpring, useTransform } from "motion/react"
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
+import { inkOn } from "@/registry/mei/tint/tint";
 
 // from and to make the gradient, on is the text on top of it
-const themes = {
+export const featureCardsThemes = {
   // follows the site's own primary color, light and dark
   mono: { from: "var(--primary)", to: "var(--primary)", on: "var(--primary-foreground)" },
   aurora: { from: "#22C7B8", to: "#8CFFC9", on: "#04211C" },
@@ -17,7 +18,7 @@ const themes = {
   olive: { from: "#8A9A3B", to: "#D3DB8C", on: "#171A06" },
 };
 
-export type FeatureCardsTheme = keyof typeof themes;
+export type FeatureCardsTheme = keyof typeof featureCardsThemes;
 /**
  * spotlight: a light follows the pointer and catches the edges of the cards around it.
  * tilt: each card leans towards the pointer, with a shine on it.
@@ -39,6 +40,8 @@ export type FeatureCardsProps = {
   items: FeatureCardItem[];
   variant?: FeatureCardsVariant;
   theme?: FeatureCardsTheme;
+  /** Your own two CSS colors instead of a theme. The icon on them turns black or white to suit. */
+  colors?: [from: string, to: string];
   className?: string;
 };
 
@@ -119,10 +122,10 @@ function Card({ item: { icon, title, description, href }, index, variant, active
 }
 
 /** A grid of features that rises into view and reacts to the pointer; one to three columns, depending on its own width. */
-export function FeatureCards({ items, variant = "spotlight", theme = "mono", className }: FeatureCardsProps) {
+export function FeatureCards({ items, variant = "spotlight", theme = "mono", colors, className }: FeatureCardsProps) {
   const glideId = useId();
   const [active, setActive] = useState<number | null>(null);
-  const { from, to, on } = themes[theme];
+  const { from, to, on } = colors ? { from: colors[0], to: colors[1], on: inkOn(colors[0]) } : featureCardsThemes[theme];
   return (
     <div className={cn("@container w-full", className)}>
       <ul

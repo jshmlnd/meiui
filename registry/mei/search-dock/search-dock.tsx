@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dialog, VisuallyHidden } from "radix-ui";
 import { isValidElement, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { tint } from "@/registry/mei/tint/tint";
 
 export type SearchItemType = "folder" | "doc" | "image";
 /**
@@ -77,7 +78,7 @@ const modalStyles: Record<SearchDockVariant, { overlay: string; panel: string; f
 };
 
 export function SearchModal({
-  open, onOpenChange, items, onSelect, placeholder = "Search files...", groupLabel = "Recent files", emptyLabel = "No results", showIcons = true, icons, searchIcon = Search, variant = "pill", className,
+  open, onOpenChange, items, onSelect, placeholder = "Search files...", groupLabel = "Recent files", emptyLabel = "No results", showIcons = true, icons, searchIcon = Search, variant = "pill", color, className,
 }: {
   open: boolean;
   onOpenChange(open: boolean): void;
@@ -94,6 +95,8 @@ export function SearchModal({
   searchIcon?: SearchIcon;
   /** Look of the modal: pill (the default card), rounded, filled, outline or glass. */
   variant?: SearchDockVariant;
+  /** Any CSS color for the magnifier and the picked result. Its text turns black or white to suit. */
+  color?: string;
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -113,6 +116,7 @@ export function SearchModal({
             <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[20vh] pointer-events-none">
               <Dialog.Content asChild forceMount aria-describedby={undefined}>
                 <motion.div
+                  style={tint(color)}
                   className={cn("pointer-events-auto w-full max-w-[456px] overflow-hidden text-card-foreground shadow-2xl outline-none", look.panel, className)}
                   initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }} animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: reduce ? 1 : 0.96 }} transition={fade}>
@@ -124,7 +128,7 @@ export function SearchModal({
                     filter={(_, search, keywords) => (keywords?.join(" ").toLowerCase().includes(search.trim().toLowerCase()) ? 1 : 0)}
                   >
                     <div className={cn("flex items-center gap-3", look.field)}>
-                      {renderIcon(searchIcon, "size-4 shrink-0 text-muted-foreground")}
+                      {renderIcon(searchIcon, "size-4 shrink-0 text-(color:--tint,var(--muted-foreground))")}
                       <Command.Input autoFocus placeholder={placeholder}
                         className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
                       <Kbd>Esc</Kbd>
@@ -140,9 +144,9 @@ export function SearchModal({
                           return (
                             <Command.Item key={item.id} value={item.id} keywords={[item.title]}
                               onSelect={() => { onSelect(item); onOpenChange(false); }}
-                              className={cn("relative flex cursor-pointer items-center gap-3 py-2 text-sm font-medium transition-colors motion-reduce:transition-none", look.row, isActive && look.activeText)}>
+                              className={cn("relative flex cursor-pointer items-center gap-3 py-2 text-sm font-medium transition-colors motion-reduce:transition-none", look.row, isActive && (color ? "text-primary-foreground" : look.activeText))}>
                               {isActive && (
-                                <motion.div layoutId="search-highlight" className={cn("absolute inset-0 rounded-[inherit]", look.active)}
+                                <motion.div layoutId="search-highlight" className={cn("absolute inset-0 rounded-[inherit]", color ? "bg-primary" : look.active)}
                                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }} />
                               )}
                               {showIcons && (
@@ -177,7 +181,7 @@ const barStyles: Record<SearchDockVariant, string> = {
 };
 
 export function SearchDock({
-  items, onSelect, placeholder = "Search files...", groupLabel, showIcons = true, icons, searchIcon = Search, variant = "pill", className,
+  items, onSelect, placeholder = "Search files...", groupLabel, showIcons = true, icons, searchIcon = Search, variant = "pill", color, className,
 }: {
   items: SearchItem[];
   onSelect(item: SearchItem): void;
@@ -191,6 +195,8 @@ export function SearchDock({
   searchIcon?: SearchIcon;
   /** Look of the bar and the modal it opens: pill, rounded, filled, outline or glass. */
   variant?: SearchDockVariant;
+  /** Any CSS color for the magnifier and the picked result. Its text turns black or white to suit. */
+  color?: string;
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -213,13 +219,13 @@ export function SearchDock({
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)}
+      <button type="button" onClick={() => setOpen(true)} style={tint(color)}
         className={cn("flex w-full max-w-[368px] items-center gap-3 px-4 py-3 text-left text-sm text-muted-foreground transition-colors motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none", barStyles[variant], className)}>
-        {renderIcon(searchIcon, "size-5 shrink-0 text-foreground/80")}
+        {renderIcon(searchIcon, "size-5 shrink-0 text-(color:--tint,color-mix(in_oklab,var(--foreground)_80%,transparent))")}
         <span className="flex-1">{placeholder}</span>
         <Kbd>/</Kbd>
       </button>
-      <SearchModal open={open} onOpenChange={setOpen} items={items} onSelect={onSelect} placeholder={placeholder} groupLabel={groupLabel} showIcons={showIcons} icons={icons} searchIcon={searchIcon} variant={variant} />
+      <SearchModal open={open} onOpenChange={setOpen} items={items} onSelect={onSelect} placeholder={placeholder} groupLabel={groupLabel} showIcons={showIcons} icons={icons} searchIcon={searchIcon} variant={variant} color={color} />
     </>
   );
 }

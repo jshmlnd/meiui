@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { SquareTerminal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 
 export type CommandState = "running" | "success" | "error";
 export type CommandStatusVariant = "pill" | "terminal" | "minimal";
@@ -32,6 +33,7 @@ export function CommandStatus({
   status,
   duration,
   variant = "pill",
+  color,
   className,
 }: {
   shell?: string;
@@ -39,6 +41,8 @@ export function CommandStatus({
   status: CommandState;
   duration?: number;
   variant?: CommandStatusVariant;
+  /** Any CSS color for the shell's name, instead of its own. */
+  color?: string;
   className?: string;
 }) {
   const reduced = useReducedMotion();
@@ -55,7 +59,7 @@ export function CommandStatus({
     return () => cancelAnimationFrame(id);
   }, [status]);
 
-  const accent = shellColors[shell.toLowerCase()];
+  const accent = color ?? shellColors[shell.toLowerCase()];
   const ms = Math.round(duration ?? elapsed);
   const announce = status === "success" ? `${command} passed in ${ms} ms` : status === "error" ? `${command} failed in ${ms} ms` : `${command} running`;
 
@@ -76,7 +80,8 @@ export function CommandStatus({
       <span className={cn("relative flex items-center justify-center", variant === "pill" ? "size-6 rounded-md bg-muted" : "size-5")}>
         {status === "success" ? (
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="#22C55E" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: reduced ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: reduced ? 0 : 0.35 }} />
+            {/* the key starts it over, already in place, once reduced motion is known: the entrance is under way by then */}
+            <motion.path key={String(reduced)} d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: reduced ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: reduced ? 0 : 0.35 }} />
           </svg>
         ) : status === "error" ? (
           <X className="size-4 text-destructive" aria-hidden="true" />

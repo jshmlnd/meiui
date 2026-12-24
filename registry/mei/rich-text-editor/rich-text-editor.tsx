@@ -1,10 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Bold, Heading2, Heading3, Italic, Link2, List, ListOrdered, Quote, Redo2, Strikethrough, Type, Underline, Undo2, X } from "lucide-react";
 import { Toolbar } from "radix-ui";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
+import { field } from "@/registry/mei/tint/tint";
 
 /**
  * toolbar: all tools in a bar above the text.
@@ -23,6 +25,8 @@ export type RichTextEditorProps = {
   placeholder?: string;
   /** What is being written, read by screen readers. */
   label?: string;
+  /** Any CSS color for active tools, quotes and the edge while writing. */
+  color?: string;
   /** Merged onto the editor. */
   className?: string;
 };
@@ -203,7 +207,7 @@ type Place = { x: number; y: number; below: boolean };
 
 // shortcut: marks and links use document.execCommand, which is deprecated though every browser still runs it; move to an editor library such as Tiptap for tables, images or writing together
 /** A text field with formatting. Hands you clean HTML. */
-export function RichTextEditor({ variant = "toolbar", defaultValue = "", onValueChange, placeholder = variant === "slash" ? "Write, or type / for blocks" : "Write something", label = "Text", className }: RichTextEditorProps) {
+export function RichTextEditor({ variant = "toolbar", defaultValue = "", onValueChange, placeholder = variant === "slash" ? "Write, or type / for blocks" : "Write something", label = "Text", color, className }: RichTextEditorProps) {
   const reduce = useReducedMotion();
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -493,6 +497,7 @@ export function RichTextEditor({ variant = "toolbar", defaultValue = "", onValue
   return (
     <div
       ref={root}
+      style={field(color)}
       onFocus={() => setFocused(true)}
       onBlur={(e) => {
         if (e.currentTarget.contains(e.relatedTarget)) return;

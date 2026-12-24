@@ -4,6 +4,7 @@ import * as React from "react";
 import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { Bell, CloudUpload, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { tint } from "@/registry/mei/tint/tint";
 
 export type ToastVariant = "close" | "timer" | "confirm";
 export type ToastPosition = "top-left" | "top" | "top-right" | "bottom-left" | "bottom" | "bottom-right";
@@ -16,6 +17,8 @@ export type ToastOptions = {
   title: string;
   description?: React.ReactNode;
   icon?: React.ReactNode;
+  /** Any CSS color for the icon, the Accept button and the timer's ring. */
+  color?: string;
   /** timer: ms before it leaves. Pauses while hovered, focused or in a hidden tab. */
   duration?: number;
   /** confirm: return a promise to show progress; reject it to show an error and keep the question open. */
@@ -30,7 +33,7 @@ export type ToastOptions = {
   onClose?: () => void;
 };
 
-export type PromiseToastOptions<T> = Pick<ToastOptions, "id" | "description" | "icon" | "duration" | "onClose"> & {
+export type PromiseToastOptions<T> = Pick<ToastOptions, "id" | "description" | "icon" | "color" | "duration" | "onClose"> & {
   /** Title while it runs. */
   loading: string;
   /** Title once it worked. A function gets what the promise returned. */
@@ -129,7 +132,7 @@ function TimerButton({ duration, paused, onClose }: { duration: number; paused: 
         <circle cx={16} cy={16} r={14} className="stroke-foreground/10" />
         <circle
           cx={16} cy={16} r={14} strokeLinecap="round" strokeDasharray={round} strokeDashoffset={round * (1 - left / duration)}
-          className={cn("transition-[stroke-dashoffset,stroke] duration-100 ease-linear", left <= 3000 ? "stroke-[#EF4444]" : "stroke-foreground")}
+          className={cn("transition-[stroke-dashoffset,stroke] duration-100 ease-linear", left <= 3000 ? "stroke-[#EF4444]" : "stroke-[color:var(--tint,var(--foreground))]")}
         />
       </svg>
       <span aria-hidden className="relative flex h-4 items-center justify-center overflow-hidden text-xs font-semibold tabular-nums transition-[opacity,scale] group-hover:scale-50 group-hover:opacity-0 group-focus-visible:scale-50 group-focus-visible:opacity-0">
@@ -196,7 +199,7 @@ function Badge({ phase, icon, loading = false }: { phase: Phase; icon: React.Rea
             key="icon"
             exit={{ scale: reduce ? 1 : 0.4, opacity: 0 }}
             transition={reduce ? still : { duration: 0.15 }}
-            className="absolute inset-0 flex items-center justify-center rounded-full bg-muted text-foreground [&_svg]:size-[18px]"
+            className="absolute inset-0 flex items-center justify-center rounded-full bg-(--tint,var(--muted)) text-(color:--tint-ink,var(--foreground)) [&_svg]:size-[18px]"
           >
             {icon}
           </motion.span>
@@ -263,7 +266,7 @@ function ToastCard({ toast: t, position, ref }: { toast: Toast; position: ToastP
     >
       <motion.div
         ref={card}
-        style={{ x, opacity }}
+        style={{ ...tint(t.color), x, opacity }}
         // a question is only answered by its buttons, and a promise has to settle first
         drag={swipes ? "x" : false}
         dragConstraints={{ left: 0, right: 0 }}

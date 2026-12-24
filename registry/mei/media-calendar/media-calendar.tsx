@@ -6,6 +6,7 @@ import { Dialog } from "radix-ui";
 import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { cards, tint, type CardVariant } from "@/registry/mei/tint/tint";
 
 export type MediaDay = { date: string; title: string; image: string; imageAlt?: string };
 
@@ -71,7 +72,7 @@ const resize = "duration-200 motion-reduce:transition-none";
 const WEEKDAYS = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
 export function MediaCalendar({
-  items, defaultMonth, onMonthChange, weekStartsOn = 1, today, onSelectEmptyDay, onReplace, onRemove, background = "glow", accent = "var(--primary)", size = "md", grain = 0.25, className,
+  items, defaultMonth, onMonthChange, weekStartsOn = 1, today, onSelectEmptyDay, onReplace, onRemove, background = "glow", variant = "card", accent = "var(--primary)", size = "md", grain = 0.25, className,
 }: {
   items: MediaDay[];
   defaultMonth?: Date;
@@ -83,6 +84,8 @@ export function MediaCalendar({
   onRemove?: (item: MediaDay) => void;
   /** Card backdrop: a corner glow (default), plain, aurora, spotlight, grid or dots. */
   background?: MediaCalendarBackground;
+  /** The card's edge and fill. */
+  variant?: CardVariant;
   /** Tint of the background (any CSS colour); defaults to the theme primary. */
   accent?: string;
   /** How big the days get; every size shrinks to fit a narrower container. */
@@ -153,8 +156,8 @@ export function MediaCalendar({
 
   return (
     <div
-      className={cn("@container relative isolate w-full overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-xl shadow-black/40 transition-[max-width,padding]", resize, look.card, className)}
-      style={backgrounds(accent)[background]}
+      className={cn("@container relative isolate w-full overflow-hidden rounded-3xl text-card-foreground transition-[max-width,padding]", cards[variant], resize, look.card, className)}
+      style={{ ...(variant === "tinted" || variant === "outline" ? tint(accent === "var(--primary)" ? undefined : accent) : undefined), ...backgrounds(accent)[background] }}
     >
       {background === "aurora" && <Aurora reduce={reduce} base={accent} />}
       {grain > 0 && <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-foreground" style={{ maskImage: GRAIN, opacity: Math.min(1, grain) * 0.18 }} />}

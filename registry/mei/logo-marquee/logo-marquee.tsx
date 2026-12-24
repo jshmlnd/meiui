@@ -1,8 +1,9 @@
 "use client";
 
 import { isValidElement, useEffect, useRef, useState } from "react";
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion, wrap } from "motion/react";
+import { motion, useAnimationFrame, useMotionValue, wrap } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 
 /**
  * An image URL, an icon component from any library that accepts className (lucide-react, react-icons,
@@ -17,6 +18,14 @@ export type MarqueeLogo = {
   logo: LogoSource;
   href?: string;
 };
+
+const looks = {
+  plain: "",
+  cards: "rounded-2xl border border-border bg-card px-6 py-4 shadow-sm",
+  pills: "rounded-full border border-foreground/25 px-5 py-2.5",
+  divided: "",
+};
+export type LogoMarqueeVariant = keyof typeof looks;
 
 export type LogoMarqueeProps = {
   logos: MarqueeLogo[];
@@ -35,6 +44,10 @@ export type LogoMarqueeProps = {
   fade?: boolean;
   /** Paint every logo in one colour: black in light mode, white in dark mode. */
   monochrome?: boolean;
+  /** plain: the logos alone. cards: each on a card. pills: each in an outline. divided: a line between them. */
+  variant?: LogoMarqueeVariant;
+  /** Any CSS color for the names, and for logos drawn in currentColor. Image files keep their own colors. */
+  color?: string;
   /** Accessible name of the row. */
   label?: string;
   className?: string;
@@ -64,6 +77,8 @@ export function LogoMarquee({
   pauseOnHover = true,
   fade = true,
   monochrome = false,
+  variant = "plain",
+  color,
   label = "Logos",
   className,
 }: LogoMarqueeProps) {
@@ -107,7 +122,8 @@ export function LogoMarquee({
     );
     const row = "relative flex shrink-0 items-center gap-2.5";
     return (
-      <li key={`${l.name}-${i}`} className={row}>
+      <li key={`${l.name}-${i}`} className={cn(row, looks[variant])}>
+        {variant === "divided" && <span aria-hidden className="absolute inset-y-0 w-px bg-border" style={{ left: -gap / 2 }} />}
         {l.href ? (
           <a href={l.href} tabIndex={copy ? -1 : undefined} className={cn(row, "rounded-md outline-none transition-opacity hover:opacity-70 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none")}>
             {content}
@@ -121,7 +137,7 @@ export function LogoMarquee({
 
   if (reduce)
     return (
-      <div role="group" aria-label={label} className={cn("w-full text-foreground", className)}>
+      <div role="group" aria-label={label} style={{ color }} className={cn("w-full text-foreground", className)}>
         <ul className="flex flex-wrap items-center justify-center" style={{ columnGap: gap, rowGap: gap / 2 }}>
           {logos.map((l, i) => item(l, i, false))}
         </ul>
@@ -132,6 +148,7 @@ export function LogoMarquee({
     <div
       ref={box}
       role="group"
+      style={{ color }}
       aria-label={label}
       // mouse only: a tap would otherwise leave it paused
       onPointerEnter={(e) => (hovered.current = e.pointerType === "mouse")}

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { FileImage, FileText, Plus, UploadCloud, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fileKey, formatBytes, matchesAccept } from "./file-utils";
+import { cards, tint, type CardVariant } from "@/registry/mei/tint/tint";
 
 export type FileRejection = { file: File; reason: "too-many" | "too-large" | "wrong-type" };
 
@@ -18,6 +19,9 @@ export type FileDropzoneProps = {
   defaultFiles?: File[];
   onFilesChange?(files: File[]): void;
   onReject?(rejections: FileRejection[]): void;
+  variant?: CardVariant;
+  /** Any CSS color for the icon, the link and the edge while files are dragged over. */
+  color?: string;
   className?: string;
 };
 
@@ -39,6 +43,8 @@ export function FileDropzone({
   defaultFiles = [],
   onFilesChange,
   onReject,
+  variant = "card",
+  color,
   className,
 }: FileDropzoneProps) {
   const reduce = useReducedMotion();
@@ -110,12 +116,13 @@ export function FileDropzone({
         if (depth.current === 0) setDragging(false);
       }}
       onDrop={onDrop}
-      className={cn("group relative flex h-72 w-72 flex-col rounded-[2rem] bg-card p-3 text-card-foreground shadow-xl shadow-black/40", className)}
+      style={tint(color)}
+      className={cn("group relative flex h-72 w-72 flex-col rounded-[2rem] p-3 text-card-foreground", cards[variant], className)}
     >
       <div
         className={cn(
           "relative flex min-h-0 flex-1 flex-col rounded-[1.5rem] border-2 border-dashed p-5 transition-colors motion-reduce:transition-none",
-          dragging ? "border-primary bg-muted/40" : "border-border",
+          dragging ? "border-primary bg-[color-mix(in_oklab,var(--primary)_10%,transparent)]" : "border-border",
         )}
       >
         <input ref={input} type="file" multiple accept={accept} onChange={onChange} className="hidden" tabIndex={-1} aria-hidden="true" />
@@ -129,11 +136,11 @@ export function FileDropzone({
               transition={t}
               className="flex min-h-0 flex-1 flex-col items-center justify-center text-center"
             >
-              <UploadCloud className="mb-3 size-8 text-muted-foreground" aria-hidden="true" />
+              <UploadCloud className="mb-3 size-8 text-(color:--tint,var(--muted-foreground))" aria-hidden="true" />
               <p className="font-medium">Drag &amp; drop files</p>
               <p className="text-muted-foreground">
                 or{" "}
-                <button type="button" onClick={open} className="font-semibold text-foreground underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <button type="button" onClick={open} className="font-semibold text-(color:--tint,var(--foreground)) underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   browse
                 </button>
               </p>
@@ -177,7 +184,7 @@ export function FileDropzone({
                         transition={t}
                         className="flex shrink-0 items-center gap-3 rounded-xl bg-muted px-3 py-1.5"
                       >
-                        <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                        <Icon className="size-5 shrink-0 text-(color:--tint,var(--muted-foreground))" aria-hidden="true" />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm font-semibold">{file.name}</p>
                           <p className="text-xs text-muted-foreground">{formatBytes(file.size)}</p>

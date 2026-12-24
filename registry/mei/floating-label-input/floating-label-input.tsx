@@ -5,11 +5,14 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Select } from "radix-ui";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
+import { field } from "@/registry/mei/tint/tint";
 
 type Field = {
   label: string;
   /** Message under the field; also marks it invalid. */
   error?: string;
+  /** Any CSS color for the edge and the label while the field is in use. */
+  color?: string;
 };
 
 export type FloatingLabelInputProps = React.ComponentProps<"input"> & Field;
@@ -51,13 +54,13 @@ function FieldError({ id, children }: { id: string; children?: string }) {
   );
 }
 
-export function FloatingLabelInput({ label, error, id, placeholder, className, "aria-describedby": describedBy, "aria-invalid": invalid, ...props }: FloatingLabelInputProps) {
+export function FloatingLabelInput({ label, error, id, placeholder, className, "aria-describedby": describedBy, "aria-invalid": invalid, color, ...props }: FloatingLabelInputProps) {
   const ownId = useId();
   const inputId = id ?? ownId;
   const errorId = `${inputId}-error`;
 
   return (
-    <div className={cn("w-full", className)}>
+    <div style={field(color)} className={cn("w-full", className)}>
       <div className="relative">
         <input
           {...props}
@@ -70,7 +73,7 @@ export function FloatingLabelInput({ label, error, id, placeholder, className, "
         />
         <label
           htmlFor={inputId}
-          className={cn(floating, "peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-autofill:-translate-y-3 peer-autofill:scale-75 peer-focus:-translate-y-3 peer-focus:scale-75 peer-focus:text-foreground")}
+          className={cn(floating, "peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-autofill:-translate-y-3 peer-autofill:scale-75 peer-focus:-translate-y-3 peer-focus:scale-75 peer-focus:text-(color:--tint,var(--foreground))")}
         >
           {label}
         </label>
@@ -80,7 +83,7 @@ export function FloatingLabelInput({ label, error, id, placeholder, className, "
   );
 }
 
-export function FloatingLabelDropdown({ label, error, options, placeholder, id, className, value, defaultValue = "", onValueChange, ...props }: FloatingLabelDropdownProps) {
+export function FloatingLabelDropdown({ label, error, options, placeholder, id, className, value, defaultValue = "", onValueChange, color, ...props }: FloatingLabelDropdownProps) {
   const reduce = useReducedMotion();
   const ownId = useId();
   const fieldId = id ?? ownId;
@@ -91,7 +94,7 @@ export function FloatingLabelDropdown({ label, error, options, placeholder, id, 
   const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 420, damping: 32 };
 
   return (
-    <div className={cn("w-full", className)}>
+    <div style={field(color)} className={cn("w-full", className)}>
       <div className="relative">
         <Select.Root
           {...props}
@@ -120,7 +123,7 @@ export function FloatingLabelDropdown({ label, error, options, placeholder, id, 
           </Select.Trigger>
           <label
             htmlFor={fieldId}
-            className={cn(floating, "right-11 peer-data-[state=open]:text-foreground peer-[[data-placeholder]:not([data-state=open])]:translate-y-0 peer-[[data-placeholder]:not([data-state=open])]:scale-100")}
+            className={cn(floating, "right-11 peer-data-[state=open]:text-(color:--tint,var(--foreground)) peer-[[data-placeholder]:not([data-state=open])]:translate-y-0 peer-[[data-placeholder]:not([data-state=open])]:scale-100")}
           >
             {label}
           </label>
@@ -130,6 +133,7 @@ export function FloatingLabelDropdown({ label, error, options, placeholder, id, 
               position="popper"
               sideOffset={8}
               collisionPadding={8}
+              style={field(color)}
               className="z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) overflow-hidden rounded-2xl border border-border bg-card p-1.5 text-card-foreground shadow-xl duration-200 data-[state=closed]:pointer-events-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:slide-in-from-top-2 motion-reduce:animate-none"
             >
               <Select.Viewport>
@@ -144,7 +148,7 @@ export function FloatingLabelDropdown({ label, error, options, placeholder, id, 
                     {active === o.value && <motion.span layoutId={`${fieldId}-active`} aria-hidden className="absolute inset-0 rounded-[10px] bg-muted" transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 600, damping: 42 }} />}
                     <span className="relative min-w-0 truncate"><Select.ItemText>{o.label}</Select.ItemText></span>
                     <Select.ItemIndicator className="relative">
-                      <Check aria-hidden className="size-4" />
+                      <Check aria-hidden className="size-4 text-(color:--tint,currentColor)" />
                     </Select.ItemIndicator>
                   </Select.Item>
                 ))}

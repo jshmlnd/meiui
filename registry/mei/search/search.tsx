@@ -1,9 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Search as SearchIcon, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
+import { field as dye } from "@/registry/mei/tint/tint";
 
 /**
  * default: a field whose magnifier leans in on focus.
@@ -29,6 +31,8 @@ export type SearchProps = Omit<React.ComponentProps<"input">, "type" | "value" |
   suggestions?: string[];
   /** Panel only: shown when nothing matches. */
   emptyLabel?: string;
+  /** Any CSS color for the magnifier and the edge while in use; the round button of gooey is filled with it. */
+  color?: string;
   /** Merged onto the outer box. With morph, add justify-end to open towards the left. */
   className?: string;
 };
@@ -88,7 +92,7 @@ function Match({ text, query }: { text: string; query: string }) {
 /** A search field. Escape clears it, Enter searches. */
 export function Search({
   variant = "default", value, defaultValue = "", onValueChange, onSearch, placeholder = "Search", label = "Search", suggestions = [], emptyLabel = "No results",
-  className, disabled, onFocus, onBlur, onKeyDown, onChange, ...props
+  color, className, disabled, onFocus, onBlur, onKeyDown, onChange, ...props
 }: SearchProps) {
   const reduce = useReducedMotion();
   const id = useId();
@@ -188,7 +192,7 @@ export function Search({
     </span>
   );
   const glass = (
-    <motion.span aria-hidden initial={false} animate={{ rotate: focused && !reduce ? [0, -18, 0] : 0, scale: focused && !reduce ? 1.1 : 1 }} transition={{ duration: 0.35 }} className={cn("flex shrink-0 transition-colors", focused ? "text-foreground" : "text-muted-foreground")}>
+    <motion.span aria-hidden initial={false} animate={{ rotate: focused && !reduce ? [0, -18, 0] : 0, scale: focused && !reduce ? 1.1 : 1 }} transition={{ duration: 0.35 }} className={cn("flex shrink-0 transition-colors", focused ? "text-(color:--tint,var(--foreground))" : "text-muted-foreground")}>
       <SearchIcon className="size-[18px]" />
     </motion.span>
   );
@@ -205,7 +209,7 @@ export function Search({
 
   if (morph)
     return (
-      <div role="search" className={cn("flex", box)}>
+      <div role="search" style={dye(color)} className={cn("flex", box)}>
         <motion.div
           initial={false}
           animate={{ width: open ? "100%" : "2.75rem" }}
@@ -223,7 +227,7 @@ export function Search({
             aria-expanded={open}
             onMouseDown={hold}
             onClick={() => (!open ? input.current?.focus() : text ? clear() : input.current?.blur())}
-            className={cn(round, "absolute top-0 right-0 size-[42px] text-foreground focus-visible:ring-inset")}
+            className={cn(round, "absolute top-0 right-0 size-[42px] text-(color:--tint,var(--foreground)) focus-visible:ring-inset")}
           >
             <Glass crossed={open} />
           </button>
@@ -233,7 +237,7 @@ export function Search({
 
   if (variant === "gooey")
     return (
-      <div role="search" className={cn("relative h-12", box)}>
+      <div role="search" style={dye(color)} className={cn("relative h-12", box)}>
         <svg aria-hidden className="absolute size-0">
           <filter id={id} x="-10%" y="-50%" width="120%" height="200%" colorInterpolationFilters="sRGB">
             <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
@@ -243,13 +247,13 @@ export function Search({
         </svg>
         <span aria-hidden className="absolute inset-0" style={{ filter: `url(#${id})` }}>
           <motion.span initial={false} animate={{ right: open ? 60 : 0 }} transition={reduce ? still : { type: "spring", stiffness: 190, damping: 15 }} className="absolute inset-y-0 left-0 rounded-full bg-muted" />
-          <motion.span initial={false} animate={{ scale: open && !reduce ? [0.8, 1.12, 1] : open ? 1 : 0.8 }} transition={{ duration: reduce ? 0 : 0.5 }} className="absolute top-0 right-0 size-12 rounded-full bg-muted" />
+          <motion.span initial={false} animate={{ scale: open && !reduce ? [0.8, 1.12, 1] : open ? 1 : 0.8 }} transition={{ duration: reduce ? 0 : 0.5 }} className="absolute top-0 right-0 size-12 rounded-full bg-(--tint,var(--muted))" />
         </span>
         <motion.div initial={false} animate={{ right: open ? 70 : 50 }} transition={move} className="absolute inset-y-0 left-5 flex items-center gap-2">
           {field}
           {wipe}
         </motion.div>
-        <button type="button" disabled={disabled} aria-label={label} onMouseDown={hold} onClick={() => (text ? search(text) : input.current?.focus())} className={cn(round, "absolute top-0 right-0 size-12 text-foreground")}>
+        <button type="button" disabled={disabled} aria-label={label} onMouseDown={hold} onClick={() => (text ? search(text) : input.current?.focus())} className={cn(round, "absolute top-0 right-0 size-12 text-(color:--tint-ink,var(--foreground))")}>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span key={text ? "go" : "look"} initial={{ opacity: 0, x: reduce ? 0 : -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduce ? 0 : 10 }} transition={reduce ? still : { duration: 0.16 }} className="flex">
               {text ? <ArrowRight aria-hidden className="size-[18px]" /> : <SearchIcon aria-hidden className="size-[18px]" />}
@@ -260,7 +264,7 @@ export function Search({
     );
 
   return (
-    <div role="search" className={cn("relative h-12", box)}>
+    <div role="search" style={dye(color)} className={cn("relative h-12", box)}>
       <div
         className={cn(
           "absolute inset-x-0 top-0 overflow-hidden rounded-3xl border bg-card transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none",

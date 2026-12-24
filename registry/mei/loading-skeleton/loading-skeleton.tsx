@@ -26,6 +26,8 @@ export type LoadingSkeletonProps = {
   skeleton?: React.ReactNode;
   /** Read by screen readers while it loads. */
   label?: string;
+  /** Any CSS color for the blocks, which show a light shade of it. */
+  color?: string;
   className?: string;
   style?: React.CSSProperties;
 };
@@ -45,7 +47,7 @@ export function SkeletonBlock({ className, style }: { className?: string; style?
       data-skeleton-block
       style={style}
       className={cn(
-        "relative block h-3 overflow-hidden rounded-md bg-foreground/10 motion-reduce:!animate-none",
+        "relative block h-3 overflow-hidden rounded-md bg-[var(--bone,color-mix(in_oklab,var(--foreground)_10%,transparent))] motion-reduce:!animate-none",
         "group-data-[animation=pulse]/skeleton:animate-[mei-skeleton-pulse_1.8s_ease-in-out_infinite]",
         "group-data-[animation=wave]/skeleton:animate-[mei-skeleton-wave_2.2s_ease-in-out_infinite_both] group-data-[animation=wave]/skeleton:[animation-delay:calc(var(--delay,0)*1ms)]",
         "group-data-[animation=draw]/skeleton:animate-[mei-skeleton-draw_3.4s_cubic-bezier(0.4,0,0.2,1)_infinite_both] group-data-[animation=draw]/skeleton:[animation-delay:calc(var(--delay,0)*0.5ms)]",
@@ -204,11 +206,11 @@ function Blocks({ animation, children }: { animation: LoadingSkeletonAnimation; 
 }
 
 /** Stands in for content that is on its way, then dissolves into it. */
-export function LoadingSkeleton({ variant = "card", animation = "shimmer", count = variant === "card" ? 3 : 5, loading = true, children, skeleton, label = "Loading", className, style }: LoadingSkeletonProps) {
+export function LoadingSkeleton({ variant = "card", animation = "shimmer", count = variant === "card" ? 3 : 5, loading = true, children, skeleton, label = "Loading", color, className, style }: LoadingSkeletonProps) {
   const reduce = useReducedMotion();
   const quick = { duration: reduce ? 0 : 0.35 };
   return (
-    <div aria-busy={loading} style={style} className={cn("relative w-full", className)}>
+    <div aria-busy={loading} style={color ? ({ "--bone": `color-mix(in oklab, ${color} 28%, transparent)`, ...style } as React.CSSProperties) : style} className={cn("relative w-full", className)}>
       <span role="status" className="sr-only">{loading && label}</span>
       <AnimatePresence mode="popLayout" initial={false}>
         {loading ? (

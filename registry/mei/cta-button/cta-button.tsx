@@ -1,8 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring } from "motion/react";
+import { motion, useSpring } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
+import { inkOn } from "@/registry/mei/tint/tint";
 
 // surface and ink at rest, fill and fillInk for the badge that floods the button, light for the edge and the glow
 const variants = {
@@ -25,16 +27,20 @@ export type CtaButtonProps = {
   /** The label. */
   children: React.ReactNode;
   variant?: CtaButtonVariant;
+  /** Any CSS color instead of a variant: the badge has it, the button is a dark shade of it. */
+  color?: string;
   /** Sizes follow the font size, so text-sm or text-xl makes the whole button smaller or larger. */
   className?: string;
 } & (({ /** Makes it a link instead of a button. */ href: string } & Native<"a">) | ({ href?: undefined } & Native<"button">));
 
 /** A call to action whose arrow badge floods the whole button on hover. */
-export function CtaButton({ children, variant = "mono", className, ...props }: CtaButtonProps) {
+export function CtaButton({ children, variant = "mono", color, className, ...props }: CtaButtonProps) {
   const reduce = useReducedMotion();
   const x = useSpring(0, { stiffness: 260, damping: 18 });
   const y = useSpring(0, { stiffness: 260, damping: 18 });
-  const { surface, ink, fill, fillInk, light } = variants[variant];
+  const { surface, ink, fill, fillInk, light } = color
+    ? { surface: `color-mix(in oklab, ${color} 20%, #08080A)`, ink: "#FFFFFF", fill: color, fillInk: inkOn(color), light: color }
+    : variants[variant];
 
   const shared = {
     // leans towards the mouse; its own offset is taken out, or it would chase itself

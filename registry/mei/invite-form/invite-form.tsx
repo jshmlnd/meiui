@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { DropdownMenu, Tooltip } from "radix-ui";
 import { useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { cards, tint, type CardVariant } from "@/registry/mei/tint/tint";
 
 export type InviteRole = { value: string; label: string };
 
@@ -22,6 +23,8 @@ export function InviteForm({
   accessHint = "Viewers can comment, editors can change files, admins manage the team.",
   submitLabel = "Create invite",
   onInvite,
+  variant = "card",
+  color,
   className,
 }: {
   title?: string;
@@ -30,6 +33,9 @@ export function InviteForm({
   accessHint?: string;
   submitLabel?: string;
   onInvite?(v: { email: string; role: string }): void | Promise<void>;
+  variant?: CardVariant;
+  /** Any CSS color for the button and the icon. The label turns black or white to suit. */
+  color?: string;
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -66,10 +72,11 @@ export function InviteForm({
     <form
       onSubmit={submit}
       noValidate
-      className={cn("w-full max-w-[330px] space-y-3 rounded-3xl border border-border bg-card p-4 text-card-foreground shadow-xl shadow-black/40", className)}
+      style={tint(color)}
+      className={cn("w-full max-w-[330px] space-y-3 rounded-3xl p-4 text-card-foreground", cards[variant], className)}
     >
       <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+        <span className="flex size-10 items-center justify-center rounded-full bg-(--tint,var(--muted)) text-(color:--tint-ink,var(--muted-foreground))">
           <UserPlus className="size-4" aria-hidden />
         </span>
         <h3 className="text-base font-semibold">{title}</h3>

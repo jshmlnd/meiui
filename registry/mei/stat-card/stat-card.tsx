@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { animate, motion, useDragControls, useInView, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, motion, useDragControls, useInView, useMotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 import { CardGlow, glowPalettes, type GlowTone } from "./card-glow";
 import { statCardPresets, type StatCardPreset } from "./stat-card-presets";
 

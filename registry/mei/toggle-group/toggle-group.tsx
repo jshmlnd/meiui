@@ -4,6 +4,7 @@ import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion, use
 import { ToggleGroup as Primitive } from "radix-ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { tint } from "@/registry/mei/tint/tint";
 
 /**
  * default: a pill that stretches over to the next option; neighbors that are both on join up.
@@ -23,6 +24,8 @@ export type ToggleGroupProps = {
   /** Shows only the icons. Screen readers still get the labels. */
   hideLabels?: boolean;
   disabled?: boolean;
+  /** Any CSS color for what is on. Its label turns black or white to suit. */
+  color?: string;
   className?: string;
 } & (
   | {
@@ -89,7 +92,7 @@ function Marker({ box, variant, joined }: { box: Box; variant: ToggleGroupVarian
 
 /** A row of options, one or several of which are on. Arrow keys move between them. */
 export function ToggleGroup(props: ToggleGroupProps) {
-  const { items, label, variant = "default", hideLabels = false, disabled, required, className } = props;
+  const { items, label, variant = "default", hideLabels = false, disabled, required, color, className } = props;
   const multiple = props.type === "multiple";
   const id = useId();
   const reduce = useReducedMotion();
@@ -135,7 +138,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
       (variant === "gooey" || variant === "expand") && "rounded-full",
       className,
     ),
-    style: variant === "keys" ? undefined : { gap: GAP },
+    style: { ...tint(color), gap: variant === "keys" ? undefined : GAP },
   };
 
   const content = (

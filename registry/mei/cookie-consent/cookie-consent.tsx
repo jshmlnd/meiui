@@ -76,13 +76,15 @@ const surfaces: Record<CookieVariant, string> = {
   gradient: "border border-amber-500/30 bg-gradient-to-br from-amber-500/25 via-card to-card shadow-xl shadow-black/40",
 };
 
-// one colour recolours the surface; glass keeps its own look
+// one colour recolours the surface
 function surfaceTint(variant: CookieVariant, c?: string): React.CSSProperties | undefined {
-  if (!c || variant === "glass") return undefined;
+  if (!c) return undefined;
   const mix = (pct: number, base = "var(--card)") => `color-mix(in oklab, ${c} ${pct}%, ${base})`;
   switch (variant) {
     case "outline":
       return { borderColor: mix(65, "transparent") };
+    case "glass":
+      return { backgroundImage: `linear-gradient(to bottom right, ${mix(30, "transparent")}, ${mix(8, "transparent")})`, borderColor: mix(45, "transparent") };
     case "gradient":
       return { backgroundImage: `linear-gradient(135deg, ${mix(34)}, var(--card) 70%)`, borderColor: mix(40, "transparent") };
     case "flat":
@@ -104,7 +106,7 @@ export type CookieConsentProps = {
   celebration?: CookieCelebration;
   /** Look of the card and the pill: card, flat, outline, glass or gradient. */
   variant?: CookieVariant;
-  /** Recolours the surface (#rrggbb); glass ignores it. */
+  /** Recolours the surface (#rrggbb). */
   color?: string;
   onChoice?: (choice: CookieChoice) => void;
   className?: string;

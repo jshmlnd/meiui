@@ -1,14 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { ArrowRight, Check, ChevronsRight, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
+import { tint } from "@/registry/mei/tint/tint";
 
 const THUMB = 48;
 const PAD = 4;
 
 export const shouldConfirm = (x: number, travel: number) => travel > 0 && x >= travel * 0.9;
+
+export type SlideToConfirmVariant = "pill" | "fill" | "outline" | "square";
 
 export function SlideToConfirm({
   label = "Slide to pay",
@@ -16,6 +20,8 @@ export function SlideToConfirm({
   errorLabel = "Payment failed",
   onConfirm,
   disabled,
+  variant = "pill",
+  color,
   className,
 }: {
   label?: string;
@@ -24,6 +30,10 @@ export function SlideToConfirm({
   errorLabel?: string;
   onConfirm?: () => void | Promise<void>;
   disabled?: boolean;
+  /** fill: the track fills up behind the thumb. outline: no background. square: small corners. */
+  variant?: SlideToConfirmVariant;
+  /** Any CSS color for the thumb. Its arrow turns black or white to suit. */
+  color?: string;
   className?: string;
 }) {
   const reduce = useReducedMotion();
@@ -35,6 +45,8 @@ export function SlideToConfirm({
   const x = useMotionValue(0);
   const [travel, setTravel] = useState(0);
   const [status, setStatus] = useState<"idle" | "pending" | "done" | "error">("idle");
+  const corner = variant === "square" ? "rounded-xl" : "rounded-full";
+  const filled = useTransform(x, (v) => v + THUMB + PAD * 2);
   const labelOpacity = useTransform(x, [0, Math.max(travel, 1) * 0.6], [1, 0]);
 
   useEffect(() => {
@@ -78,13 +90,14 @@ export function SlideToConfirm({
   }, [settled]);
   const fade = reduce ? { duration: 0 } : { duration: 0.25 };
   return (
-    <div ref={track} className={cn("flex w-full flex-col items-center", className)}>
+    <div ref={track} style={tint(color)} className={cn("flex w-full flex-col items-center", className)}>
     <motion.div
       initial={false}
       animate={{ width: settled ? 56 : "100%" }}
       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30, delay: 0.08 }}
-      className={cn("relative flex h-14 select-none items-center overflow-hidden rounded-full bg-muted p-1 ring-1 ring-border shadow-xl shadow-black/40", disabled && "opacity-60")}
+      className={cn("relative flex h-14 select-none items-center overflow-hidden p-1 ring-1", corner, variant === "outline" ? "ring-foreground/30" : "bg-muted ring-border shadow-xl shadow-black/40", disabled && "opacity-60")}
     >
+      {variant === "fill" && <motion.span aria-hidden style={{ width: filled }} className={cn("absolute inset-y-0 left-0 bg-[color-mix(in_oklab,var(--tint,var(--foreground))_35%,transparent)]", corner)} />}
       <motion.span aria-hidden={settled || undefined} style={{ opacity: settled ? 0 : labelOpacity }} className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-medium text-muted-foreground">
         {label}
       </motion.span>
@@ -105,7 +118,7 @@ export function SlideToConfirm({
         initial={false}
         animate={{ opacity: settled ? 1 : 0, backgroundColor: status === "error" ? "#EF4444" : "#22C55E" }}
         transition={fade}
-        className="pointer-events-none absolute inset-0 z-20 outline-none flex items-center justify-center rounded-full text-sm font-medium text-white"
+        className={cn("pointer-events-none absolute inset-0 z-20 outline-none flex items-center justify-center text-sm font-medium text-white", corner)}
       >
         {settled && (
           <>
@@ -140,7 +153,7 @@ export function SlideToConfirm({
         animate={{ opacity: settled ? 0 : 1, scale: settled ? 0.6 : 1 }}
         transition={fade}
         style={{ x, width: THUMB, height: THUMB }}
-        className="relative z-10 flex shrink-0 cursor-grab items-center justify-center rounded-full bg-foreground text-background outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:cursor-grabbing disabled:cursor-not-allowed"
+        className={cn(variant === "square" ? "rounded-lg" : "rounded-full", "relative z-10 flex shrink-0 cursor-grab items-center justify-center bg-(--tint,var(--foreground)) text-(color:--tint-ink,var(--background)) outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:cursor-grabbing disabled:cursor-not-allowed")}
       >
         {status === "pending" ? <Loader2 className="size-5 animate-spin motion-reduce:animate-none" /> : <ArrowRight className="size-5" />}
       </motion.button>

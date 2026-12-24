@@ -4,9 +4,13 @@ import { useEffect, useRef } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
+export type NeurolinkVariant = "network" | "mesh" | "web" | "stars";
+
 export type NeurolinkProps = {
   /** Any CSS color, for the nodes and their links. */
   color?: string;
+  /** network: nodes and links. mesh: filled in between the links. web: only the links. stars: only the nodes. */
+  variant?: NeurolinkVariant;
   /** Nodes per 100 × 100 px. */
   density?: number;
   /** How close two nodes must be to link up, in px. */
@@ -42,7 +46,7 @@ const newNode = (width: number, height: number): Node => {
 export const linkStrength = (a: Point, b: Point, reach: number) => Math.max(0, 1 - Math.hypot(a.x - b.x, a.y - b.y) / reach);
 
 /** A drifting network that links up around the pointer, behind whatever you put inside. */
-export function Neurolink({ color = "#22D3EE", density = 1.5, linkDistance = 150, speed = 1, signals = true, interactive = true, children, className }: NeurolinkProps) {
+export function Neurolink({ color = "#22D3EE", variant = "network", density = 1.5, linkDistance = 150, speed = 1, signals = true, interactive = true, children, className }: NeurolinkProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const inView = useInView(ref);
@@ -122,12 +126,30 @@ export function Neurolink({ color = "#22D3EE", density = 1.5, linkDistance = 150
       ctx.clearRect(0, 0, width, height);
 
       const shades: [Point, Point][][] = Array.from({ length: SHADES }, () => []);
-      for (let i = 0; i < all.length; i++)
+      const facets: Path2D[] = variant === "mesh" ? Array.from({ length: SHADES }, () => new Path2D()) : [];
+      for (let i = 0; i < all.length && variant !== "stars"; i++) {
+        const near: number[] = []; // what this node links to, for the facets
         for (let j = i + 1; j < all.length; j++) {
           if (Math.abs(all[i].x - all[j].x) >= reach || Math.abs(all[i].y - all[j].y) >= reach) continue;
           const strength = linkStrength(all[i], all[j], reach * seen);
           if (strength > 0) shades[Math.min(SHADES - 1, Math.floor(strength * SHADES))].push([all[i], all[j]]);
+          if (!facets.length || strength <= 0) continue;
+          for (const k of near) {
+            const across = Math.min(strength, linkStrength(all[i], all[k], reach * seen), linkStrength(all[j], all[k], reach * seen));
+            if (across <= 0) continue;
+            const facet = facets[Math.min(SHADES - 1, Math.floor(across * SHADES))];
+            facet.moveTo(all[i].x, all[i].y);
+            facet.lineTo(all[j].x, all[j].y);
+            facet.lineTo(all[k].x, all[k].y);
+            facet.closePath();
+          }
+          near.push(j);
         }
+      }
+      facets.forEach((facet, i) => {
+        ctx.globalAlpha = 0.28 * ((i + 0.5) / SHADES);
+        ctx.fill(facet);
+      });
       ctx.lineWidth = 1;
       shades.forEach((links, i) => {
         if (!links.length) return;
@@ -170,7 +192,8 @@ export function Neurolink({ color = "#22D3EE", density = 1.5, linkDistance = 150
 
       ctx.lineWidth = 1;
       for (const n of all) {
-        const radius = (n.size + n.glow * 1.5) * seen;
+        if (variant === "web" && n.glow < 0.02) continue; // a node only shows as a signal reaches it
+        const radius = (n.size + n.glow * 1.5) * seen * (variant === "web" ? n.glow : 1);
         if (n.glow > 0.02) {
           dot(n, radius + 7 * n.glow, 0.2 * n.glow);
           ctx.fill();
@@ -244,7 +267,7 @@ export function Neurolink({ color = "#22D3EE", density = 1.5, linkDistance = 150
       listeners.abort();
       cancelAnimationFrame(frame);
     };
-  }, [color, density, linkDistance, speed, signals, interactive, reduce, inView]);
+  }, [color, variant, density, linkDistance, speed, signals, interactive, reduce, inView]);
 
   return (
     <div className={cn("relative isolate overflow-hidden", className)}>

@@ -1,6 +1,6 @@
 "use client";
 
-// Shared by Shader Gradient, Shader Wave, Shader Ray, Hero Dithering and Vortex: runs a small color shader behind some content.
+// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak and Light Flow: runs a small color shader behind some content.
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
@@ -12,6 +12,10 @@ export type ShaderCanvasProps = {
   colors: string[];
   /** Extra uniforms: numbers become floats, strings are CSS colors and become vec3. */
   values?: Record<string, number | string>;
+  /** Characters the shader can draw with glyph(index, uv), in cells of glyphSize canvas pixels. width and height are of one cell in CSS px. */
+  glyphs?: { characters: string; width: number; height: number };
+  /** Address of an image the shader can read with texture2D(picture, uv), y up. It is black until loaded. */
+  picture?: string;
   speed?: number;
   /** CSS background shown when WebGL is missing. */
   background: string;
@@ -26,6 +30,11 @@ precision highp float;
 uniform vec2 size;
 uniform float time, ratio, count, grain; // ratio is canvas pixels per CSS px, grain is 0 to 1
 uniform vec3 colors[6];
+uniform sampler2D sheet, picture;
+uniform float glyphCount;
+uniform vec2 glyphSize;
+
+float glyph(float i, vec2 uv) { return texture2D(sheet, vec2((i + uv.x) / glyphCount, uv.y)).a; }
 
 float hash(vec2 p) { vec3 q = fract(p.xyx * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float noise(vec2 p) {
@@ -85,34 +94,73 @@ function toRgb(canvas: HTMLCanvasElement, color: string) {
   return [r / 255, g / 255, b / 255] as const;
 }
 
-export function ShaderCanvas({ shade, colors, values = {}, speed = 1, background, children, className }: ShaderCanvasProps) {
+/** All characters side by side at the size they are shown, so none of them is scaled. */
+function drawGlyphs(canvas: HTMLCanvasElement, characters: string[], width: number, height: number) {
+  const sheet = document.createElement("canvas");
+  sheet.width = width * characters.length;
+  sheet.height = height;
+  const pen = sheet.getContext("2d");
+  if (!pen) return null;
+  pen.font = `700 ${width / 0.6}px ${getComputedStyle(canvas).fontFamily}`; // monospace characters are 0.6em wide
+  pen.textAlign = "center";
+  pen.textBaseline = "middle";
+  characters.forEach((character, i) => {
+    pen.save();
+    pen.beginPath();
+    pen.rect(i * width, 0, width, height); // wide characters must not spill into their neighbour
+    pen.clip();
+    pen.fillText(character, (i + 0.5) * width, height * 0.54);
+    pen.restore();
+  });
+  return sheet;
+}
+
+export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, speed = 1, background, children, className }: ShaderCanvasProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const gpu = useRef<Gpu | null>(null);
   const time = useRef(8); // starts mid-flow
   const inView = useInView(ref);
   const [restored, setRestored] = useState(0);
-  const settings = JSON.stringify({ colors, values }); // compared by content: callers pass new objects every render
+  const [loaded, setLoaded] = useState(0);
+  const settings = JSON.stringify({ colors, values, glyphs }); // compared by content: callers pass new objects every render
 
   // the browser can drop the GPU context (sleep, too many canvases); rebuild when it comes back
   useEffect(() => {
     const canvas = ref.current!;
     gpu.current = setup(canvas, shade);
+    const image = new Image();
+    if (gpu.current && picture) {
+      const { gl, at } = gpu.current;
+      image.onload = () => {
+        gl.activeTexture(gl.TEXTURE1); // the first one holds the characters
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.uniform1i(at("picture"), 1);
+        setLoaded((n) => n + 1);
+      };
+      image.src = picture;
+    }
     const lost = (e: Event) => e.preventDefault(); // asks the browser to restore it
     const back = () => setRestored((n) => n + 1);
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", back);
     return () => {
+      image.onload = null;
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", back);
     };
-  }, [shade, restored]);
+  }, [shade, picture, restored]);
 
   useEffect(() => {
     const canvas = ref.current!;
     if (!gpu.current || !inView) return;
     const { gl, at } = gpu.current;
-    const { colors, values } = JSON.parse(settings) as Required<Pick<ShaderCanvasProps, "colors" | "values">>;
+    const { colors, values, glyphs } = JSON.parse(settings) as Required<Pick<ShaderCanvasProps, "colors" | "values">> & Pick<ShaderCanvasProps, "glyphs">;
     // shortcut: read once per change, so var() colors that differ by theme need a re-render after a theme switch
     const list = (colors.length ? colors : ["#000"]).slice(0, 6).map((c) => toRgb(canvas, c));
     gl.uniform3fv(at("colors"), list.flat());
@@ -127,6 +175,8 @@ export function ShaderCanvas({ shade, colors, values = {}, speed = 1, background
       gl.uniform1f(clock, time.current);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
+    const texture = glyphs ? gl.createTexture() : null;
+    let drawn = ""; // which sheet of characters the texture holds
     const resize = () => {
       const ratio = Math.min(2, devicePixelRatio || 1); // past 2x costs a lot and looks the same
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
@@ -134,6 +184,23 @@ export function ShaderCanvas({ shade, colors, values = {}, speed = 1, background
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(at("size"), canvas.width, canvas.height);
       gl.uniform1f(at("ratio"), ratio);
+      if (glyphs) {
+        const characters = [...glyphs.characters];
+        const width = Math.max(2, Math.round(glyphs.width * ratio));
+        const height = Math.max(2, Math.round(glyphs.height * ratio));
+        const id = `${width} ${height}`;
+        const sheet = id === drawn ? null : drawGlyphs(canvas, characters, width, height);
+        if (sheet) {
+          drawn = id;
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet);
+          for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
+          for (const size of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, size, gl.NEAREST);
+          gl.uniform1f(at("glyphCount"), characters.length);
+          gl.uniform2f(at("glyphSize"), width, height);
+        }
+      }
       draw(); // resizing clears the canvas
     };
     resize();
@@ -155,12 +222,13 @@ export function ShaderCanvas({ shade, colors, values = {}, speed = 1, background
     return () => {
       ro.disconnect();
       cancelAnimationFrame(frame);
+      gl.deleteTexture(texture);
     };
-  }, [shade, settings, speed, reduce, inView, restored]);
+  }, [shade, settings, speed, reduce, inView, restored, loaded]);
 
   return (
     <div style={{ background }} className={cn("relative isolate overflow-hidden", className)}>
-      <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full" />
+      <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full font-mono" />
       {children}
     </div>
   );

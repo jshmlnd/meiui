@@ -3,6 +3,7 @@
 import * as React from "react";
 import { animate, AnimatePresence, motion, motionValue, useMotionValue, usePresence, useReducedMotion, useTransform, useVelocity, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
+import { paint } from "@/registry/mei/tint/tint";
 
 export type GooeyAutofillSuggestion = {
   /** Goes into the field. */
@@ -22,6 +23,8 @@ export type GooeyAutofillProps = Omit<React.ComponentProps<"input">, "value" | "
   onValueChange?: (value: string) => void;
   /** Called when a suggestion is picked, for example to fill the other fields. */
   onPick?: (suggestion: GooeyAutofillSuggestion) => void;
+  /** Any CSS color for the field and its drops. The text on them turns black or white to suit. */
+  color?: string;
 };
 
 /**
@@ -95,14 +98,14 @@ function Option({ id, index, y, active, suggestion, onHover, onPick }: { id: str
       <motion.span aria-hidden className="absolute inset-1 rounded-xl bg-muted" initial={false} animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.94 }} transition={reduce ? still : { type: "spring", stiffness: 500, damping: 30 }} />
       {suggestion.icon && <span aria-hidden className="relative flex shrink-0 text-muted-foreground [&_svg]:size-4">{suggestion.icon}</span>}
       <span className="relative min-w-0">
-        <span className="block truncate text-sm font-medium">{suggestion.value}</span>
+        <span className="block truncate text-sm font-medium text-foreground">{suggestion.value}</span>
         {suggestion.description && <span className="block truncate text-xs text-muted-foreground">{suggestion.description}</span>}
       </span>
     </motion.li>
   );
 }
 
-export function GooeyAutofill({ label, variant = "above", suggestions, value, defaultValue = "", onValueChange, onPick, name, form, disabled, placeholder, className, ref, onChange, onFocus, onBlur, onClick, onKeyDown, ...props }: GooeyAutofillProps) {
+export function GooeyAutofill({ label, variant = "above", suggestions, value, defaultValue = "", onValueChange, onPick, name, form, disabled, placeholder, color, className, ref, onChange, onFocus, onBlur, onClick, onKeyDown, ...props }: GooeyAutofillProps) {
   const floating = variant === "floating";
   const reduce = useReducedMotion();
   const id = React.useId().replace(/[^A-Za-z0-9_-]/g, "");
@@ -172,7 +175,7 @@ export function GooeyAutofill({ label, variant = "above", suggestions, value, de
       {/* the label wraps the input, which has no id to point at */}
       <label className={cn("block", disabled && "opacity-50")}>
         {!floating && <span className="mb-2 block text-sm font-medium text-foreground">{label}</span>}
-        <span className="relative block h-14">
+        <span className="relative block h-14" style={paint(color)}>
           {/* smudges whatever is under the list, which would show between the drops */}
           <AnimatePresence>
             {expanded && <motion.span aria-hidden className="pointer-events-none absolute -inset-x-1 top-full rounded-2xl backdrop-blur-md" style={{ height: top(matches.length) - FIELD }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={reduce ? still : { duration: 0.2 }} />}
@@ -270,7 +273,7 @@ export function GooeyAutofill({ label, variant = "above", suggestions, value, de
       </label>
       {name && <input type="hidden" name={name} form={form} value={current} disabled={disabled} />}
       {expanded && (
-        <ul id={`list-${id}`} role="listbox" aria-label={label} className="absolute inset-x-0 bottom-14 h-0">
+        <ul id={`list-${id}`} role="listbox" aria-label={label} className="absolute inset-x-0 bottom-14 h-0" style={paint(color)}>
           {matches.map((s, i) => (
             <Option key={keyOf(s)} id={`option-${id}-${i}`} index={i} y={heightOf(keyOf(s))} active={i === active} suggestion={s} onHover={() => setActive(i)} onPick={() => pick(s)} />
           ))}

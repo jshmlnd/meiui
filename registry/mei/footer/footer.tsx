@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useAnimate, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useAnimate, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 
 export type FooterLink = { label: string; href: string; /** Small pill after the label, e.g. "New". */ badge?: string };
 export type FooterColumn = { title: string; links: FooterLink[] };

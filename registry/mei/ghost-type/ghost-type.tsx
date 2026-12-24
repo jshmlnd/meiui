@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
+
+const carets = {
+  bar: "top-1/2 left-[0.04em] h-[1em] w-[0.07em] -translate-y-1/2 rounded-full",
+  block: "top-1/2 left-[0.04em] h-[1.05em] w-[0.55em] -translate-y-1/2 rounded-[0.08em] mask-[linear-gradient(#0009,#0009)]",
+  underscore: "bottom-0 left-[0.04em] h-[0.08em] w-[0.55em] rounded-full",
+};
+export type GhostTypeVariant = keyof typeof carets;
 
 export type GhostTypeProps = {
   /** The opening, typed once. */
@@ -13,6 +21,8 @@ export type GhostTypeProps = {
   as?: "h1" | "h2" | "h3" | "p";
   /** Any CSS color: the caret and the key hint. */
   accent?: string;
+  /** The shape of the caret. */
+  variant?: GhostTypeVariant;
   /** Key shown after the suggestion; "" hides it. */
   hint?: string;
   /** Average time per typed character, in ms. */
@@ -52,6 +62,7 @@ export function GhostType({
   completions,
   as: Tag = "h2",
   accent = "#A78BFA",
+  variant = "bar",
   hint = "Tab",
   charMs = 55,
   ghostMs = 1200,
@@ -120,7 +131,7 @@ export function GhostType({
             animate={{ opacity: idle ? [1, 1, 0, 0] : 1 }}
             transition={idle ? { duration: 1, times: [0, 0.5, 0.5, 1], repeat: Infinity, ease: "linear" } : { duration: 0 }}
             style={{ backgroundColor: accent }}
-            className="absolute left-[0.04em] top-1/2 h-[1em] w-[0.07em] -translate-y-1/2 rounded-full"
+            className={cn("absolute", carets[variant])}
           />
         </span>
         {/* unwritten text is always laid out, so words never jump lines while being typed */}

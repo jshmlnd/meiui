@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 
 export type NotificationItem = {
   id: string;
@@ -34,6 +35,8 @@ function rowTint(variant: NotificationVariant, c: string, c2?: string): React.CS
   switch (variant) {
     case "outline":
       return ring(65);
+    case "glass":
+      return { backgroundImage: `linear-gradient(to bottom right, color-mix(in oklab, ${c} 30%, transparent), color-mix(in oklab, ${c} 8%, transparent))`, ...ring(45) };
     case "gradient":
       // one colour fades into the card; with no colour set, the item's two gradient colours blend
       return {
@@ -63,14 +66,15 @@ export function NotificationStack({
   showAvatar?: boolean;
   /** Look of each row: card, flat, outline, glass, tinted or gradient (both use the item's gradient colours). */
   variant?: NotificationVariant;
-  /** Tint every row with one colour (#rrggbb); glass ignores it. Tinted and gradient rows use their own gradient colours when this is unset. */
+  /** Tint every row with one colour (#rrggbb). Tinted and gradient rows use their own gradient colours when this is unset. */
   color?: string;
   className?: string;
 }) {
   const reduce = useReducedMotion();
   return (
     <ul className={cn("relative flex w-full flex-col gap-2.5", className)} style={{ maxWidth: width }}>
-      <AnimatePresence initial={!reduce} mode="popLayout">
+      {/* the key starts it over, already in place, once reduced motion is known: the entrance is under way by then */}
+      <AnimatePresence key={String(reduce)} initial={!reduce} mode="popLayout">
         {items.map((item, i) => (
           <motion.li
             key={item.id}
@@ -86,7 +90,7 @@ export function NotificationStack({
             dragMomentum={false}
             style={{
               touchAction: "pan-y",
-              ...((variant === "tinted" || variant === "gradient" || (color && variant !== "glass")) &&
+              ...((variant === "tinted" || variant === "gradient" || color) &&
                 rowTint(variant, color ?? item.gradient?.[0] ?? "#A78BFA", color ? undefined : item.gradient?.[1])),
             }}
             onDragEnd={(_, info) => {

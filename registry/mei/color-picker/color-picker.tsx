@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ScrubSlider } from "@/registry/mei/scrub-slider/scrub-slider";
 import { formatColor, hsvToRgb, parseColor } from "./color";
 import type { ColorFormat, Hsva } from "./color";
+import { cards, dress, type CardVariant } from "@/registry/mei/tint/tint";
 
 export const DEFAULT_SWATCHES = [
   "#3B82F6", "#F97316", "#9333EA", "#A855F7", "#EF4444", "#10B981", "#EAB308", "#EC4899",
@@ -25,6 +26,9 @@ export type ColorPickerProps = {
   swatches?: string[];
   /** Turn off where the color has to be solid: hides the opacity sliders. */
   alpha?: boolean;
+  variant?: CardVariant;
+  /** Any CSS color for the card itself. Its text turns black or white to suit. */
+  color?: string;
   className?: string;
 };
 
@@ -64,6 +68,8 @@ export function ColorPicker({
   onFormatChange,
   swatches = DEFAULT_SWATCHES,
   alpha = true,
+  variant = "card",
+  color: cardColor,
   className,
 }: ColorPickerProps) {
   const reduce = useReducedMotion();
@@ -131,7 +137,7 @@ export function ColorPicker({
   };
 
   return (
-    <div className={cn("w-72 rounded-3xl border border-border bg-card p-4 text-card-foreground shadow-xl shadow-black/40", className)}>
+    <div style={dress(variant, cardColor)} className={cn("w-72 rounded-3xl p-4 text-card-foreground", cards[variant], className)}>
       <div
         ref={area}
         role="slider"
@@ -235,6 +241,7 @@ export function ColorPicker({
               position="popper"
               sideOffset={6}
               align="start"
+              style={dress(variant, cardColor)}
               className="z-50 min-w-28 overflow-hidden rounded-2xl border border-border bg-card p-1.5 text-card-foreground shadow-2xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 motion-reduce:animate-none"
             >
               <Select.Viewport>

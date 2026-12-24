@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { Bell, BellRing } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { tint } from "@/registry/mei/tint/tint";
 
 /** Rotate keyframes for the bell ring; undefined when motion is reduced. */
 export const ringAnimation = (reduced: boolean | null) =>
@@ -15,12 +16,23 @@ function RollLabel(props: React.ComponentProps<typeof motion.span>) {
   return <motion.span aria-hidden={!present || undefined} className="block whitespace-nowrap" {...props} />;
 }
 
+// off, then on
+const looks = {
+  solid: ["bg-muted text-foreground", "bg-(--tint,var(--foreground)) text-(color:--tint-ink,var(--background))"],
+  soft: ["bg-muted text-foreground", "bg-[color-mix(in_oklab,var(--tint,var(--foreground))_18%,var(--background))] text-foreground"],
+  outline: ["text-foreground inset-ring inset-ring-foreground/30", "text-(color:--tint,var(--foreground)) inset-ring-2 inset-ring-current"],
+  ghost: ["text-muted-foreground hover:bg-muted hover:text-foreground", "text-(color:--tint,var(--foreground)) hover:bg-muted"],
+};
+export type NotifyButtonVariant = keyof typeof looks;
+
 export function NotifyButton({
   subscribed,
   defaultSubscribed = false,
   onSubscribedChange,
   label = "Notify me",
   subscribedLabel = "You'll be notified",
+  variant = "solid",
+  color,
   className,
 }: {
   subscribed?: boolean;
@@ -28,6 +40,9 @@ export function NotifyButton({
   onSubscribedChange?: (v: boolean) => void;
   label?: string;
   subscribedLabel?: string;
+  variant?: NotifyButtonVariant;
+  /** Any CSS color for the button once it is on; the outline and ghost looks take it as their text. */
+  color?: string;
   className?: string;
 }) {
   const reduced = useReducedMotion();
@@ -50,7 +65,7 @@ export function NotifyButton({
       layout
       aria-pressed={on}
       transition={t}
-      style={{ borderRadius: 9999 }}
+      style={{ ...tint(color), borderRadius: 9999 }}
       onClick={() => {
         const next = !on;
         if (subscribed === undefined) setInner(next);
@@ -58,7 +73,7 @@ export function NotifyButton({
       }}
       className={cn(
         "relative inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        on ? "bg-foreground text-background" : "bg-muted text-foreground",
+        looks[variant][on ? 1 : 0],
         className,
       )}
     >

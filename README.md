@@ -51,8 +51,8 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `animated-checkbox`: Form checkbox that squishes when pressed, fills with a spring and draws its check mark, with a partly selected state.
 - `gooey-autofill`: Text field whose own suggestions drip out of it like liquid, in place of the browser's autofill popup.
 - `neurolink`: Background of drifting nodes that link up, pass signals along and connect to the pointer.
-- `vertical-accordion`: Upright image panels with sideways titles that spring open on hover to fill with their image.
-- `hero-dithering`: Hero section over a slowly flowing gradient drawn in retro dithered dots, with six color variants.
+- `vertical-accordion`: Books on a shelf that turn to show their cover.
+- `dithering`: A section over a slowly flowing gradient drawn in retro dithered dots, with six color variants or your own colors.
 - `vortex`: Hero section with its text beside a turning vortex of dithered dots, in seven color variants.
 - `cta-button`: Call-to-action button with a light running around its edge and an arrow badge that floods it on hover, in seven themes.
 - `feature-cards`: Grid of feature cards that rises into view and reacts to the pointer, in four styles and seven themes.
@@ -62,6 +62,19 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `search`: An animated search field in five variations: plain, morphing, gooey, typewriter and a panel of suggestions.
 - `rich-text-editor`: A text editor with animated tools in four variations: toolbar, bubble, dock and slash menu.
 - `loading-skeleton`: Animated placeholders in six layouts and four animations that adapt to the room they get and dissolve into your content.
+- `pagination`: Page numbers in five animated variations: pill, gooey, underline, dots and a rolling counter, that shorten themselves to fit.
+- `counter`: A number that animates into view and whenever it changes, in five variations: roll, count, flip, blur and gooey.
+- `peek`: Hover a link to peek at what is behind it, in five variations. One card glides from link to link.
+- `voxel-wave`: A land of tiny cubes with glowing waves rolling through it, in six color variants and three patterns.
+- `light-streak`: Streaks of grainy light gliding along curved lines, in six color variants and three patterns.
+- `phone`: A real 3D phone with your picture or video on its screen, to drag around and see from every side, in three finishes.
+- `tablet`: A real 3D tablet with your picture or video on its screen, to drag around and see from every side, in three finishes.
+- `laptop`: A real 3D laptop that opens to show your picture or video, to drag around and see from every side, in three finishes.
+- `browser`: A browser window around your own pages, with working tabs, an address that types itself and four variants.
+- `terminal`: A terminal that types your commands, works on them and prints the answers, in four variants from a plain window to an old glowing screen.
+- `application`: The window of a desktop app that springs out of its icon and folds back into it, with working views in four layouts.
+- `id-card`: A 3D badge that drops in on its lanyard and swings when you pull it, with your own photo, name and color, in four looks.
+- `visa-card`: A 3D bank card with your own bank, name and color, to drag around and turn over, in metal, plastic, glass or holographic foil.
 
 ## Licence
 

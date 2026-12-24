@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Check, PartyPopper } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
 import { CONFETTI_COLORS, makeConfetti, type ConfettiPiece } from "./confetti";
+import { inkOn } from "@/registry/mei/tint/tint";
 
 export type CelebrateButtonProps = {
   label?: string;
@@ -14,7 +16,18 @@ export type CelebrateButtonProps = {
   resetAfter?: number;
   particleCount?: number;
   colors?: string[];
+  /** burst: out in every direction. fountain: up, then down. rain: from above. */
+  variant?: "burst" | "fountain" | "rain";
+  /** Any CSS color for the button, orange without it. The label turns black or white to suit. */
+  color?: string;
   className?: string;
+};
+
+/** Where a piece flies: the start, the turn and the end. */
+const paths = {
+  burst: (x: number, y: number) => ({ x: [0, x, x], y: [0, y, y + 60] }),
+  fountain: (x: number, y: number) => ({ x: [0, x * 0.45, x * 0.7], y: [0, -90 - Math.abs(y) * 0.9, 130] }),
+  rain: (x: number, y: number) => ({ x: [x * 1.3, x * 1.35, x * 1.4], y: [-240 - Math.abs(y) * 0.4, -90, 150] }),
 };
 
 const BURST_MS = 2000;
@@ -26,6 +39,8 @@ export function CelebrateButton({
   resetAfter,
   particleCount = 80,
   colors = CONFETTI_COLORS,
+  variant = "burst",
+  color,
   className,
 }: CelebrateButtonProps) {
   const reduce = useReducedMotion();
@@ -88,7 +103,8 @@ export function CelebrateButton({
             ref={buttonRef}
             type="button"
             onClick={complete}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FB923C] to-[#EA580C] px-8 py-4 text-base font-bold text-white shadow-[0_8px_30px_rgba(249,115,22,0.45)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            style={{ "--from": color ? `color-mix(in oklab, ${color} 82%, white)` : "#FB923C", "--to": color ?? "#EA580C", color: color ? inkOn(color) : "#fff" } as React.CSSProperties}
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-(--from) to-(--to) px-8 py-4 text-base font-bold shadow-[0_8px_30px_color-mix(in_oklab,var(--to)_45%,transparent)] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             whileTap={reduce ? undefined : { scale: 0.96 }}
             exit={{ opacity: 0, scale: 0.8 }}
             transition={reduce ? { duration: 0 } : { duration: 0.2 }}
@@ -103,6 +119,7 @@ export function CelebrateButton({
           {pieces.map((p) => {
             const x = Math.cos(p.angle) * p.distance;
             const y = Math.sin(p.angle) * p.distance;
+            const path = paths[variant](x, y);
             return (
               <motion.span
                 key={p.id}
@@ -117,8 +134,8 @@ export function CelebrateButton({
                   borderRadius: p.shape === "circle" ? "9999px" : undefined,
                   clipPath: p.shape === "triangle" ? "polygon(50% 0, 100% 100%, 0 100%)" : undefined,
                 }}
-                initial={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
-                animate={{ x: [0, x, x], y: [0, y, y + 60], opacity: [1, 1, 0], rotate: [0, p.rotate, p.rotate * 1.5] }}
+                initial={{ x: path.x[0], y: path.y[0], opacity: 1, rotate: 0 }}
+                animate={{ ...path, opacity: [1, 1, 0], rotate: [0, p.rotate, p.rotate * 1.5] }}
                 transition={{ duration: 1.6, delay: p.delay, times: [0, 0.35, 1], ease: "easeOut" }}
               />
             );
