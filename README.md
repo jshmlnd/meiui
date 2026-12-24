@@ -52,7 +52,7 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `gooey-autofill`: Text field whose own suggestions drip out of it like liquid, in place of the browser's autofill popup.
 - `neurolink`: Background of drifting nodes that link up, pass signals along and connect to the pointer.
 - `vertical-accordion`: Books on a shelf that turn to show their cover.
-- `dithering`: A section over a slowly flowing gradient drawn in retro dithered dots, with six color variants or your own colors.
+- `dithering`: A slowly flowing gradient drawn in retro dithered dots, with six color variants or your own colors. Text in the middle is optional.
 - `vortex`: Hero section with its text beside a turning vortex of dithered dots, in seven color variants.
 - `cta-button`: Call-to-action button with a light running around its edge and an arrow badge that floods it on hover, in seven themes.
 - `feature-cards`: Grid of feature cards that rises into view and reacts to the pointer, in four styles and seven themes.
@@ -75,6 +75,22 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `application`: The window of a desktop app that springs out of its icon and folds back into it, with working views in four layouts.
 - `id-card`: A 3D badge that drops in on its lanyard and swings when you pull it, with your own photo, name and color, in four looks.
 - `visa-card`: A 3D bank card with your own bank, name and color, to drag around and turn over, in metal, plastic, glass or holographic foil.
+- `badge`: A small label that pops in and springs to a new width when its text changes, in five variations: solid, soft, outline, dot and shine.
+- `alert`: A message in the page whose icon is drawn as it arrives, for four kinds of news and in five variations: soft, solid, outline, bar and glow.
+- `progress-bar`: Shows how far along something is, springing to each new value, in five variations: light, stripes, steps, gooey and a ring.
+- `spinner`: Shows that something is going on, in six variations: ring, dots, bars, gooey, orbit and grid.
+- `switch`: An on/off switch whose knob stretches as it crosses, in five variations: plain, flooding, gooey, icon and outline.
+- `drawer`: A panel that comes in from any edge of the window and can be pulled shut, in five variations: plain, floating, elastic, swinging and glass.
+- `image-viewer`: Small pictures that grow out of the page into a full-screen viewer to swipe, zoom and pull shut, laid out in four ways: grid, cover, strip and stack.
+- `table`: A table whose rows travel to their new places when it is sorted, in five variations: plain, striped, grid, cards and a gliding highlight.
+- `context-menu`: A menu on right-click, or on press and hold, in five variations: springy, gooey, cascading, radial and glass.
+- `preview-link-card`: A link in running text that shows a card about its page on hover, in five variations: pop, tilt, flip, reveal and compact.
+- `morph-text`: Text that turns from one word into the next, in four variations: travelling letters, blur, scramble and flip.
+- `sliding-text`: A place in a line of text where one word slides away and the next takes over, in five variations: roll, letters, wheel, box and side.
+- `gooey-text`: Large text that behaves like a liquid, in four variations: it melts, pools, drips and swells.
+- `video-player`: A video with animated controls in four styles (glass, gooey, minimal, panel), chapters, captions, a picture above the timeline, and light that falls around it.
+- `mei-icons`: Icons as components, with a size and a color.
+- `mei-logos`: Logos as components, in any color or in their brand's own.
 
 ## Licence
 

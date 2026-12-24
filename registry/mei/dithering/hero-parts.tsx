@@ -34,7 +34,7 @@ export type HeroTextProps = {
   children?: React.ReactNode;
 };
 
-export function HeroText({ title, description, badge, children, centered }: HeroTextProps & { centered?: boolean }) {
+export function HeroText({ title, description, badge, children, centered }: Partial<HeroTextProps> & { centered?: boolean }) {
   return (
     <div className={cn("grid gap-6", centered ? "justify-items-center" : "justify-items-start")}>
       {badge && (
@@ -42,9 +42,11 @@ export function HeroText({ title, description, badge, children, centered }: Hero
           {badge}
         </Rise>
       )}
-      <Rise order={1}>
-        <h1 className={cn("text-4xl font-semibold tracking-tight text-balance", centered ? "sm:text-6xl" : "@4xl:text-5xl")}>{title}</h1>
-      </Rise>
+      {title && (
+        <Rise order={1}>
+          <h1 className={cn("text-4xl font-semibold tracking-tight text-balance", centered ? "sm:text-6xl" : "@4xl:text-5xl")}>{title}</h1>
+        </Rise>
+      )}
       {description && (
         <Rise order={2}>
           <p className={cn("max-w-lg text-base text-pretty text-white/80", centered ? "sm:text-lg" : "@4xl:text-lg")}>{description}</p>

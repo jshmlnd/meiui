@@ -11,7 +11,7 @@ const shapes = ["square", "round", "diamond"] as const;
 export type DitheringVariant = keyof typeof ditheringColors;
 export type DitheringShape = (typeof shapes)[number];
 
-export type DitheringProps = HeroTextProps & {
+export type DitheringProps = Partial<HeroTextProps> & {
   variant?: DitheringVariant;
   /** Your own gradient instead of a variant: two to six CSS colors, the first is the background, so keep it dark under the white text. */
   colors?: string[];
@@ -21,7 +21,7 @@ export type DitheringProps = HeroTextProps & {
   shape?: DitheringShape;
   /** Size of the flowing shapes: 1 is normal, 2 is twice as large. */
   scale?: number;
-  /** How far the color reaches in towards the text: 1 is normal, 0 leaves only the ground color. */
+  /** How far the color reaches in towards the middle: 1 is normal, 0 leaves only the ground color. */
   spread?: number;
   /** How bright the dots are: 1 is normal, 0 turns them off. */
   intensity?: number;
@@ -48,7 +48,7 @@ float toneAt(vec2 uv) {
   }
   float flow = 0.65 * noise(p * 1.6 + t * 0.35) + 0.35 * noise(p * 3.4 - t * 0.5 + 7.0);
   // a rounded shape around the text, however big that is, stays dark; color builds up from there to the corners
-  vec2 middle = 0.5 * vec2(textWidth, textHeight) * ratio;
+  vec2 middle = 0.5 * max(vec2(textWidth, textHeight), 40.0) * ratio; // without text, only a small spot
   float corner = around(size * 0.5 / middle);
   float edge = smoothstep(0.0, 1.05, max(around(abs(uv) * size / middle) - 1.0, 0.0) / max(corner - 1.0, 0.4) * (0.3 + 1.6 * flow));
   return clamp(edge * (0.3 + 1.1 * flow) * spread, 0.0, 1.0);
@@ -76,7 +76,7 @@ vec3 shade(vec2 px) {
   return c;
 }`;
 
-/** A section over a slowly flowing gradient, drawn in retro dithered dots. */
+/** A slowly flowing gradient, drawn in retro dithered dots. Any text goes in the middle, which then stays dark. */
 export function Dithering({ variant = "aurora", colors = ditheringColors[variant], pixelSize = 3, shape = "square", scale = 1, spread = 1, intensity = 1, glow = 0, speed, className, ...text }: DitheringProps) {
   const box = useRef<HTMLDivElement>(null);
   const [[textWidth, textHeight], setTextSize] = useState([600, 320]);

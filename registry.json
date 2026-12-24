@@ -903,7 +903,7 @@
       "name": "dithering",
       "type": "registry:component",
       "title": "Dithering",
-      "description": "A section over a slowly flowing gradient drawn in retro dithered dots, with six color variants or your own colors.",
+      "description": "A slowly flowing gradient drawn in retro dithered dots, with six color variants or your own colors. Text in the middle is optional.",
       "registryDependencies": [
         "utils"
       ],
@@ -1559,6 +1559,466 @@
         },
         {
           "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "description": "A small label that pops in and springs to a new width when its text changes, in five variations: solid, soft, outline, dot and shine.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/badge/badge.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "A message in the page whose icon is drawn as it arrives, for four kinds of news and in five variations: soft, solid, outline, bar and glow.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/alert/alert.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "progress-bar",
+      "type": "registry:component",
+      "title": "Progress Bar",
+      "description": "Shows how far along something is, springing to each new value, in five variations: light, stripes, steps, gooey and a ring.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/progress-bar/progress-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:component",
+      "title": "Spinner",
+      "description": "Shows that something is going on, in six variations: ring, dots, bars, gooey, orbit and grid.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/spinner/spinner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "An on/off switch whose knob stretches as it crosses, in five variations: plain, flooding, gooey, icon and outline.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/switch/switch.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "A panel that comes in from any edge of the window and can be pulled shut, in five variations: plain, floating, elastic, swinging and glass.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/drawer/drawer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-viewer",
+      "type": "registry:component",
+      "title": "Image Viewer",
+      "description": "Small pictures that grow out of the page into a full-screen viewer to swipe, zoom and pull shut, laid out in four ways: grid, cover, strip and stack.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/image-viewer/image-viewer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:component",
+      "title": "Table",
+      "description": "A table whose rows travel to their new places when it is sorted, in five variations: plain, striped, grid, cards and a gliding highlight.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/table/table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/animated-checkbox/animated-checkbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "A menu on right-click, or on press and hold, in five variations: springy, gooey, cascading, radial and glass.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/context-menu/context-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "preview-link-card",
+      "type": "registry:component",
+      "title": "Preview Link Card",
+      "description": "A link in running text that shows a card about its page on hover, in five variations: pop, tilt, flip, reveal and compact.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/preview-link-card/preview-link-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "morph-text",
+      "type": "registry:component",
+      "title": "Morph Text",
+      "description": "Text that turns from one word into the next, in four variations: travelling letters, blur, scramble and flip.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/morph-text/morph-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/rotate-words/use-rotation.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/rotate-words/word-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sliding-text",
+      "type": "registry:component",
+      "title": "Sliding Text",
+      "description": "A place in a line of text where one word slides away and the next takes over, in five variations: roll, letters, wheel, box and side.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/sliding-text/sliding-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/rotate-words/use-rotation.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/rotate-words/word-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gooey-text",
+      "type": "registry:component",
+      "title": "Gooey Text",
+      "description": "Large text that behaves like a liquid, in four variations: it melts, pools, drips and swells.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/gooey-text/gooey-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/rotate-words/use-rotation.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/rotate-words/word-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:component",
+      "title": "Video Player",
+      "description": "A video with animated controls in four styles (glass, gooey, minimal, panel), chapters, captions, a picture above the timeline, and light that falls around it.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/video-player/video-player.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mei-icons",
+      "type": "registry:component",
+      "title": "Icons",
+      "description": "Icons as components, with a size and a color.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/mei/mei-icons/mei-icons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mei-logos",
+      "type": "registry:component",
+      "title": "Logos",
+      "description": "Logos as components, in any color or in their brand's own.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/mei/mei-logos/mei-logos.tsx",
           "type": "registry:component"
         }
       ]
