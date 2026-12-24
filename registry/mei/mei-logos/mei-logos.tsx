@@ -1,6 +1,7 @@
 // MeiUI logos, written from the SVG files. Use one like this: <MGithub size={16} color="#A0A0A0" />
-// The drawings of MNode and MNodeJS are copyright Ryan Dahl, MIT License: https://commons.wikimedia.org/wiki/File:Node.js_logo.svg
 import type { SVGProps } from "react";
+
+// The drawings of MNode and MNodeJS are copyright Ryan Dahl, MIT License: https://commons.wikimedia.org/wiki/File:Node.js_logo.svg
 
 /** In one color, that of the text or `color`, unless variant is "brand": then in the logo's own colors, and only its black parts change. Every SVG prop works too. */
 export type MLogoProps = SVGProps<SVGSVGElement> & { size?: number | string; variant?: "mono" | "brand" };
