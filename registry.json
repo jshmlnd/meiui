@@ -1815,6 +1815,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/mei/menu-panel/menu-panel.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/mei/goo/goo.tsx",
           "type": "registry:component"
         },
@@ -1981,6 +1985,324 @@
       "files": [
         {
           "path": "registry/mei/video-player/video-player.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "menu-buttons",
+      "type": "registry:component",
+      "title": "Menu Buttons",
+      "description": "The row of menus at the top of an app, such as File, Edit and View, in five variations: gliding, gooey, cascading, glass, or folded into one button.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/menu-buttons/menu-buttons.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/menu-panel/menu-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "title-bar",
+      "type": "registry:component",
+      "title": "Title Bar",
+      "description": "The bar at the top of an app window, with a title that rolls to the next one and Windows or Mac buttons, in four variations: flat, a search box, floating islands and glass.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/title-bar/title-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "activity-bar",
+      "type": "registry:component",
+      "title": "Activity Bar",
+      "description": "The column of icons at the edge of an app that switches between its views, with badges and names, in five variations: line, fill, gooey, magnify and expand.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/activity-bar/activity-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "Files and folders to open and look through with the mouse or keyboard, with icons per file type and change marks, in four variations: default, lines, cascade and gooey.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/file-tree/file-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/file-icon/file-icon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "editor-tab",
+      "type": "registry:component",
+      "title": "Editor Tab",
+      "description": "Tabs of files over Microsoft's Monaco Editor, the one in VS Code, to edit, drag around, save and close, in four variations: default, notch, pill and gooey.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "@monaco-editor/react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/editor-tab/editor-tab.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/file-icon/file-icon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-input",
+      "type": "registry:component",
+      "title": "Text Input",
+      "description": "One line of text with a label, a hint or an error, and a button that empties it, in five variations: ring, line, flood, a gliding caret and a spotlight.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/text-input/text-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Tabs whose panel slides the way you went and springs to its new height, in five variations: pill, underline, gooey, folder and vertical.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/tabs/tabs.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-prompt-box",
+      "type": "registry:component",
+      "title": "Message & Prompt Box",
+      "description": "Chat messages whose words fade in as an answer comes, and the box to write the next one with files and a stop button, in five variations: default, gooey, minimal, glow and glass.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/message-prompt-box/message-prompt-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/file-icon/file-icon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ai-model-picker",
+      "type": "registry:component",
+      "title": "AI Model Picker",
+      "description": "A button that shows the chosen AI model and opens the others, grouped by maker and searchable, in four variations: list, gooey, cards and a drum to turn.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "radix-ui",
+        "lucide-react",
+        "cmdk"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/ai-model-picker/ai-model-picker.tsx",
           "type": "registry:component"
         },
         {

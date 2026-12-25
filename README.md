@@ -89,6 +89,15 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `sliding-text`: A place in a line of text where one word slides away and the next takes over, in five variations: roll, letters, wheel, box and side.
 - `gooey-text`: Large text that behaves like a liquid, in four variations: it melts, pools, drips and swells.
 - `video-player`: A video with animated controls in four styles (glass, gooey, minimal, panel), chapters, captions, a picture above the timeline, and light that falls around it.
+- `menu-buttons`: The row of menus at the top of an app, such as File, Edit and View, in five variations: gliding, gooey, cascading, glass, or folded into one button.
+- `title-bar`: The bar at the top of an app window, with a title that rolls to the next one and Windows or Mac buttons, in four variations: flat, a search box, floating islands and glass.
+- `activity-bar`: The column of icons at the edge of an app that switches between its views, with badges and names, in five variations: line, fill, gooey, magnify and expand.
+- `file-tree`: Files and folders to open and look through with the mouse or keyboard, with icons per file type and change marks, in four variations: default, lines, cascade and gooey.
+- `editor-tab`: Tabs of files over Microsoft's Monaco Editor, the one in VS Code, to edit, drag around, save and close, in four variations: default, notch, pill and gooey.
+- `text-input`: One line of text with a label, a hint or an error, and a button that empties it, in five variations: ring, line, flood, a gliding caret and a spotlight.
+- `tabs`: Tabs whose panel slides the way you went and springs to its new height, in five variations: pill, underline, gooey, folder and vertical.
+- `message-prompt-box`: Chat messages whose words fade in as an answer comes, and the box to write the next one with files and a stop button, in five variations: default, gooey, minimal, glow and glass.
+- `ai-model-picker`: A button that shows the chosen AI model and opens the others, grouped by maker and searchable, in four variations: list, gooey, cards and a drum to turn.
 - `mei-icons`: Icons as components, with a size and a color.
 - `mei-logos`: Logos as components, in any color or in their brand's own.
 
