@@ -25,11 +25,11 @@ const variantStyles: Record<NotificationVariant, string> = {
   flat: "bg-muted",
   outline: "bg-transparent ring-1 ring-border",
   glass: "bg-gradient-to-br from-white/15 to-white/[0.03] shadow-xl shadow-black/40 ring-1 ring-white/25 backdrop-blur-md",
-  tinted: "shadow-xl shadow-black/40 ring-1", // colours come from the item's gradient
+  tinted: "shadow-xl shadow-black/40 ring-1", // colors come from the item's gradient
   gradient: "bg-card shadow-xl shadow-black/40 ring-1 ring-border", // the gradient is set in rowTint
 };
 
-// tints a row with one colour; every variant stays readable because the colour only mixes into the card
+// tints a row with one color; every variant stays readable because the color only mixes into the card
 function rowTint(variant: NotificationVariant, c: string, c2?: string): React.CSSProperties {
   const ring = (pct: number) => ({ "--tw-ring-color": `color-mix(in oklab, ${c} ${pct}%, transparent)` }) as React.CSSProperties;
   switch (variant) {
@@ -38,7 +38,7 @@ function rowTint(variant: NotificationVariant, c: string, c2?: string): React.CS
     case "glass":
       return { backgroundImage: `linear-gradient(to bottom right, color-mix(in oklab, ${c} 30%, transparent), color-mix(in oklab, ${c} 8%, transparent))`, ...ring(45) };
     case "gradient":
-      // one colour fades into the card; with no colour set, the item's two gradient colours blend
+      // one color fades into the card; with no color set, the item's two gradient colors blend
       return {
         backgroundImage: `linear-gradient(135deg, color-mix(in oklab, ${c} 36%, var(--card)), ${c2 ? `color-mix(in oklab, ${c2} 12%, var(--card))` : "var(--card)"})`,
       };
@@ -64,9 +64,9 @@ export function NotificationStack({
   width?: number;
   /** Show the picture (or gradient circle) at the start of each row. */
   showAvatar?: boolean;
-  /** Look of each row: card, flat, outline, glass, tinted or gradient (both use the item's gradient colours). */
+  /** Look of each row: card, flat, outline, glass, tinted or gradient (both use the item's gradient colors). */
   variant?: NotificationVariant;
-  /** Tint every row with one colour (#rrggbb). Tinted and gradient rows use their own gradient colours when this is unset. */
+  /** Tint every row with one color (#rrggbb). Tinted and gradient rows use their own gradient colors when this is unset. */
   color?: string;
   className?: string;
 }) {

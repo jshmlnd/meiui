@@ -90,7 +90,7 @@ export function GooeyPill({
     const arrive = () => {
       if (fired) return;
       fired = true;
-      setShown(active); // label colour follows the pill's arrival
+      setShown(active); // label color follows the pill's arrival
     };
     // stiffness scales with speed squared and damping with speed, so the bounce keeps its shape
     const k = Math.max(0.1, latest.current.speed);

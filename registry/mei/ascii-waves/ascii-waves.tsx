@@ -111,7 +111,7 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
         for (let i = 0; i < tones; i++) {
           pen.save();
           pen.beginPath();
-          pen.rect(i * cell, turn * cell, cell, cell); // wide characters must not spill into their neighbour
+          pen.rect(i * cell, turn * cell, cell, cell); // wide characters must not spill into their neighbor
           pen.clip();
           pen.translate(i * cell + Math.floor(cell / 2), turn * cell + Math.floor(cell / 2));
           pen.rotate((turn / TURNS) * Math.PI);

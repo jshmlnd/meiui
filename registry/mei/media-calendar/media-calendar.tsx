@@ -86,7 +86,7 @@ export function MediaCalendar({
   background?: MediaCalendarBackground;
   /** The card's edge and fill. */
   variant?: CardVariant;
-  /** Tint of the background (any CSS colour); defaults to the theme primary. */
+  /** Tint of the background (any CSS color); defaults to the theme primary. */
   accent?: string;
   /** How big the days get; every size shrinks to fit a narrower container. */
   size?: MediaCalendarSize;

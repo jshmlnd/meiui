@@ -40,7 +40,7 @@ const keyframes = `
 @keyframes mei-skeleton-draw { from { clip-path: inset(0 100% 0 0); opacity: 1 } 22%, 78% { clip-path: inset(0); opacity: 1 } 92%, to { clip-path: inset(0); opacity: 0 } }
 `;
 
-/** One grey block. Size it with className. */
+/** One gray block. Size it with className. */
 export function SkeletonBlock({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <span

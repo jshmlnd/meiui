@@ -14,3 +14,5 @@ export const card = "border border-border bg-card text-card-foreground";
 export const glass = "border border-foreground/15 bg-card/60 text-card-foreground shadow-xl shadow-black/15 backdrop-blur-xl";
 /** Solid, which the gooey filter needs. */
 export const blob = "bg-[color-mix(in_oklab,var(--foreground)_9%,var(--card))]";
+/** What a component sits on: see-through with glass, and solid otherwise. */
+export const boxOf = (variant: string) => `rounded-2xl ${variant === "glass" ? glass : card}`;

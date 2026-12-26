@@ -9,7 +9,7 @@ import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-moti
 export type CommandState = "running" | "success" | "error";
 export type CommandStatusVariant = "pill" | "terminal" | "minimal";
 
-/** Accent for known shells and package managers; any other `shell` string keeps the default colour. */
+/** Accent for known shells and package managers; any other `shell` string keeps the default color. */
 export const shellColors: Record<string, string> = {
   bash: "#22C55E",
   zsh: "#A78BFA",

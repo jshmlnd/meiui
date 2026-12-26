@@ -41,7 +41,7 @@ const spring = { type: "spring" as const, stiffness: 420, damping: 32 };
 const still = { duration: 0 };
 const focus = "outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-/** Fades up once it scrolls into view; `order` staggers neighbours. */
+/** Fades up once it scrolls into view; `order` staggers neighbors. */
 function Reveal({ order = 0, ...props }: { order?: number } & React.ComponentProps<typeof motion.div>) {
   const reduce = useReducedMotion();
   return (

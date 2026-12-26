@@ -42,7 +42,7 @@ export type LogoMarqueeProps = {
   pauseOnHover?: boolean;
   /** Fade the left and right edges. */
   fade?: boolean;
-  /** Paint every logo in one colour: black in light mode, white in dark mode. */
+  /** Paint every logo in one color: black in light mode, white in dark mode. */
   monochrome?: boolean;
   /** plain: the logos alone. cards: each on a card. pills: each in an outline. divided: a line between them. */
   variant?: LogoMarqueeVariant;

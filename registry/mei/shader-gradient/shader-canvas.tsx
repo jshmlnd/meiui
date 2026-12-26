@@ -107,7 +107,7 @@ function drawGlyphs(canvas: HTMLCanvasElement, characters: string[], width: numb
   characters.forEach((character, i) => {
     pen.save();
     pen.beginPath();
-    pen.rect(i * width, 0, width, height); // wide characters must not spill into their neighbour
+    pen.rect(i * width, 0, width, height); // wide characters must not spill into their neighbor
     pen.clip();
     pen.fillText(character, (i + 0.5) * width, height * 0.54);
     pen.restore();

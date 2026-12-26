@@ -10,7 +10,7 @@ export type CookieCelebration = "confetti" | "rain" | "bite" | "none";
 
 type Drop = { id: number; x: number; delay: number; size: number; spin: number; duration: number };
 
-// Bites taken out of the cookie in order; each is a circle in the card colour, clipped to the icon.
+// Bites taken out of the cookie in order; each is a circle in the card color, clipped to the icon.
 type Burst = { x: number; y: number; bits: { id: number; dx: number; peak: number; spin: number; size: number; duration: number }[] };
 
 function CookieConfetti({ burst, icon }: { burst: Burst; icon: React.ReactNode }) {
@@ -76,7 +76,7 @@ const surfaces: Record<CookieVariant, string> = {
   gradient: "border border-amber-500/30 bg-gradient-to-br from-amber-500/25 via-card to-card shadow-xl shadow-black/40",
 };
 
-// one colour recolours the surface
+// one color recolors the surface
 function surfaceTint(variant: CookieVariant, c?: string): React.CSSProperties | undefined {
   if (!c) return undefined;
   const mix = (pct: number, base = "var(--card)") => `color-mix(in oklab, ${c} ${pct}%, ${base})`;
@@ -106,7 +106,7 @@ export type CookieConsentProps = {
   celebration?: CookieCelebration;
   /** Look of the card and the pill: card, flat, outline, glass or gradient. */
   variant?: CookieVariant;
-  /** Recolours the surface (#rrggbb). */
+  /** Recolors the surface (#rrggbb). */
   color?: string;
   onChoice?: (choice: CookieChoice) => void;
   className?: string;

@@ -135,7 +135,7 @@ function keyboard(p: Paints, w: number, h: number) {
 function laptop(p: Paints) {
   const g = new Group(), w = 31.2, h = 22, thick = 1, thin = 0.46;
   const base = put(g, new Group(), 0, thick / 2, 0);
-  base.rotation.x = -Math.PI / 2; // modelled standing up like the others, then laid down
+  base.rotation.x = -Math.PI / 2; // modeled standing up like the others, then laid down
   put(base, new Mesh(slab(w, h, thick, 1.15, 0.16), p.metal));
   put(base, new Mesh(slab(w - 2.6, 10.4, 0.05, 0.4, 0.02), p.dark), 0, 4.2, thick / 2 - 0.015);
   put(base, keyboard(p, w - 2.9, 10.1), 0, 4.2, thick / 2 + 0.06);

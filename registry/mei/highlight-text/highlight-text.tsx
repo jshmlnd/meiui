@@ -50,7 +50,7 @@ export function Highlight({ children, className }: { children: React.ReactNode; 
       animate={{ backgroundSize: `${size} ${height}` }}
       transition={transition}
     >
-      {/* Text is clipped to two layers: black or white, whichever reads better, revealed in step with the marker, foreground colour underneath. */}
+      {/* Text is clipped to two layers: black or white, whichever reads better, revealed in step with the marker, foreground color underneath. */}
       <motion.span
         className="text-transparent [-webkit-background-clip:text] [-webkit-box-decoration-break:clone] [background-clip:text] [box-decoration-break:clone]"
         style={{ backgroundImage: `linear-gradient(${ink},${ink}), linear-gradient(var(--foreground),var(--foreground))`, backgroundRepeat: "no-repeat", backgroundPosition: "left" }}

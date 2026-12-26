@@ -9,7 +9,7 @@ export type SwipeItem = { id: string; title: string; subtitle?: string; meta?: s
 
 const OPEN = -160;
 
-// true when dark text reads better on this #rgb / #rrggbb colour (WCAG relative luminance)
+// true when dark text reads better on this #rgb / #rrggbb color (WCAG relative luminance)
 export function isLightColor(hex: string) {
   const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return false;
@@ -23,7 +23,7 @@ export function isLightColor(hex: string) {
 
 export type SwipeListVariant = "filled" | "outline" | "card" | "gradient" | "tinted";
 
-// a user colour recolours each variant (all opaque: the action buttons sit behind the row)
+// a user color recolors each variant (all opaque: the action buttons sit behind the row)
 function rowTint(variant: SwipeListVariant, c: string): React.CSSProperties {
   const ring = { "--tw-ring-color": variant === "tinted" ? `color-mix(in oklab, ${c} 40%, transparent)` : c } as React.CSSProperties;
   switch (variant) {
@@ -123,7 +123,7 @@ function Row({
           else return;
           e.preventDefault();
         }}
-        // outline and tinted mix the colour into the page background, so only the solid variants flip the text
+        // outline and tinted mix the color into the page background, so only the solid variants flip the text
         data-tone={background && (variant === "filled" || variant === "card" || variant === "gradient") ? (isLightColor(background) ? "light" : "dark") : undefined}
         className={cn("group relative z-10 flex cursor-grab ring-inset items-center gap-3 rounded-2xl p-3 outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing", rowStyles[variant])}
       >
@@ -188,7 +188,7 @@ export function SwipeList({
   deleteLabel?: string;
   /** Row background: filled, outline, card (with shadow), gradient or tinted (blue). All opaque. */
   variant?: SwipeListVariant;
-  /** Recolours the chosen variant (#rrggbb, opaque). Text flips to dark on light colours. Omit for the theme colours. */
+  /** Recolors the chosen variant (#rrggbb, opaque). Text flips to dark on light colors. Omit for the theme colors. */
   background?: string;
   /** Show each item's icon tile. */
   showIcons?: boolean;

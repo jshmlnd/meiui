@@ -25,7 +25,7 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `file-dropzone`: Drag-and-drop upload zone with validation and a selected-files list.
 - `invite-form`: Invite card with email validation, an animated role menu and an access tooltip.
 - `faq-accordion`: Single-open accordion of rounded cards with a plus/minus toggle and animated height.
-- `color-picker`: Colour picker with saturation area, hue and opacity sliders, format switching, recent colours and swatches.
+- `color-picker`: Color picker with saturation area, hue and opacity sliders, format switching, recent colors and swatches.
 - `media-calendar`: Month calendar with artwork thumbnails that morph into a detail card with replace and remove actions.
 - `gooey-pill`: Pill nav with one stretchy blob that overshoots on a spring.
 - `highlight-text`: Paragraph whose key phrases get a staggered marker sweep when scrolled into view.
@@ -85,7 +85,7 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `table`: A table whose rows travel to their new places when it is sorted, in five variations: plain, striped, grid, cards and a gliding highlight.
 - `context-menu`: A menu on right-click, or on press and hold, in five variations: springy, gooey, cascading, radial and glass.
 - `preview-link-card`: A link in running text that shows a card about its page on hover, in five variations: pop, tilt, flip, reveal and compact.
-- `morph-text`: Text that turns from one word into the next, in four variations: travelling letters, blur, scramble and flip.
+- `morph-text`: Text that turns from one word into the next, in four variations: traveling letters, blur, scramble and flip.
 - `sliding-text`: A place in a line of text where one word slides away and the next takes over, in five variations: roll, letters, wheel, box and side.
 - `gooey-text`: Large text that behaves like a liquid, in four variations: it melts, pools, drips and swells.
 - `video-player`: A video with animated controls in four styles (glass, gooey, minimal, panel), chapters, captions, a picture above the timeline, and light that falls around it.
@@ -133,9 +133,41 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `avatar-group`: People on top of each other with their status, and a list of those who don't fit, in five variations: default, spread, wave, gooey and rings.
 - `onboarding-tour`: Points at parts of a page one after the other, and says what they are for, in five variations: default, gooey, pulse, outline and glass.
 - `empty-state`: What shows where there is nothing yet, with a moving picture and a way to begin, in five variations: default, stack, gooey, orbit and grid.
+- `data-grid`: A table with columns to sort, stretch and hide, rows to find and pick, and cells to edit from the keyboard, in five variations: default, striped, cards, gooey and glass.
+- `json-viewer`: Data as a tree to fold, search and copy from, which lights up what has changed, in five variations: default, columns, raw, gooey and glass.
+- `gantt-chart`: Tasks as bars on a calendar to pull and stretch, with lines to what has to be done first, in five variations: default, milestones, compact, gooey and glass.
+- `pivot-table`: Raw rows added up by any two fields, which can be picked and swapped on the spot, in five variations: default, heatmap, bars, bubbles and glass.
+- `query-builder`: Questions to a database without writing any: pick a table, columns, filters and an order, and read the SQL, in five variations: default, split, code, gooey and glass.
+- `bulk-action-bar`: A bar that rises once things are picked, says how many and does something with all of them, in five variations: default, docked, pill, gooey and glass.
+- `artifact-canvas`: A chat whose cards grow into a panel beside it, with a preview and the code of what the AI made, in five variations: default, overlay, full, gooey and glass.
+- `response-compare`: Two to four answers next to each other, to pick the better one without knowing who wrote it, in five variations: default, stacked, swipe, gooey and glass.
+- `prompt-library`: Prompts to search, star and fill in, each of which opens into a small form, in five variations: default, list, palette, gooey and glass.
+- `agent-runs`: AI agents that work at the same time, each with its steps, its time and a way to stop it, in five variations: default, cards, compact, gooey and glass.
+- `memory-manager`: What an AI remembers about somebody, to read, change, pin and forget, in five variations: default, chips, cards, gooey and glass.
+- `image-generator-panel`: A prompt with shapes and styles, and pictures that clear up out of a mist as they arrive, in five variations: default, filmstrip, focus, gooey and glass.
+- `block-editor`: A page made of blocks: type / for headings, lists, tasks, quotes and code, and pull blocks to move them, in five variations: default, outlined, document, gooey and glass.
+- `spreadsheet`: Cells with formulas, a selection that glides, a corner to fill from and copy and paste with other sheets, in five variations: default, minimal, dark, gooey and glass.
+- `file-manager`: Files and folders as a grid, a list or columns, to pull into folders, rename and delete, in five variations: default, cards, compact, gooey and glass.
+- `upload-queue`: Files on their way in a corner of the page, with how far they are and a second try for what failed, in five variations: default, stack, bar, gooey and glass.
+- `version-history`: Older versions of something to look at, play through and bring back, in five variations: default, slider, list, gooey and glass.
+- `find-and-replace`: A field that finds words in a text, jumps from hit to hit and replaces one or all of them, in five variations: default, popover, sidebar, gooey and glass.
+- `image-cropper`: A frame to pull over a picture, with shapes that it springs into, in five variations: default, circle, corners, gooey and glass.
+- `media-timeline`: Tracks with clips to move and trim, a line that plays along and ends that snap together, in five variations: default, compact, waveform, gooey and glass.
+- `comment-thread`: Pins on a picture or a page, each with a small conversation to answer and to settle, in five variations: default, sidebar, bubble, gooey and glass.
+- `live-cursors`: The pointers of everyone else on the page, with their names and what they write, in five variations: default, bubble, spotlight, gooey and glass.
+- `notification-center`: A bell with a number that opens a list to read, filter and push away, in five variations: default, panel, grouped, gooey and glass.
+- `share-dialog`: A window to invite people, say what each can do and copy the link, in five variations: default, popover, sheet, gooey and glass.
+- `mention-menu`: A text field that offers people while you type @, and keeps their names in one piece, in five variations: default, cards, compact, gooey and glass.
+- `video-call-grid`: The tiles of a call, which make room for each other and for whoever speaks, with its buttons, in five variations: default, speaker, floating, gooey and glass.
+- `app-sidebar`: The pages of an app in groups, with a mark that slides to the open one and a bar that folds to its icons, in five variations: default, icons, floating, gooey and glass.
+- `dashboard-grid`: Tiles to pull to another place or to another size, while the others make room, in five variations: default, dense, bento, gooey and glass.
+- `multi-step-wizard`: A long form in short pages that slide, which goes on once a page is right, in five variations: default, sidebar, progress, gooey and glass.
+- `api-key-manager`: Keys for an API to make, copy once and take back, in five variations: default, cards, compact, gooey and glass.
+- `usage-meter`: How much of a plan is used, with bars that turn yellow and red before something runs out, in five variations: default, rings, stacked, gooey and glass.
+- `incident-status-page`: Whether everything works, how it was in the last weeks and what went wrong, in five variations: default, list, map, gooey and glass.
 - `mei-icons`: Icons as components, with a size and a color.
 - `mei-logos`: Logos as components, in any color or in their brand's own.
 
-## Licence
+## License
 
 MIT

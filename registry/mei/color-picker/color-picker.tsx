@@ -132,7 +132,7 @@ export function ColorPicker({
       const parsed = parseColor(sRGBHex);
       if (parsed) commit({ ...parsed, a: color.a });
     } catch {
-      // user cancelled
+      // user canceled
     }
   };
 
