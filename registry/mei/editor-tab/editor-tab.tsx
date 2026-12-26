@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { FileIcon } from "@/registry/mei/file-icon/file-icon";
 import { Glide } from "@/registry/mei/glide/glide";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { scaleOf, sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: flat tabs with a line above the open one.
@@ -45,6 +45,8 @@ export type EditorTabProps = {
   lazy?: boolean;
   /** Any of Monaco's own options, such as { readOnly: true, minimap: { enabled: true } }. */
   options?: React.ComponentProps<typeof MonacoEditor>["options"];
+  /** How big the tabs and the code are. */
+  size?: Size;
   variant?: EditorTabVariant;
   /** Any CSS color for the line, the caret and the selection. */
   color?: string;
@@ -55,10 +57,10 @@ type Loaded = { Editor: typeof MonacoEditor };
 
 const spring = { type: "spring" as const, stiffness: 420, damping: 34 };
 const still = { duration: 0 };
-const FONT = 13;
+const FONT = { sm: 12, md: 13, lg: 15 };
 const LINE = 20;
 const GUTTER = 48;
-const ears = "before:absolute before:right-full before:bottom-0 before:size-2.5 before:bg-[radial-gradient(circle_at_0_0,transparent_10px,var(--card)_10.5px)] after:absolute after:bottom-0 after:left-full after:size-2.5 after:bg-[radial-gradient(circle_at_100%_0,transparent_10px,var(--card)_10.5px)]";
+const ears = "before:absolute before:right-full before:bottom-0 before:size-2.5 before:bg-[radial-gradient(circle_at_0_0,transparent_calc(var(--spacing)*2.5),var(--card)_calc(var(--spacing)*2.5+0.5px))] after:absolute after:bottom-0 after:left-full after:size-2.5 after:bg-[radial-gradient(circle_at_100%_0,transparent_calc(var(--spacing)*2.5),var(--card)_calc(var(--spacing)*2.5+0.5px))]";
 
 /** Monaco only takes hex colors, so the browser works out what a CSS color comes to. */
 function hexOf(box: HTMLElement, color: string) {
@@ -96,11 +98,11 @@ function paintMonaco(monaco: Monaco, theme: string, box: HTMLElement) {
 }
 
 /** Stands in while Monaco loads, and takes over where it can't be loaded. What is typed here is kept. */
-function PlainEditor({ name, code, readOnly, onChange }: { name: string; code: string; readOnly?: boolean; onChange: (code: string) => void }) {
+function PlainEditor({ size, name, code, readOnly, onChange }: { size: Size; name: string; code: string; readOnly?: boolean; onChange: (code: string) => void }) {
   const [text, setText] = useState(code);
   return (
-    <div className="absolute inset-0 flex overflow-auto pt-3 font-mono [scrollbar-color:color-mix(in_oklab,var(--foreground)_25%,transparent)_transparent] [scrollbar-width:thin]" style={{ fontSize: FONT, lineHeight: `${LINE}px` }}>
-      <div aria-hidden className="shrink-0 pr-3 text-right text-muted-foreground/70 select-none" style={{ width: GUTTER }}>
+    <div className="absolute inset-0 flex overflow-auto pt-3 font-mono [scrollbar-color:color-mix(in_oklab,var(--foreground)_25%,transparent)_transparent] [scrollbar-width:thin]" style={{ fontSize: FONT[size], lineHeight: `${LINE * scaleOf[size]}px` }}>
+      <div aria-hidden className="shrink-0 pr-3 text-right text-muted-foreground/70 select-none" style={{ width: GUTTER * scaleOf[size] }}>
         {text.split("\n").map((_, i) => <div key={i}>{i + 1}</div>)}
       </div>
       <textarea
@@ -122,7 +124,7 @@ function PlainEditor({ name, code, readOnly, onChange }: { name: string; code: s
 }
 
 /** Tabs of files over Microsoft's Monaco Editor, the one in VS Code. */
-export function EditorTab({ files, value, defaultValue, onValueChange, onCodeChange, onSave, onClose, onOrderChange, lazy = false, options, variant = "default", color, className }: EditorTabProps) {
+export function EditorTab({ files, value, defaultValue, onValueChange, onCodeChange, onSave, onClose, onOrderChange, lazy = false, options, variant = "default", size = "md", color, className }: EditorTabProps) {
   const reduce = useReducedMotion();
   const id = useId().replace(/[^a-z\d]/gi, "");
   const theme = `mei-${id}`;
@@ -233,7 +235,7 @@ export function EditorTab({ files, value, defaultValue, onValueChange, onCodeCha
   return (
     <div
       ref={root}
-      style={tint(color)}
+      style={{ ...tint(color), ...sized(size) }}
       onPointerEnter={() => setWanted(true)}
       onFocus={() => setWanted(true)}
       onKeyDown={(e) => {
@@ -346,16 +348,16 @@ export function EditorTab({ files, value, defaultValue, onValueChange, onCodeCha
                 onMount={mount}
                 onChange={(text) => type(file.name, text ?? "")}
                 options={{
-                  fontSize: FONT, lineHeight: LINE, fontFamily: font,
-                  minimap: { enabled: false }, folding: false, glyphMargin: false, lineNumbersMinChars: 3, lineDecorationsWidth: 14,
-                  padding: { top: 12, bottom: 12 }, scrollBeyondLastLine: false, overviewRulerLanes: 0, renderLineHighlight: "all",
+                  fontSize: FONT[size], lineHeight: LINE * scaleOf[size], fontFamily: font,
+                  minimap: { enabled: false }, folding: false, glyphMargin: false, lineNumbersMinChars: 3, lineDecorationsWidth: 14 * scaleOf[size],
+                  padding: { top: 12 * scaleOf[size], bottom: 12 * scaleOf[size] }, scrollBeyondLastLine: false, overviewRulerLanes: 0, renderLineHighlight: "all",
                   smoothScrolling: !reduce, cursorBlinking: reduce ? "solid" : "smooth", cursorSmoothCaretAnimation: reduce ? "off" : "on",
                   fixedOverflowWidgets: true, scrollbar: { verticalScrollbarSize: 10, horizontalScrollbarSize: 10 }, ariaLabel: file.name,
                   ...options,
                 }}
               />
             )}
-            {!ready && <PlainEditor key={file.name} name={file.name} code={textOf(file)} readOnly={readOnly} onChange={(text) => type(file.name, text)} />}
+            {!ready && <PlainEditor key={file.name} size={size} name={file.name} code={textOf(file)} readOnly={readOnly} onChange={(text) => type(file.name, text)} />}
           </div>
         ) : (
           <p className="grid h-full place-items-center text-muted-foreground">No file is open</p>

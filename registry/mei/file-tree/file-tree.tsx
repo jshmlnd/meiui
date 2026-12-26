@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { FileIcon } from "@/registry/mei/file-icon/file-icon";
 import { Glide, litFill, litInk } from "@/registry/mei/glide/glide";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { scaleOf, sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: folders unfold and the mark stretches over to the next row.
@@ -40,6 +40,8 @@ export type FileTreeProps = {
   onValueChange?: (id: string, node: FileTreeNode) => void;
   /** Ids of the folders that start open. */
   defaultOpen?: string[];
+  /** How big the rows and icons are. */
+  size?: Size;
   variant?: FileTreeVariant;
   /** Any CSS color for the selected row. Its text turns black or white to suit. */
   color?: string;
@@ -54,7 +56,8 @@ const still = { duration: 0 };
 const statuses = { added: ["A", "text-emerald-600 dark:text-emerald-400"], modified: ["M", "text-amber-600 dark:text-amber-400"], deleted: ["D", "text-destructive line-through"] };
 
 /** Files and folders to look through. Arrow keys move and open, and typing jumps to a name. */
-export function FileTree({ nodes, label = "Files", value, defaultValue, onValueChange, defaultOpen = [], variant = "default", color, className }: FileTreeProps) {
+export function FileTree({ nodes, label = "Files", value, defaultValue, onValueChange, defaultOpen = [], variant = "default", size = "md", color, className }: FileTreeProps) {
+  const scale = scaleOf[size];
   const reduce = useReducedMotion();
   const tree = useRef<HTMLDivElement>(null);
   const [own, setOwn] = useState(defaultValue);
@@ -111,7 +114,7 @@ export function FileTree({ nodes, label = "Files", value, defaultValue, onValueC
   };
 
   return (
-    <div ref={tree} role="tree" aria-label={label} onKeyDown={keys} style={tint(color)} className={cn("relative w-full text-sm", className)}>
+    <div ref={tree} role="tree" aria-label={label} onKeyDown={keys} style={{ ...tint(color), ...sized(size) }} className={cn("relative w-full text-sm", className)}>
       <Glide on={shown(current) ? current : null} axis="y" gooey={variant === "gooey" && !reduce} watch={rows.map((row) => row.node.id).join("\n")} className="rounded-lg" />
       <AnimatePresence initial={false}>
         {rows.map(({ node, parent, level, place, of }) => {
@@ -138,16 +141,16 @@ export function FileTree({ nodes, label = "Files", value, defaultValue, onValueC
                 choose(node);
               }}
               initial={{ height: 0, opacity: 0, ...(cascade && { rotateX: -80 }) }}
-              animate={{ height: ROW, opacity: 1, rotateX: 0 }}
+              animate={{ height: ROW * scale, opacity: 1, rotateX: 0 }}
               exit={{ height: 0, opacity: 0, transition: reduce ? still : { duration: 0.16 } }}
               transition={reduce ? still : { ...spring, ...(cascade && { rotateX: { type: "spring", stiffness: 260, damping: 16, delay: place * 0.045 }, opacity: { delay: place * 0.045 } }) }}
-              style={{ paddingLeft: 8 + (level - 1) * STEP, transformOrigin: "50% 0%", transformPerspective: 500 }}
+              style={{ paddingLeft: (8 + (level - 1) * STEP) * scale, transformOrigin: "50% 0%", transformPerspective: 500 }}
               className={cn("group/row relative flex w-full cursor-pointer items-center gap-1.5 overflow-hidden rounded-lg pr-2.5 whitespace-nowrap outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", on ? [litInk, litFill, "in-data-glided:bg-transparent"] : "text-foreground hover:bg-foreground/5")}
             >
               {variant === "lines" && Array.from({ length: level - 1 }, (_, depth) => {
                 const last = depth === level - 2;
                 return (
-                  <span key={depth} aria-hidden className="absolute inset-y-0 text-muted-foreground/45" style={{ left: 16 + depth * STEP }}>
+                  <span key={depth} aria-hidden className="absolute inset-y-0 text-muted-foreground/45" style={{ left: (16 + depth * STEP) * scale }}>
                     <motion.span initial={reduce ? false : { scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ ...spring, delay: place * 0.03 }} className={cn("absolute top-0 w-px origin-top bg-current", last && place === of ? "h-1/2" : "h-full")} />
                     {last && <motion.span initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ ...spring, delay: 0.08 + place * 0.03 }} className="absolute top-1/2 h-px w-2 origin-left bg-current" />}
                   </span>

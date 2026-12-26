@@ -19,6 +19,21 @@ export const paint = (color?: string) => {
   } as CSSProperties;
 };
 
+export type Size = "sm" | "md" | "lg";
+/** How much bigger or smaller a size is, for numbers that are not Tailwind classes. */
+export const scaleOf: Record<Size, number> = { sm: 0.875, md: 1, lg: 1.2 };
+const letters = { xs: 12, sm: 14, base: 16, lg: 18, xl: 20, "2xl": 24, "4xl": 36 };
+
+/** Resizes a component and what is in it, through the values Tailwind works out its spacing and text sizes from. */
+// shortcut: counts from Tailwind's own values, so read them from the theme once a project changes --spacing
+export const sized = (size: Size = "md") => {
+  if (size === "md") return undefined;
+  const style: Record<string, string> = { "--spacing": `${0.25 * scaleOf[size]}rem` };
+  // letters change less than the room around them, and fields on phones stay at 16px: iOS zooms in on smaller ones
+  for (const [name, px] of Object.entries(letters)) style[`--text-${name}`] = `${Math.max(name === "base" ? 16 : 0, Math.round(px * (size === "sm" ? 0.925 : 1.125))) / 16}rem`;
+  return style as CSSProperties;
+};
+
 /** The looks a card can have. "tinted" takes its color from `tint`. */
 export const cards = {
   card: "border border-border bg-card shadow-xl shadow-black/40",

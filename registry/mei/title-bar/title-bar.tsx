@@ -6,7 +6,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { Glide } from "@/registry/mei/glide/glide";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { paint } from "@/registry/mei/tint/tint";
+import { paint, scaleOf, sized, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: a flat bar with a line below.
@@ -40,6 +40,8 @@ export type TitleBarProps = {
   children?: React.ReactNode;
   /** Placed at the end, before the window buttons. */
   actions?: React.ReactNode;
+  /** How big the bar and what is in it are. */
+  size?: Size;
   variant?: TitleBarVariant;
   /** Any CSS color for the bar. Its text turns black or white to suit. */
   color?: string;
@@ -96,7 +98,7 @@ function WindowButtons({ mac, maximized, onMinimize, onMaximize, onClose }: { ma
 }
 
 /** The bar at the top of an app window. Double-click it to maximize. Under 320px wide only the title and the window buttons stay. */
-export function TitleBar({ title, subtitle, icon, unsaved = false, controls = "windows", onMinimize, onClose, maximized, onMaximizedChange, onCommand, shortcut, children, actions, variant = "default", color, className }: TitleBarProps) {
+export function TitleBar({ title, subtitle, icon, unsaved = false, controls = "windows", onMinimize, onClose, maximized, onMaximizedChange, onCommand, shortcut, children, actions, variant = "default", size = "md", color, className }: TitleBarProps) {
   const reduce = useReducedMotion();
   const [own, setOwn] = useState(false);
   const big = maximized ?? own;
@@ -111,7 +113,7 @@ export function TitleBar({ title, subtitle, icon, unsaved = false, controls = "w
   const text = (
     <span className="flex min-w-0 items-center gap-2 overflow-hidden">
       <AnimatePresence initial={false}>
-        {unsaved && <motion.span key="dot" role="img" aria-label="Unsaved changes" initial={{ scale: 0, width: 0 }} animate={{ scale: 1, width: 8 }} exit={{ scale: 0, width: 0 }} transition={reduce ? still : spring} className="h-2 shrink-0 rounded-full bg-current opacity-70" />}
+        {unsaved && <motion.span key="dot" role="img" aria-label="Unsaved changes" initial={{ scale: 0, width: 0 }} animate={{ scale: 1, width: 8 * scaleOf[size] }} exit={{ scale: 0, width: 0 }} transition={reduce ? still : spring} className="h-2 shrink-0 rounded-full bg-current opacity-70" />}
       </AnimatePresence>
       <span className="relative flex h-5 min-w-0 items-center">
         <AnimatePresence initial={false} mode="popLayout">
@@ -126,7 +128,7 @@ export function TitleBar({ title, subtitle, icon, unsaved = false, controls = "w
 
   return (
     <header
-      style={paint(color)}
+      style={{ ...paint(color), ...sized(size) }}
       onDoubleClick={(e) => controls !== "none" && !(e.target as HTMLElement).closest("button, input, a, [role=menu]") && toggle()}
       className={cn(
         "@container relative h-11 w-full min-w-0 text-sm text-foreground select-none [-webkit-app-region:drag]",
@@ -146,7 +148,7 @@ export function TitleBar({ title, subtitle, icon, unsaved = false, controls = "w
           <motion.button
             type="button"
             onClick={onCommand}
-            whileHover={reduce ? undefined : { paddingInline: 28 }}
+            whileHover={reduce ? undefined : { paddingInline: 28 * scaleOf[size] }}
             whileTap={reduce ? undefined : { scale: 0.98 }}
             transition={spring}
             className={cn("col-start-2 my-1.5 flex max-w-full min-w-0 cursor-pointer items-center gap-2 justify-self-center rounded-lg border border-border bg-background px-4 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring", solid)}

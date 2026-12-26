@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { Glide, litFill, litInk } from "@/registry/mei/glide/glide";
 import { MenuPanel, type MenuItem } from "@/registry/mei/menu-panel/menu-panel";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: a pill glides between the buttons, and the next menu slides in from the side you came from.
@@ -25,6 +25,8 @@ export type MenuButtonsProps = {
   menus: { label: string; items: MenuButtonsItem[] }[];
   /** What the row is, read by screen readers. */
   label?: string;
+  /** How big the buttons and the menus are. */
+  size?: Size;
   variant?: MenuButtonsVariant;
   /** Any CSS color for the button and row under the pointer. Their text turns black or white to suit. */
   color?: string;
@@ -35,7 +37,7 @@ export type MenuButtonsProps = {
 };
 
 /** The row of menus at the top of an app: File, Edit, View. Once one is open, pointing at the next opens that. */
-export function MenuButtons({ menus, label = "Menu", variant = "default", color, className, menuClassName }: MenuButtonsProps) {
+export function MenuButtons({ menus, label = "Menu", variant = "default", size, color, className, menuClassName }: MenuButtonsProps) {
   const reduce = useReducedMotion();
   const [{ open, from }, setOpen] = useState({ open: "", from: 0 });
   const [near, setNear] = useState<string | null>(null);
@@ -70,7 +72,7 @@ export function MenuButtons({ menus, label = "Menu", variant = "default", color,
               {open === menu.label && (
                 <Menubar.Portal forceMount key="menu">
                   <Menubar.Content forceMount asChild align="start" sideOffset={8} collisionPadding={8} loop>
-                    <MenuPanel parts={Menubar} items={menu.items} from={variant === "gooey" ? 0 : from} variant={compact ? "default" : variant} color={color} className={menuClassName} />
+                    <MenuPanel parts={Menubar} items={menu.items} from={variant === "gooey" ? 0 : from} variant={compact ? "default" : variant} color={color} size={size} className={menuClassName} />
                   </Menubar.Content>
                 </Menubar.Portal>
               )}
@@ -81,9 +83,9 @@ export function MenuButtons({ menus, label = "Menu", variant = "default", color,
     </Menubar.Root>
   );
 
-  if (!compact) return <div style={tint(color)} className="contents">{row}</div>;
+  if (!compact) return <div style={{ ...tint(color), ...sized(size) }} className="contents">{row}</div>;
   return (
-    <div style={tint(color)} className={cn("flex w-fit max-w-full items-center rounded-xl", className)}>
+    <div style={{ ...tint(color), ...sized(size) }} className={cn("flex w-fit max-w-full items-center rounded-xl", className)}>
       <button
         type="button"
         aria-label={label}

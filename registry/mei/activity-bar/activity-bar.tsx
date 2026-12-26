@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Glide, litFill, litInk } from "@/registry/mei/glide/glide";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { scaleOf, sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: a line on the edge that stretches over to the next view.
@@ -37,17 +37,19 @@ export type ActivityBarProps = {
   onValueChange?: (id: string | null) => void;
   /** The edge of the window it is on. */
   side?: "left" | "right" | "bottom";
+  /** How big the buttons and icons are. */
+  size?: Size;
   variant?: ActivityBarVariant;
   /** Any CSS color for the open view. */
   color?: string;
   className?: string;
 };
 
-const SIZE = 44;
+const CELL = 44;
 const spring = { type: "spring" as const, stiffness: 420, damping: 28 };
 const still = { duration: 0 };
 
-function Item({ item, on, first, variant, side, wide, pointer, onPress }: { item: ActivityBarItem; on: boolean; first: boolean; variant: ActivityBarVariant; side: "left" | "right" | "bottom"; wide: boolean; pointer: MotionValue<number>; onPress: () => void }) {
+function Item({ cell, item, on, first, variant, side, wide, pointer, onPress }: { cell: number; item: ActivityBarItem; on: boolean; first: boolean; variant: ActivityBarVariant; side: "left" | "right" | "bottom"; wide: boolean; pointer: MotionValue<number>; onPress: () => void }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLButtonElement>(null);
   const along = side === "bottom";
@@ -56,7 +58,7 @@ function Item({ item, on, first, variant, side, wide, pointer, onPress }: { item
       const el = ref.current;
       if (!el || !Number.isFinite(at)) return 1;
       const middle = along ? el.offsetLeft + el.offsetWidth / 2 : el.offsetTop + el.offsetHeight / 2;
-      return 1 + 0.55 * Math.max(0, 1 - Math.abs(at - middle) / 110);
+      return 1 + 0.55 * Math.max(0, 1 - Math.abs(at - middle) / (cell * 2.5));
     }),
     { stiffness: 380, damping: 26 },
   );
@@ -71,7 +73,7 @@ function Item({ item, on, first, variant, side, wide, pointer, onPress }: { item
       aria-pressed={on}
       disabled={item.disabled}
       onClick={onPress}
-      style={{ height: SIZE, width: variant === "expand" && !along ? "100%" : SIZE }}
+      style={{ height: cell, width: variant === "expand" && !along ? "100%" : cell }}
       className={cn(
         "group/item relative flex shrink-0 cursor-pointer items-center rounded-xl outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-40 motion-reduce:transition-none",
         on ? (filled ? [litInk, litFill, "in-data-glided:bg-transparent"] : "text-(--tint,var(--foreground))") : "text-muted-foreground hover:text-foreground",
@@ -79,7 +81,7 @@ function Item({ item, on, first, variant, side, wide, pointer, onPress }: { item
         variant === "expand" && "overflow-hidden",
       )}
     >
-      <motion.span style={{ scale: variant === "magnify" && !reduce ? zoom : 1, width: SIZE }} className="relative flex shrink-0 justify-center [&_svg]:size-5">
+      <motion.span style={{ scale: variant === "magnify" && !reduce ? zoom : 1, width: cell }} className="relative flex shrink-0 justify-center [&_svg]:size-5">
         <motion.span aria-hidden initial={false} animate={{ scale: on && !reduce ? [0.75, 1.15, 1] : 1 }} transition={reduce ? still : { duration: 0.32 }} className="flex">
           {item.icon}
         </motion.span>
@@ -112,13 +114,14 @@ function Item({ item, on, first, variant, side, wide, pointer, onPress }: { item
 }
 
 /** The column of icons at the edge of an app that switches between its views. */
-export function ActivityBar({ items, label = "Views", value, defaultValue = null, onValueChange, side = "left", variant = "default", color, className }: ActivityBarProps) {
+export function ActivityBar({ items, label = "Views", value, defaultValue = null, onValueChange, side = "left", variant = "default", size = "md", color, className }: ActivityBarProps) {
   const reduce = useReducedMotion();
   const [own, setOwn] = useState(defaultValue);
   const [wide, setWide] = useState(false);
   const pointer = useMotionValue(Infinity);
   const current = value === undefined ? own : value;
   const along = side === "bottom";
+  const scale = scaleOf[size];
   const line = variant === "default" || variant === "magnify";
   const expand = variant === "expand" && !along;
   const end = items.findIndex((item) => item.end);
@@ -130,9 +133,9 @@ export function ActivityBar({ items, label = "Views", value, defaultValue = null
   return (
     <motion.nav
       aria-label={label}
-      style={tint(color)}
+      style={{ ...tint(color), ...sized(size) }}
       initial={false}
-      animate={along ? undefined : { width: expand && wide ? 200 : SIZE + 12 }}
+      animate={along ? undefined : { width: expand && wide ? 200 * scale : (CELL + 12) * scale }}
       transition={reduce ? still : { type: "spring", stiffness: 340, damping: 30 }}
       onPointerEnter={() => setWide(true)}
       onPointerLeave={() => {
@@ -160,7 +163,7 @@ export function ActivityBar({ items, label = "Views", value, defaultValue = null
           !line && (along ? "inset-y-1.5" : "inset-x-1.5"),
         )}
       />
-      {items.map((item, i) => <Item key={item.id} item={item} on={item.id === current} first={i === end} variant={variant} side={side} wide={wide} pointer={pointer} onPress={() => press(item.id)} />)}
+      {items.map((item, i) => <Item key={item.id} cell={CELL * scale} item={item} on={item.id === current} first={i === end} variant={variant} side={side} wide={wide} pointer={pointer} onPress={() => press(item.id)} />)}
     </motion.nav>
   );
 }

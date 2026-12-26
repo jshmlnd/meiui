@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { FileIcon } from "@/registry/mei/file-icon/file-icon";
 import { Goo } from "@/registry/mei/goo/goo";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { field, tint } from "@/registry/mei/tint/tint";
+import { field, scaleOf, sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: bubbles that spring out of their corner.
@@ -30,6 +30,8 @@ export type MessageProps = {
   avatar?: React.ReactNode;
   /** Who it is from, read by screen readers. */
   name?: string;
+  /** How big the message and its letters are. */
+  size?: Size;
   variant?: MessagePromptBoxVariant;
   /** Any CSS color for the user's bubbles. Their text turns black or white to suit. */
   color?: string;
@@ -52,6 +54,8 @@ export type PromptBoxProps = {
   disabled?: boolean;
   /** Placed beside the attach button, such as an AI Model Picker. */
   children?: React.ReactNode;
+  /** How big the box, its letters and its buttons are. */
+  size?: Size;
   variant?: MessagePromptBoxVariant;
   /** Any CSS color for the send button, the ring and the light. */
   color?: string;
@@ -63,7 +67,7 @@ const still = { duration: 0 };
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Holds the messages. It stays at the newest one, unless the reader has scrolled up. */
-export function MessageList({ children, label = "Conversation", className }: { children: React.ReactNode; label?: string; className?: string }) {
+export function MessageList({ children, label = "Conversation", size, className }: { children: React.ReactNode; label?: string; /** Set here, it also goes for the messages in it. */ size?: Size; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
@@ -85,6 +89,7 @@ export function MessageList({ children, label = "Conversation", className }: { c
         const { scrollHeight, scrollTop, clientHeight } = e.currentTarget;
         follow.current = scrollHeight - scrollTop - clientHeight < 40;
       }}
+      style={sized(size)}
       className={cn("min-h-0 overflow-y-auto overscroll-contain rounded-lg outline-none [scrollbar-color:color-mix(in_oklab,var(--foreground)_25%,transparent)_transparent] [scrollbar-width:thin] focus-visible:ring-2 focus-visible:ring-ring", className)}
     >
       <div ref={inner} className="flex flex-col gap-3 p-2">{children}</div>
@@ -116,7 +121,7 @@ function Dots({ gooey }: { gooey: boolean }) {
 }
 
 /** One message of a chat. */
-export function Message({ from, text = "", children, streaming = false, avatar, name = from === "user" ? "You" : "Assistant", variant = "default", color, className }: MessageProps) {
+export function Message({ from, text = "", children, streaming = false, avatar, name = from === "user" ? "You" : "Assistant", variant = "default", size, color, className }: MessageProps) {
   const reduce = useReducedMotion();
   const id = useId();
   const mine = from === "user";
@@ -128,7 +133,7 @@ export function Message({ from, text = "", children, streaming = false, avatar, 
       aria-label={name}
       aria-busy={streaming || undefined}
       layout={reduce ? false : "position"}
-      style={tint(color)}
+      style={{ ...tint(color), ...sized(size) }}
       initial={reduce || gooey ? false : { opacity: 0, y: 18, scale: bare ? 1 : 0.85 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={reduce ? still : spring}
@@ -167,7 +172,7 @@ export function Message({ from, text = "", children, streaming = false, avatar, 
 }
 
 /** Where a message is written. Enter sends it, and Shift Enter starts a new line. */
-export function PromptBox({ onSend, streaming = false, onStop, label = "Message", placeholder = "Ask anything", attachments = true, accept, disabled = false, children, variant = "default", color, className }: PromptBoxProps) {
+export function PromptBox({ onSend, streaming = false, onStop, label = "Message", placeholder = "Ask anything", attachments = true, accept, disabled = false, children, variant = "default", size = "md", color, className }: PromptBoxProps) {
   const reduce = useReducedMotion();
   const area = useRef<HTMLTextAreaElement>(null);
   const picker = useRef<HTMLInputElement>(null);
@@ -220,7 +225,7 @@ export function PromptBox({ onSend, streaming = false, onStop, label = "Message"
         setOver(false);
         add(e.dataTransfer.files);
       }}
-      style={field(color)}
+      style={{ ...field(color), ...sized(size) }}
       className={cn("group/box @container relative isolate w-full text-sm text-foreground", glow && "rounded-[23px] bg-border p-px", disabled && "opacity-60", className)}
     >
       {glow && (
@@ -294,7 +299,7 @@ export function PromptBox({ onSend, streaming = false, onStop, label = "Message"
             aria-disabled={!ready && !streaming}
             onClick={streaming ? onStop : undefined}
             initial={false}
-            animate={{ scale: ready || streaming ? 1 : 0.88, borderRadius: streaming ? 12 : 18 }}
+            animate={{ scale: ready || streaming ? 1 : 0.88, borderRadius: (streaming ? 12 : 18) * scaleOf[size] }}
             whileTap={reduce || (!ready && !streaming) ? undefined : { scale: 0.85 }}
             transition={move}
             className={cn("relative grid size-9 shrink-0 place-items-center overflow-hidden outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card", ready || streaming ? "cursor-pointer bg-(--tint,var(--foreground)) text-(--tint-ink,var(--background))" : "cursor-default bg-foreground/10 text-muted-foreground")}

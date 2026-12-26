@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Glide, litFill, litInk } from "@/registry/mei/glide/glide";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: a pill that stretches over to the next tab.
@@ -35,6 +35,8 @@ export type TabsProps = {
   /** The first tab if left out. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** How big the tabs and what is in the panel are. */
+  size?: Size;
   variant?: TabsVariant;
   /** Any CSS color for the open tab. Its label turns black or white to suit. */
   color?: string;
@@ -64,7 +66,7 @@ function useHeight() {
 }
 
 /** Tabs whose panel slides the way you went, and springs to its new height. */
-export function Tabs({ items, label, value, defaultValue, onValueChange, variant = "default", color, className, panelClassName }: TabsProps) {
+export function Tabs({ items, label, value, defaultValue, onValueChange, variant = "default", size, color, className, panelClassName }: TabsProps) {
   const reduce = useReducedMotion();
   const [own, setOwn] = useState(defaultValue ?? items[0]?.value);
   const current = items.find((item) => item.value === (value ?? own)) ?? items[0];
@@ -86,7 +88,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, variant
         onValueChange?.(next);
       }}
       orientation={up ? "vertical" : "horizontal"}
-      style={tint(color)}
+      style={{ ...tint(color), ...sized(size) }}
       className={cn("w-full text-sm", up && "flex gap-4", className)}
     >
       <Primitive.List
@@ -109,7 +111,7 @@ export function Tabs({ items, label, value, defaultValue, onValueChange, variant
             variant === "gooey" && "rounded-full bg-(--tint,var(--foreground))",
             line && "top-auto bottom-0 h-0.5 rounded-full bg-(--tint,var(--foreground))",
             // the two ears round the corners into the panel
-            folder && "inset-y-0 rounded-t-xl rounded-b-none bg-(--tint,var(--card)) before:absolute before:right-full before:bottom-0 before:size-2.5 before:bg-[radial-gradient(circle_at_0_0,transparent_10px,var(--tint,var(--card))_10.5px)] after:absolute after:bottom-0 after:left-full after:size-2.5 after:bg-[radial-gradient(circle_at_100%_0,transparent_10px,var(--tint,var(--card))_10.5px)]",
+            folder && "inset-y-0 rounded-t-xl rounded-b-none bg-(--tint,var(--card)) before:absolute before:right-full before:bottom-0 before:size-2.5 before:bg-[radial-gradient(circle_at_0_0,transparent_calc(var(--spacing)*2.5),var(--tint,var(--card))_calc(var(--spacing)*2.5+0.5px))] after:absolute after:bottom-0 after:left-full after:size-2.5 after:bg-[radial-gradient(circle_at_100%_0,transparent_calc(var(--spacing)*2.5),var(--tint,var(--card))_calc(var(--spacing)*2.5+0.5px))]",
           )}
         />
         {items.map((item) => {

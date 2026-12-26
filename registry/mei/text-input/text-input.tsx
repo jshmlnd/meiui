@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useAnimate, useMotionTemplate, useMotionValue,
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { field } from "@/registry/mei/tint/tint";
+import { field, sized, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: a ring that springs around the field.
@@ -30,6 +30,8 @@ export type TextInputProps = Omit<React.ComponentProps<"input">, "value" | "defa
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** How big the field, its label and its icon are. */
+  size?: Size;
   variant?: TextInputVariant;
   /** Any CSS color for the ring, line, light and caret. */
   color?: string;
@@ -80,7 +82,7 @@ function Caret({ input, text }: { input: React.RefObject<HTMLInputElement | null
 }
 
 /** One line of text, with a label, a hint or an error, an icon and a button that empties it. */
-export function TextInput({ label, hideLabel = false, hint, error, icon, clearable = false, value, defaultValue = "", onValueChange, onChange, onFocus, onBlur, variant = "default", color, className, id, disabled, type = "text", ref, ...rest }: TextInputProps) {
+export function TextInput({ label, hideLabel = false, hint, error, icon, clearable = false, value, defaultValue = "", onValueChange, onChange, onFocus, onBlur, variant = "default", size, color, className, id, disabled, type = "text", ref, ...rest }: TextInputProps) {
   const auto = useId();
   const name = id ?? auto;
   const reduce = useReducedMotion();
@@ -108,7 +110,7 @@ export function TextInput({ label, hideLabel = false, hint, error, icon, clearab
   }, [box, error, reduce, shake]);
 
   return (
-    <div style={field(color)} className={cn("w-full text-sm", className)}>
+    <div style={{ ...field(color), ...sized(size) }} className={cn("w-full text-sm", className)}>
       <label htmlFor={name} className={cn("mb-1.5 block w-fit font-medium transition-colors", hideLabel && "sr-only", disabled && "opacity-50")}>{label}</label>
       <div
         ref={box}

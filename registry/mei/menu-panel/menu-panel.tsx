@@ -7,7 +7,7 @@ import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Goo } from "@/registry/mei/goo/goo";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 export type MenuPanelVariant = "default" | "gooey" | "cascade" | "glass";
 
@@ -28,14 +28,14 @@ export type MenuItem =
       items?: MenuItem[];
     };
 export type MenuEntry = Exclude<MenuItem, "separator">;
-/** The Radix menu it is part of: ContextMenu or Menubar. */
+/** The Radix menu it is part of: ContextMenu, Menubar or DropdownMenu. */
 export type MenuParts = Pick<typeof ContextMenu, "Item" | "CheckboxItem" | "Sub" | "SubTrigger" | "SubContent" | "Portal" | "Separator">;
 
 const still = { duration: 0 };
 const spring = { type: "spring" as const, stiffness: 520, damping: 32 };
-const origin = "origin-[var(--radix-context-menu-content-transform-origin,var(--radix-menubar-content-transform-origin))]";
+const origin = "origin-[var(--radix-context-menu-content-transform-origin,var(--radix-menubar-content-transform-origin,var(--radix-dropdown-menu-content-transform-origin)))]";
 
-function Row({ parts: Primitive, item, variant, i, lit, setLit, glow, color }: { parts: MenuParts; item: MenuEntry; variant: MenuPanelVariant; i: number; lit: boolean; setLit: (on: boolean) => void; glow: string; color?: string }) {
+function Row({ parts: Primitive, item, variant, i, lit, setLit, glow, color, size }: { parts: MenuParts; item: MenuEntry; variant: MenuPanelVariant; i: number; lit: boolean; setLit: (on: boolean) => void; glow: string; color?: string; size?: Size }) {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const cascade = variant === "cascade";
@@ -68,7 +68,7 @@ function Row({ parts: Primitive, item, variant, i, lit, setLit, glow, color }: {
         {open && (
           <Primitive.Portal forceMount>
             <Primitive.SubContent forceMount asChild sideOffset={14} /* from the row, which is 7px inside the panel */ alignOffset={-6} collisionPadding={8}>
-              <MenuPanel parts={Primitive} items={item.items} variant={variant} color={color} />
+              <MenuPanel parts={Primitive} items={item.items} variant={variant} color={color} size={size} />
             </Primitive.SubContent>
           </Primitive.Portal>
         )}
@@ -93,7 +93,7 @@ function Row({ parts: Primitive, item, variant, i, lit, setLit, glow, color }: {
 }
 
 /** The rows of a menu. Radix hands its own props and ref to this, so they are passed on. */
-export function MenuPanel({ parts: Primitive, items, variant = "default", from = 0, color, className, ...radix }: { parts: MenuParts; items: MenuItem[]; variant?: MenuPanelVariant; /** Slides in from the left (-1) or the right (1). */ from?: number; color?: string; className?: string } & Omit<React.ComponentProps<typeof motion.div>, "children">) {
+export function MenuPanel({ parts: Primitive, items, variant = "default", from = 0, color, size, className, ...radix }: { parts: MenuParts; items: MenuItem[]; variant?: MenuPanelVariant; /** Slides in from the left (-1) or the right (1). */ from?: number; color?: string; size?: Size; className?: string } & Omit<React.ComponentProps<typeof motion.div>, "children">) {
   const id = useId();
   const reduce = useReducedMotion();
   const [lit, setLit] = useState<number | null>(null);
@@ -101,7 +101,7 @@ export function MenuPanel({ parts: Primitive, items, variant = "default", from =
   return (
     <motion.div
       {...radix}
-      style={{ ...radix.style, ...tint(color) }}
+      style={{ ...radix.style, ...tint(color), ...sized(size) }}
       initial={reduce || gooey ? { opacity: gooey ? 1 : 0 } : { opacity: 0, x: from * 28, scale: variant === "cascade" || from ? 1 : 0.7 }}
       animate={{ opacity: 1, scale: 1, x: 0 }}
       exit={{ opacity: 0, scale: reduce ? 1 : 0.92, transition: { duration: reduce ? 0 : 0.12 } }}
@@ -129,7 +129,7 @@ export function MenuPanel({ parts: Primitive, items, variant = "default", from =
       )}
       {items.map((item, i) => (item === "separator" ? <Primitive.Separator key={i} asChild>
           <motion.div className="relative mx-2 my-1.5 h-px bg-border" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: variant === "gooey" || variant === "cascade" ? i * 0.045 : 0 }} />
-        </Primitive.Separator> : <Row key={i} parts={Primitive} i={i} item={item} variant={variant} color={color} glow={id} lit={lit === i} setLit={(on) => setLit((now) => (on ? i : now === i ? null : now))} />))}
+        </Primitive.Separator> : <Row key={i} parts={Primitive} i={i} item={item} variant={variant} color={color} size={size} glow={id} lit={lit === i} setLit={(on) => setLit((now) => (on ? i : now === i ? null : now))} />))}
     </motion.div>
   );
 }

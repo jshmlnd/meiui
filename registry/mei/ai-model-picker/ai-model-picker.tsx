@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Goo } from "@/registry/mei/goo/goo";
 import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-motion";
-import { tint } from "@/registry/mei/tint/tint";
+import { scaleOf, sized, tint, type Size } from "@/registry/mei/tint/tint";
 
 /**
  * default: a list to search that springs from the button.
@@ -42,6 +42,8 @@ export type AIModelPickerProps = {
   /** Shows a field to search by name, provider and description. `wheel` has none. */
   search?: boolean;
   disabled?: boolean;
+  /** How big the button and the list are. */
+  size?: Size;
   variant?: AIModelPickerVariant;
   /** Any CSS color for the model under the pointer. Its text turns black or white to suit. */
   color?: string;
@@ -61,7 +63,7 @@ function About({ model, on }: { model: AIModel; on: boolean }) {
       <span className="relative min-w-0 flex-1 text-left">
         <span className="flex items-center gap-2 font-medium">
           <span className="truncate">{model.name}</span>
-          {model.badge && <span className="shrink-0 rounded-full bg-current/12 px-1.5 text-[11px] leading-4.5">{model.badge}</span>}
+          {model.badge && <span className="shrink-0 rounded-full bg-current/12 px-1.5 text-[calc(var(--text-xs)-1px)] leading-4.5">{model.badge}</span>}
         </span>
         {model.description && <span className="block truncate text-xs opacity-65">{model.description}</span>}
       </span>
@@ -111,22 +113,22 @@ function List({ models, current, search, label, cards, delay, onPick }: { models
 
 const ROW = 44;
 const TURN = 24; // degrees between two models on the drum
-const RADIUS = ROW / 2 / Math.tan((TURN / 2) * (Math.PI / 180));
+const radius = (row: number) => row / 2 / Math.tan((TURN / 2) * (Math.PI / 180));
 
-function Spoke({ model, i, turn, id, near, onPick }: { model: AIModel; i: number; turn: MotionValue<number>; id: string; near: boolean; onPick: () => void }) {
-  const transform = useTransform(turn, (at) => `rotateX(${(at - i) * TURN}deg) translateZ(${RADIUS}px)`);
+function Spoke({ row, model, i, turn, id, near, onPick }: { row: number; model: AIModel; i: number; turn: MotionValue<number>; id: string; near: boolean; onPick: () => void }) {
+  const transform = useTransform(turn, (at) => `rotateX(${(at - i) * TURN}deg) translateZ(${radius(row)}px)`);
   const opacity = useTransform(turn, (at) => Math.max(0, 1 - Math.abs(at - i) / 3.4));
   const visibility = useTransform(turn, (at) => (Math.abs(at - i) > 3.4 ? "hidden" : "visible"));
   return (
-    <motion.div id={id} role="option" aria-selected={near} aria-disabled={model.disabled || undefined} onClick={onPick} style={{ transform, opacity, visibility, height: ROW }} className={cn("absolute inset-x-1 top-1/2 -mt-[22px] flex cursor-pointer items-center justify-center gap-2.5 px-3 text-sm backface-hidden select-none [&_svg]:size-4", near ? "font-medium text-(--tint-ink,var(--foreground))" : "text-muted-foreground", model.disabled && "cursor-not-allowed line-through")}>
+    <motion.div id={id} role="option" aria-selected={near} aria-disabled={model.disabled || undefined} onClick={onPick} style={{ transform, opacity, visibility, height: row }} className={cn("absolute inset-x-1 top-1/2 -mt-5.5 flex cursor-pointer items-center justify-center gap-2.5 px-3 text-sm backface-hidden select-none [&_svg]:size-4", near ? "font-medium text-(--tint-ink,var(--foreground))" : "text-muted-foreground", model.disabled && "cursor-not-allowed line-through")}>
       <span aria-hidden className="flex shrink-0">{model.icon ?? <Sparkles />}</span>
       <span className="truncate">{model.name}</span>
-      {model.badge && <span className="shrink-0 rounded-full bg-current/12 px-1.5 text-[11px] leading-4.5">{model.badge}</span>}
+      {model.badge && <span className="shrink-0 rounded-full bg-current/12 px-1.5 text-[calc(var(--text-xs)-1px)] leading-4.5">{model.badge}</span>}
     </motion.div>
   );
 }
 
-function Wheel({ models, current, label, onPick }: { models: AIModel[]; current?: AIModel; label: string; onPick: (id: string) => void }) {
+function Wheel({ row, models, current, label, onPick }: { row: number; models: AIModel[]; current?: AIModel; label: string; onPick: (id: string) => void }) {
   const id = useId();
   const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
@@ -178,23 +180,23 @@ function Wheel({ models, current, label, onPick }: { models: AIModel[]; current?
         grabbed.current = turn.get();
         moved.current = true;
       }}
-      onPan={(_, { offset }) => turn.set(Math.max(-0.4, Math.min(models.length - 0.6, grabbed.current - offset.y / ROW)))}
+      onPan={(_, { offset }) => turn.set(Math.max(-0.4, Math.min(models.length - 0.6, grabbed.current - offset.y / row)))}
       onPanEnd={(_, { offset, velocity }) => {
-        to(Math.round(grabbed.current - (offset.y + velocity.y * 0.12) / ROW));
+        to(Math.round(grabbed.current - (offset.y + velocity.y * 0.12) / row));
         setTimeout(() => (moved.current = false)); // the click that ends a drag picks nothing
       }}
       className="relative h-52 touch-none overflow-hidden rounded-xl outline-none perspective-[600px]"
     >
-      <span aria-hidden className={cn("absolute inset-x-1 top-1/2 -mt-[22px] h-11 rounded-xl", lit)} />
-      <div className="absolute inset-0 transform-3d" style={{ transform: `translateZ(-${RADIUS}px)` }}>
-        {models.map((model, i) => <Spoke key={model.id} id={`${id}-${i}`} model={model} i={i} turn={turn} near={i === at} onPick={() => !moved.current && pick(i)} />)}
+      <span aria-hidden className={cn("absolute inset-x-1 top-1/2 -mt-5.5 h-11 rounded-xl", lit)} />
+      <div className="absolute inset-0 transform-3d" style={{ transform: `translateZ(-${radius(row)}px)` }}>
+        {models.map((model, i) => <Spoke key={model.id} row={row} id={`${id}-${i}`} model={model} i={i} turn={turn} near={i === at} onPick={() => !moved.current && pick(i)} />)}
       </div>
     </motion.div>
   );
 }
 
 /** A button that shows the chosen AI model and opens the others. */
-export function AIModelPicker({ models, value, defaultValue, onValueChange, label = "AI model", search = true, disabled = false, variant = "default", color, className }: AIModelPickerProps) {
+export function AIModelPicker({ models, value, defaultValue, onValueChange, label = "AI model", search = true, disabled = false, variant = "default", size = "md", color, className }: AIModelPickerProps) {
   const id = useId();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -210,6 +212,7 @@ export function AIModelPicker({ models, value, defaultValue, onValueChange, labe
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         disabled={disabled}
+        style={sized(size)}
         aria-label={current ? `${label}: ${current.name}` : label}
         className={cn("flex h-9 w-fit max-w-full cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium text-foreground outline-none transition-colors hover:bg-foreground/8 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:bg-foreground/8 motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0", className)}
       >
@@ -229,12 +232,12 @@ export function AIModelPicker({ models, value, defaultValue, onValueChange, labe
           <Popover.Portal forceMount>
             <Popover.Content forceMount asChild align="start" sideOffset={8} collisionPadding={8} aria-label={label}>
               <motion.div
-                style={tint(color)}
+                style={{ ...tint(color), ...sized(size) }}
                 initial={reduce ? { opacity: 0 } : gooey ? { opacity: 1 } : { opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: reduce ? 1 : 0.94, transition: { duration: reduce ? 0 : 0.12 } }}
                 transition={reduce ? still : { ...spring, damping: 28, opacity: { duration: 0.1 } }}
-                className={cn("z-50 max-w-[calc(100vw-1rem)] rounded-2xl p-1.5 text-popover-foreground outline-none", origin, variant === "cards" ? "w-lg" : variant === "wheel" ? "w-64" : "w-80", !gooey && "border border-border bg-popover shadow-2xl shadow-black/40")}
+                className={cn("z-50 max-w-[calc(100vw-1rem)] rounded-2xl p-1.5 text-popover-foreground outline-none", origin, variant === "cards" ? "w-128" : variant === "wheel" ? "w-64" : "w-80", !gooey && "border border-border bg-popover shadow-2xl shadow-black/40")}
               >
                 {gooey && (
                   <span aria-hidden className="absolute inset-0 drop-shadow-2xl">
@@ -244,7 +247,7 @@ export function AIModelPicker({ models, value, defaultValue, onValueChange, labe
                     </span>
                   </span>
                 )}
-                {variant === "wheel" ? <Wheel models={models} current={current} label={label} onPick={pick} /> : <List models={models} current={current} search={search} label={label} cards={variant === "cards"} delay={gooey ? 0.14 : 0} onPick={pick} />}
+                {variant === "wheel" ? <Wheel row={ROW * scaleOf[size]} models={models} current={current} label={label} onPick={pick} /> : <List models={models} current={current} search={search} label={label} cards={variant === "cards"} delay={gooey ? 0.14 : 0} onPick={pick} />}
               </motion.div>
             </Popover.Content>
           </Popover.Portal>
