@@ -51,11 +51,11 @@ export function MArrowDown(props: MIconProps) {
 }
 
 export function MArrowDownLeft(props: MIconProps) {
-  return <Line {...props}><path d="M17.5 6.5l-11 11M6.5 8.5v9h9"/></Line>;
+  return <Line {...props}><path d="M18.71 5.29l-13.42 13.42M5.29 7.73v10.98h10.98"/></Line>;
 }
 
 export function MArrowDownRight(props: MIconProps) {
-  return <Line {...props}><path d="M6.5 6.5l11 11M17.5 8.5v9h-9"/></Line>;
+  return <Line {...props}><path d="M5.29 5.29l13.42 13.42M18.71 7.73v10.98h-10.98"/></Line>;
 }
 
 export function MArrowLeft(props: MIconProps) {
@@ -79,11 +79,11 @@ export function MArrowUpDown(props: MIconProps) {
 }
 
 export function MArrowUpLeft(props: MIconProps) {
-  return <Line {...props}><path d="M17.5 17.5l-11-11M15.5 6.5h-9v9"/></Line>;
+  return <Line {...props}><path d="M18.71 18.71l-13.42-13.42M16.27 5.29h-10.98v10.98"/></Line>;
 }
 
 export function MArrowUpRight(props: MIconProps) {
-  return <Line {...props}><path d="M6.5 17.5l11-11M8.5 6.5h9v9"/></Line>;
+  return <Line {...props}><path d="M5.29 18.71l13.42-13.42M7.73 5.29h10.98v10.98"/></Line>;
 }
 
 export function MAtSign(props: MIconProps) {
@@ -143,7 +143,7 @@ export function MBellDot(props: MIconProps) {
 }
 
 export function MBellOff(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M6.4 7.9A6 6 0 0 0 6 10c0 3.2-.9 4.7-1.8 5.7-.6.7-.1 1.8.8 1.8h11z"/><path d="M3.5 3.5l17 17M9.2 4.7A6 6 0 0 1 18 10c0 1.8.3 3.1.7 4M6.4 7.9A6 6 0 0 0 6 10c0 3.2-.9 4.7-1.8 5.7-.6.7-.1 1.8.8 1.8h10.25M9.8 20.5a2.6 2.6 0 0 0 4.4 0M12 4V2.5"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M6.4 7.9A6 6 0 0 0 6 10c0 3.2-.9 4.7-1.8 5.7-.6.7-.1 1.8.8 1.8h11z"/><path fill="currentColor" fillOpacity=".18" stroke="none" d="M9.2 4.7A6 6 0 0 1 18 10c0 1.8.3 3.1.7 4z"/><path d="M3.5 3.5l17 17M9.2 4.7A6 6 0 0 1 18 10c0 1.8.3 3.1.7 4M6.4 7.9A6 6 0 0 0 6 10c0 3.2-.9 4.7-1.8 5.7-.6.7-.1 1.8.8 1.8h10.25M9.8 20.5a2.6 2.6 0 0 0 4.4 0M12 4V2.5"/></Line>;
 }
 
 export function MBellPlus(props: MIconProps) {
@@ -151,7 +151,7 @@ export function MBellPlus(props: MIconProps) {
 }
 
 export function MBike(props: MIconProps) {
-  return <Line {...props}><circle fill="currentColor" fillOpacity=".18" cx="5.75" cy="16" r="3.5"/><circle fill="currentColor" fillOpacity=".18" cx="18.25" cy="16" r="3.5"/><path d="M5.75 16L9 9.5h6L12 16zM9 9.5l3 6.5M18.25 16L14.5 6H17M7.5 7H10M9 9.5L8.75 7"/></Line>;
+  return <Line {...props}><circle fill="currentColor" fillOpacity=".18" cx="5.75" cy="15.25" r="3.5"/><circle fill="currentColor" fillOpacity=".18" cx="18.25" cy="15.25" r="3.5"/><path d="M5.75 15.25L9 8.75h6L12 15.25zM9 8.75l3 6.5M18.25 15.25L14.5 5.25H17M7.5 6.25H10M9 8.75L8.75 6.25"/></Line>;
 }
 
 export function MBluetooth(props: MIconProps) {
@@ -175,7 +175,7 @@ export function MBookOpen(props: MIconProps) {
 }
 
 export function MBookUser(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M5 5.5A2.5 2.5 0 0 1 7.5 3H17a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 17 21H7.5A2.5 2.5 0 0 1 5 18.5z"/><circle cx="12.5" cy="9.25" r="2.25"/><path d="M9 16.5c.3-1.9 1.7-2.9 3.5-2.9s3.2 1 3.5 2.9M3.25 8.5H6.5M3.25 15.5H6.5"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M5.6 5.5A2.5 2.5 0 0 1 8.1 3H17.6a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 17.6 21H8.1A2.5 2.5 0 0 1 5.6 18.5z"/><circle cx="13.1" cy="9.25" r="2.25"/><path d="M9.6 16.5c.3-1.9 1.7-2.9 3.5-2.9s3.2 1 3.5 2.9M3.85 8.5H7.1M3.85 15.5H7.1"/></Line>;
 }
 
 export function MBookmark(props: MIconProps) {
@@ -243,7 +243,7 @@ export function MCall(props: MIconProps) {
 }
 
 export function MCallEnd(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" transform="translate(0 4.5) rotate(135 12 12)" d="M5.2 3.9l1.6-.3a2 2 0 0 1 2.2 1.1l1.1 2.4a2 2 0 0 1-.4 2.2L8.6 10.4a11 11 0 0 0 5 5l1.1-1.1a2 2 0 0 1 2.2-.4l2.4 1.1a2 2 0 0 1 1.1 2.2l-.3 1.6a2.4 2.4 0 0 1-2.5 2A15.5 15.5 0 0 1 3.2 6.4a2.4 2.4 0 0 1 2-2.5z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M21.69 14.4l-.85 1.24a1.84 1.84 0 0 1-2.15 .72l-2.28-.85a1.84 1.84 0 0 1-1.17-1.69L15.25 12.38a10.12 10.12 0 0 0-6.51 0l0 1.43a1.84 1.84 0 0 1-1.17 1.69l-2.28 .85a1.84 1.84 0 0 1-2.15-.72l-.85-1.24a2.21 2.21 0 0 1 .33-2.93A14.26 14.26 0 0 1 21.37 11.47a2.21 2.21 0 0 1 .33 2.93z"/></Line>;
 }
 
 export function MCamera(props: MIconProps) {
@@ -251,11 +251,11 @@ export function MCamera(props: MIconProps) {
 }
 
 export function MCameraOff(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M5.9 6.5A3 3 0 0 0 3 9.5V17a3 3 0 0 0 3 3h13.4z"/><path d="M3.5 3.5l17 17M9.6 5c.4-.3.8-.5 1.3-.5h2.2a2 2 0 0 1 1.7 1l.3.5a2 2 0 0 0 1.7 1H18a3 3 0 0 1 3 3v7.25M5.9 6.5A3 3 0 0 0 3 9.5V17a3 3 0 0 0 3 3h11M9.4 10.7a3.5 3.5 0 0 0 4.9 4.9M12.5 9.55a3.5 3.5 0 0 1 2.95 2.95"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M5.9 6.5A3 3 0 0 0 3 9.5V17a3 3 0 0 0 3 3h13.4z"/><path fill="currentColor" fillOpacity=".18" stroke="none" d="M9.6 5c.4-.3.8-.5 1.3-.5h2.2a2 2 0 0 1 1.7 1l.3.5a2 2 0 0 0 1.7 1H18a3 3 0 0 1 3 3v7.25z"/><path d="M3.5 3.5l17 17M9.6 5c.4-.3.8-.5 1.3-.5h2.2a2 2 0 0 1 1.7 1l.3.5a2 2 0 0 0 1.7 1H18a3 3 0 0 1 3 3v7.25M5.9 6.5A3 3 0 0 0 3 9.5V17a3 3 0 0 0 3 3h11M9.4 10.7a3.5 3.5 0 0 0 4.9 4.9M12.5 9.55a3.5 3.5 0 0 1 2.95 2.95"/></Line>;
 }
 
 export function MCar(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3 13.5a3 3 0 0 1 2.2-2.9L7 6.6A3 3 0 0 1 9.7 5h4.6A3 3 0 0 1 17 6.6l1.8 4a3 3 0 0 1 2.2 2.9V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17z"/><path d="M5.2 10.6h13.6M5.75 18.5v1.75M18.25 18.5v1.75"/><path strokeWidth="2.5" d="M7.25 14.5h.01M16.75 14.5h.01"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3 13a3 3 0 0 1 2.2-2.9L7 6.1A3 3 0 0 1 9.7 4.5h4.6A3 3 0 0 1 17 6.1l1.8 4a3 3 0 0 1 2.2 2.9V16.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5z"/><path d="M5.2 10.1h13.6M5.75 18v1.75M18.25 18v1.75"/><path strokeWidth="2.5" d="M7.25 14h.01M16.75 14h.01"/></Line>;
 }
 
 export function MCart(props: MIconProps) {
@@ -279,7 +279,7 @@ export function MChartPie(props: MIconProps) {
 }
 
 export function MCheck(props: MIconProps) {
-  return <Line {...props}><path d="M5 12.5L9.5 17 19 7.5"/></Line>;
+  return <Line {...props}><path d="M4.3 12.55L9.25 17.5 19.7 7.05"/></Line>;
 }
 
 export function MCheckCheck(props: MIconProps) {
@@ -295,11 +295,11 @@ export function MCheckSquare(props: MIconProps) {
 }
 
 export function MChevronDown(props: MIconProps) {
-  return <Line {...props}><path d="M5.5 9.25l6.5 6.5 6.5-6.5"/></Line>;
+  return <Line {...props}><path d="M5.5 8.75l6.5 6.5 6.5-6.5"/></Line>;
 }
 
 export function MChevronLeft(props: MIconProps) {
-  return <Line {...props}><path d="M14.75 5.5L8.25 12l6.5 6.5"/></Line>;
+  return <Line {...props}><path d="M15.25 5.5L8.75 12l6.5 6.5"/></Line>;
 }
 
 export function MChevronLeftRight(props: MIconProps) {
@@ -307,11 +307,11 @@ export function MChevronLeftRight(props: MIconProps) {
 }
 
 export function MChevronRight(props: MIconProps) {
-  return <Line {...props}><path d="M9.25 5.5l6.5 6.5-6.5 6.5"/></Line>;
+  return <Line {...props}><path d="M8.75 5.5l6.5 6.5-6.5 6.5"/></Line>;
 }
 
 export function MChevronUp(props: MIconProps) {
-  return <Line {...props}><path d="M5.5 14.75L12 8.25l6.5 6.5"/></Line>;
+  return <Line {...props}><path d="M5.5 15.25L12 8.75l6.5 6.5"/></Line>;
 }
 
 export function MChevronUpDown(props: MIconProps) {
@@ -327,15 +327,15 @@ export function MChevronsRight(props: MIconProps) {
 }
 
 export function MClipboard(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5"/><rect x="8.5" y="2.75" width="7" height="4" rx="1.75"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5"/><rect x="8.5" y="2.75" width="7" height="4" rx="1.75"/></Line>;
 }
 
 export function MClipboardCheck(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5"/><rect x="8.5" y="2.75" width="7" height="4" rx="1.75"/><path d="M8.75 13.4l2.2 2.2 4.3-4.4"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5"/><rect x="8.5" y="2.75" width="7" height="4" rx="1.75"/><path d="M8.75 13.4l2.2 2.2 4.3-4.4"/></Line>;
 }
 
 export function MClipboardList(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5"/><rect x="8.5" y="2.75" width="7" height="4" rx="1.75"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M8.5 4.75H8a3.5 3.5 0 0 0-3.5 3.5v9A3.5 3.5 0 0 0 8 20.75h8a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16 4.75h-.5"/><rect x="8.5" y="2.75" width="7" height="4" rx="1.75"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/></Line>;
 }
 
 export function MClock(props: MIconProps) {
@@ -343,7 +343,7 @@ export function MClock(props: MIconProps) {
 }
 
 export function MClose(props: MIconProps) {
-  return <Line {...props}><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></Line>;
+  return <Line {...props}><path d="M5.68 5.68l12.65 12.65M18.32 5.68l-12.65 12.65"/></Line>;
 }
 
 export function MCloseCircle(props: MIconProps) {
@@ -351,11 +351,11 @@ export function MCloseCircle(props: MIconProps) {
 }
 
 export function MCloud(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7 19a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 19z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 18.5z"/></Line>;
 }
 
 export function MCloudDownload(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8 17H7a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 17H16"/><path d="M12 12.5V21M9 18l3 3 3-3"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8 16.5H7a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 16.5H16"/><path d="M12 12V20.5M9 17.5l3 3 3-3"/></Line>;
 }
 
 export function MCloudLightning(props: MIconProps) {
@@ -363,7 +363,7 @@ export function MCloudLightning(props: MIconProps) {
 }
 
 export function MCloudOff(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M7.6 8.1a6 6 0 0 0-1.2 1.94A4.5 4.5 0 0 0 7 19h11.5z"/><path d="M3.5 3.5l17 17M7.6 8.1a6 6 0 0 0-1.2 1.94A4.5 4.5 0 0 0 7 19h9.75M9.7 6.7a6 6 0 0 1 8.2 4.54 3.9 3.9 0 0 1 3 5.52"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" stroke="none" d="M7.6 8.1a6 6 0 0 0-1.2 1.94A4.5 4.5 0 0 0 7 19h11.5z"/><path fill="currentColor" fillOpacity=".18" stroke="none" d="M9.7 6.7a6 6 0 0 1 8.2 4.54 3.9 3.9 0 0 1 3 5.52z"/><path d="M3.5 3.5l17 17M7.6 8.1a6 6 0 0 0-1.2 1.94A4.5 4.5 0 0 0 7 19h9.75M9.7 6.7a6 6 0 0 1 8.2 4.54 3.9 3.9 0 0 1 3 5.52"/></Line>;
 }
 
 export function MCloudRain(props: MIconProps) {
@@ -375,11 +375,11 @@ export function MCloudSnow(props: MIconProps) {
 }
 
 export function MCloudSun(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M9.5 20a3.75 3.75 0 0 1-.4-7.48 5 5 0 0 1 9.6 1A3.25 3.25 0 0 1 18.3 20z"/><path d="M5.2 11.25A4 4 0 1 1 12.15 8M8.2 2.9V2M2.5 8.6h-.9M4.17 4.57l-.7-.7M12.23 4.57l.7-.7"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M9.9 21a3.75 3.75 0 0 1-.4-7.48 5 5 0 0 1 9.6 1A3.25 3.25 0 0 1 18.7 21z"/><path d="M5.6 12.25A4 4 0 1 1 12.55 9M8.6 3.9V3M2.9 9.6h-.9M4.57 5.57l-.7-.7M12.63 5.57l.7-.7"/></Line>;
 }
 
 export function MCloudUpload(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8 17H7a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 17H16"/><path d="M12 21v-8.5M9 15.5l3-3 3 3"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8 16.5H7a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 16.5H16"/><path d="M12 20.5v-8.5M9 15l3-3 3 3"/></Line>;
 }
 
 export function MCode(props: MIconProps) {
@@ -407,7 +407,7 @@ export function MCompass(props: MIconProps) {
 }
 
 export function MCompose(props: MIconProps) {
-  return <Line {...props}><path d="M11 4.5H7.5A3.5 3.5 0 0 0 4 8v8.5A3.5 3.5 0 0 0 7.5 20H16a3.5 3.5 0 0 0 3.5-3.5V13"/><path fill="currentColor" fillOpacity=".18" d="M17.3 3.7a2.12 2.12 0 0 1 3 3l-6.8 6.8-3.75.75.75-3.75z"/></Line>;
+  return <Line {...props}><path d="M10.5 5H7A3.5 3.5 0 0 0 3.5 8.5v8.5A3.5 3.5 0 0 0 7 20.5H15.5a3.5 3.5 0 0 0 3.5-3.5V13.5"/><path fill="currentColor" fillOpacity=".18" d="M16.8 4.2a2.12 2.12 0 0 1 3 3l-6.8 6.8-3.75 .75 .75-3.75z"/></Line>;
 }
 
 export function MCopy(props: MIconProps) {
@@ -427,7 +427,7 @@ export function MCrop(props: MIconProps) {
 }
 
 export function MCrown(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3.6 8.3c-.1-.8.8-1.3 1.4-.8l3 2.6 3.2-5.2a1 1 0 0 1 1.6 0l3.2 5.2 3-2.6c.6-.5 1.5 0 1.4.8l-1.3 8.5a2 2 0 0 1-2 1.7H6.9a2 2 0 0 1-2-1.7z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3.6 8.8c-.1-.8 .8-1.3 1.4-.8l3 2.6 3.2-5.2a1 1 0 0 1 1.6 0l3.2 5.2 3-2.6c.6-.5 1.5 0 1.4 .8l-1.3 8.5a2 2 0 0 1-2 1.7H6.9a2 2 0 0 1-2-1.7z"/></Line>;
 }
 
 export function MCube(props: MIconProps) {
@@ -439,7 +439,7 @@ export function MDashboard(props: MIconProps) {
 }
 
 export function MDatabase(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M4.5 5.75v12.5C4.5 19.8 7.9 21 12 21s7.5-1.2 7.5-2.75V5.75"/><ellipse cx="12" cy="5.75" rx="7.5" ry="2.75"/><path d="M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M4.5 5.75C4.5 4.23 7.86 3 12 3s7.5 1.23 7.5 2.75v12.5C19.5 19.8 16.1 21 12 21s-7.5-1.2-7.5-2.75z"/><path d="M4.5 5.75c0 1.52 3.36 2.75 7.5 2.75s7.5-1.23 7.5-2.75"/><path d="M4.5 12c0 1.5 3.4 2.75 7.5 2.75s7.5-1.25 7.5-2.75"/></Line>;
 }
 
 export function MDesktop(props: MIconProps) {
@@ -467,11 +467,11 @@ export function MDumbbell(props: MIconProps) {
 }
 
 export function MEnter(props: MIconProps) {
-  return <Line {...props}><path d="M19.5 5v5.5a3 3 0 0 1-3 3h-12M9 9l-4.5 4.5L9 18"/></Line>;
+  return <Line {...props}><path d="M19.5 5.5v5.5a3 3 0 0 1-3 3h-12M9 9.5l-4.5 4.5L9 18.5"/></Line>;
 }
 
 export function MEraser(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M11.6 4.5a2.4 2.4 0 0 1 3.4 0l4.6 4.6a2.4 2.4 0 0 1 0 3.4L13 19.1H8.4l-4-4a2.4 2.4 0 0 1 0-3.4z"/><path d="M8 8.1l8 8M8.4 19.1h12.1"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M11.6 5a2.4 2.4 0 0 1 3.4 0l4.6 4.6a2.4 2.4 0 0 1 0 3.4L13 19.6H8.4l-4-4a2.4 2.4 0 0 1 0-3.4z"/><path d="M8 8.6l8 8M8.4 19.6h12.1"/></Line>;
 }
 
 export function MExternalLink(props: MIconProps) {
@@ -527,7 +527,7 @@ export function MFilm(props: MIconProps) {
 }
 
 export function MFilter(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M4.7 4.5h14.6A1.5 1.5 0 0 1 20.4 7l-5.9 6.4v4a2 2 0 0 1-.9 1.7L11 20.8a1 1 0 0 1-1.5-.9v-6.5L3.6 7a1.5 1.5 0 0 1 1.1-2.5z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M4.7 3.75h14.6A1.5 1.5 0 0 1 20.4 6.25l-5.9 6.4v4a2 2 0 0 1-.9 1.7L11 20.05a1 1 0 0 1-1.5-.9v-6.5L3.6 6.25a1.5 1.5 0 0 1 1.1-2.5z"/></Line>;
 }
 
 export function MFingerprint(props: MIconProps) {
@@ -571,11 +571,11 @@ export function MGalleryVertical(props: MIconProps) {
 }
 
 export function MGamepad(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7.5 7h9a5 5 0 0 1 4.9 4.2l.8 4.6a2.6 2.6 0 0 1-4.6 2l-1.85-2.3h-7.5L6.4 17.8a2.6 2.6 0 0 1-4.6-2l.8-4.6A5 5 0 0 1 7.5 7z"/><path d="M8 9.5v3M6.5 11h3"/><path strokeWidth="2.25" d="M15 12.25h.01M17.25 10h.01"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7.5 6h9a5 5 0 0 1 4.9 4.2l.8 4.6a2.6 2.6 0 0 1-4.6 2l-1.85-2.3h-7.5L6.4 16.8a2.6 2.6 0 0 1-4.6-2l.8-4.6A5 5 0 0 1 7.5 6z"/><path d="M8 8.5v3M6.5 10h3"/><path strokeWidth="2.25" d="M15 11.25h.01M17.25 9h.01"/></Line>;
 }
 
 export function MGauge(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M5.3 19a9.25 9.25 0 1 1 13.4 0z"/><path d="M12 13.75L15.75 9.25"/><path strokeWidth="3.25" d="M12 13.75h.01"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M5.3 19.75a9.25 9.25 0 1 1 13.4 0z"/><path d="M12 14.5L15.75 10"/><path strokeWidth="3.25" d="M12 14.5h.01"/></Line>;
 }
 
 export function MGift(props: MIconProps) {
@@ -619,7 +619,7 @@ export function MGrip(props: MIconProps) {
 }
 
 export function MHand(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7 13.5V6.25a1.5 1.5 0 0 1 3 0V4.5a1.5 1.5 0 0 1 3 0v1.25a1.5 1.5 0 0 1 3 0v3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7c-2.6 0-4.2-1-5.6-3.2l-2.5-4a1.5 1.5 0 0 1 2.4-1.7z"/><path d="M10 6.25V11M13 5.75v5M16 9.25V11.5"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7.6 13.5V6.25a1.5 1.5 0 0 1 3 0V4.5a1.5 1.5 0 0 1 3 0v1.25a1.5 1.5 0 0 1 3 0v3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7c-2.6 0-4.2-1-5.6-3.2l-2.5-4a1.5 1.5 0 0 1 2.4-1.7z"/><path d="M10.6 6.25V11M13.6 5.75v5M16.6 9.25V11.5"/></Line>;
 }
 
 export function MHardDrive(props: MIconProps) {
@@ -643,7 +643,7 @@ export function MHeadphones(props: MIconProps) {
 }
 
 export function MHeadphonesOff(props: MIconProps) {
-  return <Line {...props}><path d="M3.5 3.5l17 17M7.6 4.73A8.5 8.5 0 0 1 20.5 12v5.1M4.73 7.6A8.5 8.5 0 0 0 3.5 12v4M20.5 14H18"/><rect fill="currentColor" fillOpacity=".18" x="3.5" y="14" width="4.5" height="6.5" rx="2"/></Line>;
+  return <Line {...props}><path d="M3.5 3.5l17 17M7.6 4.73A8.5 8.5 0 0 1 20.5 12v4M4.73 7.6A8.5 8.5 0 0 0 3.5 12v4"/><path fill="currentColor" fillOpacity=".18" d="M20.5 17.1V16a2 2 0 0 0-2-2h-1.1"/><rect fill="currentColor" fillOpacity=".18" x="3.5" y="14" width="4.5" height="6.5" rx="2"/></Line>;
 }
 
 export function MHeart(props: MIconProps) {
@@ -659,7 +659,7 @@ export function MHighlighter(props: MIconProps) {
 }
 
 export function MHistory(props: MIconProps) {
-  return <Line {...props}><path d="M4 4.5V9h4.5M4.6 8.85A8.25 8.25 0 1 1 3.75 12.5M12 8.25v4.5l3 1.75"/></Line>;
+  return <Line {...props}><path d="M4 4V8.5h4.5M4.6 8.35A8.25 8.25 0 1 1 3.75 12M12 7.75v4.5l3 1.75"/></Line>;
 }
 
 export function MHome(props: MIconProps) {
@@ -751,11 +751,11 @@ export function MLock(props: MIconProps) {
 }
 
 export function MLogIn(props: MIconProps) {
-  return <Line {...props}><path d="M10 4.5h6.5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H10"/><path d="M3.5 12H14M10.5 8.5L14 12l-3.5 3.5"/></Line>;
+  return <Line {...props}><path d="M10.5 4.5h6.5a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H10.5"/><path d="M4 12H14.5M11 8.5L14.5 12l-3.5 3.5"/></Line>;
 }
 
 export function MLogOut(props: MIconProps) {
-  return <Line {...props}><path d="M14 4.5H7.5a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3H14"/><path d="M10.5 12h10M17 8.5l3.5 3.5-3.5 3.5"/></Line>;
+  return <Line {...props}><path d="M13.5 4.5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3H13.5"/><path d="M10 12h10M16.5 8.5l3.5 3.5-3.5 3.5"/></Line>;
 }
 
 export function MLuggage(props: MIconProps) {
@@ -847,7 +847,7 @@ export function MMoreVertical(props: MIconProps) {
 }
 
 export function MMountain(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M2.9 17.9L8.3 8a1.7 1.7 0 0 1 3 0l2.2 4 1-1.6a1.6 1.6 0 0 1 2.7 0l4 7.3a1.6 1.6 0 0 1-1.4 2.3H4.3a1.5 1.5 0 0 1-1.4-2.1z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M2.9 16.65L8.3 6.75a1.7 1.7 0 0 1 3 0l2.2 4 1-1.6a1.6 1.6 0 0 1 2.7 0l4 7.3a1.6 1.6 0 0 1-1.4 2.3H4.3a1.5 1.5 0 0 1-1.4-2.1z"/></Line>;
 }
 
 export function MMouse(props: MIconProps) {
@@ -915,7 +915,7 @@ export function MPanelRight(props: MIconProps) {
 }
 
 export function MPaperclip(props: MIconProps) {
-  return <Line {...props}><path d="M19.5 11.5l-7.8 7.8a4.95 4.95 0 0 1-7-7L12.9 4a3.33 3.33 0 0 1 4.7 4.7l-8.2 8.2a1.63 1.63 0 0 1-2.3-2.3l7.5-7.5"/></Line>;
+  return <Line {...props}><path d="M20 11.5l-7.8 7.8a4.95 4.95 0 0 1-7-7L13.4 4a3.33 3.33 0 0 1 4.7 4.7l-8.2 8.2a1.63 1.63 0 0 1-2.3-2.3l7.5-7.5"/></Line>;
 }
 
 export function MPassword(props: MIconProps) {
@@ -959,11 +959,11 @@ export function MPlane(props: MIconProps) {
 }
 
 export function MPlay(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M7 5.6c0-1.6 1.7-2.5 3-1.7l9.6 6.4a2 2 0 0 1 0 3.4L10 20.1c-1.3.8-3-.1-3-1.7z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M6 5.6c0-1.6 1.7-2.5 3-1.7l9.6 6.4a2 2 0 0 1 0 3.4L9 20.1c-1.3 .8-3-.1-3-1.7z"/></Line>;
 }
 
 export function MPlaylist(props: MIconProps) {
-  return <Line {...props}><path d="M4 6h12M4 11h9M4 16h6M18 18V8.5l3 1.25"/><circle fill="currentColor" fillOpacity=".18" cx="15.5" cy="18" r="2.5"/></Line>;
+  return <Line {...props}><path d="M3.5 4.75h12M3.5 9.75h9M3.5 14.75h6M17.5 16.75V7.25l3 1.25"/><circle fill="currentColor" fillOpacity=".18" cx="15" cy="16.75" r="2.5"/></Line>;
 }
 
 export function MPlug(props: MIconProps) {
@@ -991,7 +991,7 @@ export function MPrinter(props: MIconProps) {
 }
 
 export function MPuzzle(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M9.5 5.5a2.25 2.25 0 0 1 4.5 0V7h2.5A1.5 1.5 0 0 1 18 8.5V11h1.25a2.25 2.25 0 0 1 0 4.5H18V19a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-3.5H6A2.25 2.25 0 0 0 6 11H4.5V8.5A1.5 1.5 0 0 1 6 7h3.5z"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M8.75 5.5a2.25 2.25 0 0 1 4.5 0V7h2.5A1.5 1.5 0 0 1 17.25 8.5V11h1.25a2.25 2.25 0 0 1 0 4.5H17.25V19a1.5 1.5 0 0 1-1.5 1.5H5.25A1.5 1.5 0 0 1 3.75 19v-3.5H5.25A2.25 2.25 0 0 0 5.25 11H3.75V8.5A1.5 1.5 0 0 1 5.25 7h3.5z"/></Line>;
 }
 
 export function MQRCode(props: MIconProps) {
@@ -1027,7 +1027,7 @@ export function MReply(props: MIconProps) {
 }
 
 export function MRobot(props: MIconProps) {
-  return <Line {...props}><rect fill="currentColor" fillOpacity=".18" x="4" y="8" width="16" height="11.5" rx="3.5"/><path d="M12 8V5M1.75 12.5v3M22.25 12.5v3M10 16.25h4"/><path strokeWidth="2.5" d="M9 12.75h.01M15 12.75h.01"/><path strokeWidth="2.75" d="M12 4h.01"/></Line>;
+  return <Line {...props}><rect fill="currentColor" fillOpacity=".18" x="4" y="8.5" width="16" height="11.5" rx="3.5"/><path d="M12 8.5V5.5M1.75 13v3M22.25 13v3M10 16.75h4"/><path strokeWidth="2.5" d="M9 13.25h.01M15 13.25h.01"/><path strokeWidth="2.75" d="M12 4.5h.01"/></Line>;
 }
 
 export function MRocket(props: MIconProps) {
@@ -1035,11 +1035,11 @@ export function MRocket(props: MIconProps) {
 }
 
 export function MRotateLeft(props: MIconProps) {
-  return <Line {...props}><path d="M4 4.5V9h4.5M4.6 8.85A8.25 8.25 0 1 1 3.75 12.5"/></Line>;
+  return <Line {...props}><path d="M4 4V8.5h4.5M4.6 8.35A8.25 8.25 0 1 1 3.75 12"/></Line>;
 }
 
 export function MRotateRight(props: MIconProps) {
-  return <Line {...props}><path d="M20 4.5V9h-4.5M19.4 8.85A8.25 8.25 0 1 0 20.25 12.5"/></Line>;
+  return <Line {...props}><path d="M20 4V8.5h-4.5M19.4 8.35A8.25 8.25 0 1 0 20.25 12"/></Line>;
 }
 
 export function MRoute(props: MIconProps) {
@@ -1115,7 +1115,7 @@ export function MShieldX(props: MIconProps) {
 }
 
 export function MShip(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3.5 13.25l8.5-3 8.5 3-1.6 4.5H5.1z"/><path d="M6.5 12.2V8A1.5 1.5 0 0 1 8 6.5h8A1.5 1.5 0 0 1 17.5 8v4.2M12 6.5v-3M3 20.75c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3.5 12.75l8.5-3 8.5 3-1.6 4.5H5.1z"/><path d="M6.5 11.7V7.5A1.5 1.5 0 0 1 8 6h8A1.5 1.5 0 0 1 17.5 7.5v4.2M12 6v-3M3 20.25c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/></Line>;
 }
 
 export function MShuffle(props: MIconProps) {
@@ -1127,11 +1127,11 @@ export function MSitemap(props: MIconProps) {
 }
 
 export function MSkipBack(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M18.5 6.4c0-1.4-1.5-2.2-2.7-1.4l-8.2 5.5a1.8 1.8 0 0 0 0 3l8.2 5.5c1.2.8 2.7 0 2.7-1.4z"/><path d="M4.5 5v14"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M19 6.4c0-1.4-1.5-2.2-2.7-1.4l-8.2 5.5a1.8 1.8 0 0 0 0 3l8.2 5.5c1.2 .8 2.7 0 2.7-1.4z"/><path d="M5 5v14"/></Line>;
 }
 
 export function MSkipForward(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M5.5 6.4C5.5 5 7 4.2 8.2 5l8.2 5.5a1.8 1.8 0 0 1 0 3L8.2 19c-1.2.8-2.7 0-2.7-1.4z"/><path d="M19.5 5v14"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M5 6.4C5 5 6.5 4.2 7.7 5l8.2 5.5a1.8 1.8 0 0 1 0 3L7.7 19c-1.2 .8-2.7 0-2.7-1.4z"/><path d="M19 5v14"/></Line>;
 }
 
 export function MSliders(props: MIconProps) {
@@ -1211,7 +1211,7 @@ export function MText(props: MIconProps) {
 }
 
 export function MThermometer(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M9 5.75a3 3 0 0 1 6 0v7.6a5 5 0 1 1-6 0z"/><path d="M12 9v6.5"/><circle fill="currentColor" stroke="none" cx="12" cy="17.35" r="2"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M9 5.25a3 3 0 0 1 6 0v7.6a5 5 0 1 1-6 0z"/><path d="M12 8.5v6.5"/><circle fill="currentColor" stroke="none" cx="12" cy="16.85" r="2"/></Line>;
 }
 
 export function MThumbsDown(props: MIconProps) {
@@ -1271,7 +1271,7 @@ export function MTruck(props: MIconProps) {
 }
 
 export function MTV(props: MIconProps) {
-  return <Line {...props}><rect fill="currentColor" fillOpacity=".18" x="2.75" y="7" width="18.5" height="12.5" rx="3"/><path d="M8 3l4 4 4-4"/></Line>;
+  return <Line {...props}><rect fill="currentColor" fillOpacity=".18" x="2.75" y="7.75" width="18.5" height="12.5" rx="3"/><path d="M8 3.75l4 4 4-4"/></Line>;
 }
 
 export function MType(props: MIconProps) {
@@ -1279,7 +1279,7 @@ export function MType(props: MIconProps) {
 }
 
 export function MUmbrella(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3 12.5a9 9 0 0 1 18 0z"/><path d="M12 3.5V2.25M12 12.5v6a2.25 2.25 0 0 0 4.5 0"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3 13a9 9 0 0 1 18 0z"/><path d="M12 4V2.75M12 13v6a2.25 2.25 0 0 0 4.5 0"/></Line>;
 }
 
 export function MUnderline(props: MIconProps) {
@@ -1331,7 +1331,7 @@ export function MUsers(props: MIconProps) {
 }
 
 export function MUtensils(props: MIconProps) {
-  return <Line {...props}><path d="M4 3v4.5a3 3 0 0 0 6 0V3M7 3v18M19 14.5V21"/><path fill="currentColor" fillOpacity=".18" d="M19 3v11.5h-4.5V9c0-3.2 1.7-5.4 4.5-6z"/></Line>;
+  return <Line {...props}><path d="M4.5 3v4.5a3 3 0 0 0 6 0V3M7.5 3v18M19.5 14.5V21"/><path fill="currentColor" fillOpacity=".18" d="M19.5 3v11.5h-4.5V9c0-3.2 1.7-5.4 4.5-6z"/></Line>;
 }
 
 export function MVerified(props: MIconProps) {
@@ -1359,7 +1359,7 @@ export function MVolumeOff(props: MIconProps) {
 }
 
 export function MWallet(props: MIconProps) {
-  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3 7a2.5 2.5 0 0 0 2.5 2.5H18a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M3 7a2.5 2.5 0 0 1 2.5-2.5H16a2 2 0 0 1 2 2v3"/><path strokeWidth="2.75" d="M16.75 15h.01"/></Line>;
+  return <Line {...props}><path fill="currentColor" fillOpacity=".18" d="M3 6.5a2.5 2.5 0 0 0 2.5 2.5H18a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M3 6.5a2.5 2.5 0 0 1 2.5-2.5H16a2 2 0 0 1 2 2v3"/><path strokeWidth="2.75" d="M16.75 14.5h.01"/></Line>;
 }
 
 export function MWallpaper(props: MIconProps) {
@@ -1383,15 +1383,15 @@ export function MWaveform(props: MIconProps) {
 }
 
 export function MWifi(props: MIconProps) {
-  return <Line {...props}><path d="M2.75 9.5a13.5 13.5 0 0 1 18.5 0M5.75 13a9 9 0 0 1 12.5 0M8.75 16.4a4.6 4.6 0 0 1 6.5 0"/><path strokeWidth="2.5" d="M12 19.5h.01"/></Line>;
+  return <Line {...props}><path d="M2.75 8.75a13.5 13.5 0 0 1 18.5 0M5.75 12.25a9 9 0 0 1 12.5 0M8.75 15.65a4.6 4.6 0 0 1 6.5 0"/><path strokeWidth="2.5" d="M12 18.75h.01"/></Line>;
 }
 
 export function MWifiLow(props: MIconProps) {
-  return <Line {...props}><path strokeOpacity=".25" d="M2.75 9.5a13.5 13.5 0 0 1 18.5 0M5.75 13a9 9 0 0 1 12.5 0"/><path d="M8.75 16.4a4.6 4.6 0 0 1 6.5 0"/><path strokeWidth="2.5" d="M12 19.5h.01"/></Line>;
+  return <Line {...props}><path strokeOpacity=".25" d="M2.75 8.75a13.5 13.5 0 0 1 18.5 0M5.75 12.25a9 9 0 0 1 12.5 0"/><path d="M8.75 15.65a4.6 4.6 0 0 1 6.5 0"/><path strokeWidth="2.5" d="M12 18.75h.01"/></Line>;
 }
 
 export function MWifiOff(props: MIconProps) {
-  return <Line {...props}><path d="M3.5 3.5l17 17M9.8 6A13.5 13.5 0 0 1 21.25 9.5M2.75 9.5a13.5 13.5 0 0 1 2-1.55M13.6 10.62A9 9 0 0 1 18.25 13M5.75 13a9 9 0 0 1 2.65-1.77M8.75 16.4A4.6 4.6 0 0 1 12 15.06"/><path strokeWidth="2.5" d="M12 19.5h.01"/></Line>;
+  return <Line {...props}><path d="M3.5 3.5l17 17M2.75 8.75A13.5 13.5 0 0 1 4.41 7.42M8.54 5.53A13.5 13.5 0 0 1 21.25 8.75M5.75 12.25A9 9 0 0 1 7.77 10.78M12.76 9.76A9 9 0 0 1 18.25 12.25M8.75 15.65A4.6 4.6 0 0 1 11.35 14.35"/><path strokeWidth="2.5" d="M12 18.75h.01"/></Line>;
 }
 
 export function MWind(props: MIconProps) {

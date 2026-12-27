@@ -60,7 +60,8 @@ void main() {
 
 type Gpu = { gl: WebGLRenderingContext; at: (name: string) => WebGLUniformLocation | null };
 
-function setup(canvas: HTMLCanvasElement, shade: string): Gpu | null {
+/** Hands the shader to the graphics card, which may take half a second. `ready` can be asked meanwhile without waiting for it. */
+function build(canvas: HTMLCanvasElement, shade: string) {
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false });
   if (!gl) return null; // no WebGL: the background style shows instead
   const program = gl.createProgram();
@@ -72,6 +73,11 @@ function setup(canvas: HTMLCanvasElement, shade: string): Gpu | null {
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  return { gl, program, ready: () => !parallel || gl.isContextLost() || gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) === true };
+}
+
+function finish({ gl, program }: { gl: WebGLRenderingContext; program: WebGLProgram }): Gpu | null {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
   // one triangle big enough to cover the whole canvas
@@ -85,7 +91,7 @@ function setup(canvas: HTMLCanvasElement, shade: string): Gpu | null {
 
 /** Lets the browser turn any CSS color, var() included, into 0-1 rgb. */
 function toRgb(canvas: HTMLCanvasElement, color: string) {
-  const ctx = document.createElement("canvas").getContext("2d");
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true }); // kept off the graphics card, where reading waits for all other work
   if (!ctx) return [0, 0, 0] as const;
   canvas.style.color = color;
   ctx.fillStyle = getComputedStyle(canvas).color;
@@ -122,15 +128,25 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
   const time = useRef(8); // starts mid-flow
   const inView = useInView(ref);
   const [restored, setRestored] = useState(0);
-  const [loaded, setLoaded] = useState(0);
+  const [loaded, setLoaded] = useState(0); // counts up when the shader or the picture is there
   const settings = JSON.stringify({ colors, values, glyphs }); // compared by content: callers pass new objects every render
 
   // the browser can drop the GPU context (sleep, too many canvases); rebuild when it comes back
   useEffect(() => {
     const canvas = ref.current!;
-    gpu.current = setup(canvas, shade);
+    const pause = gpu.current ? 0 : 1200; // on a first visit the graphics card is busy with the page itself for about a second, and asking it for WebGL would freeze the page until then
+    gpu.current = null;
     const image = new Image();
-    if (gpu.current && picture) {
+    let building: ReturnType<typeof build> | undefined;
+    // asked again and again instead of waited for, so the page never stands still
+    let timer = setTimeout(function start() {
+      building ??= build(canvas, shade);
+      if (!building) return;
+      if (!building.ready()) return void (timer = setTimeout(start, 16));
+      gpu.current = finish(building);
+      if (!gpu.current) return;
+      setLoaded((n) => n + 1);
+      if (!picture) return;
       const { gl, at } = gpu.current;
       image.onload = () => {
         gl.activeTexture(gl.TEXTURE1); // the first one holds the characters
@@ -144,12 +160,13 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
         setLoaded((n) => n + 1);
       };
       image.src = picture;
-    }
+    }, pause);
     const lost = (e: Event) => e.preventDefault(); // asks the browser to restore it
     const back = () => setRestored((n) => n + 1);
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", back);
     return () => {
+      clearTimeout(timer);
       image.onload = null;
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", back);
@@ -228,7 +245,8 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
 
   return (
     <div style={{ background }} className={cn("relative isolate overflow-hidden", className)}>
-      <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full font-mono" />
+      {/* black until the first drawing, so the background shows through until then */}
+      <canvas ref={ref} aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 size-full font-mono transition-opacity duration-500 motion-reduce:transition-none", !loaded && "opacity-0")} />
       {children}
     </div>
   );
