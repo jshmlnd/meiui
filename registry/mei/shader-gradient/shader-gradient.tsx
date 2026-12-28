@@ -22,6 +22,8 @@ export type ShaderGradientProps = {
   softness?: number;
   /** Film grain, 0 to 1. */
   grain?: number;
+  /** The last color follows the cursor. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the gradient. */
   speed?: number;
   /** Content shown on top. */
@@ -31,14 +33,17 @@ export type ShaderGradientProps = {
 
 const shade = `
 uniform float distortion, softness;
-vec3 shade(vec2 px) {
-  float wide = size.x / size.y;
-  vec2 p = (px / size - 0.5) * vec2(wide, 1.0);
-  float t = time * 0.35;
+vec2 melt(vec2 px, float t) {
+  vec2 p = (px / size - 0.5) * vec2(size.x / size.y, 1.0);
   for (int i = 1; i < 4; i++) {
     float f = float(i);
     p += distortion * 0.22 / f * sin(p.yx * f * 2.6 + vec2(t * 0.9, -t * 0.7) + f * 1.9);
   }
+  return p;
+}
+vec3 shade(vec2 px) {
+  float wide = size.x / size.y, t = time * 0.35;
+  vec2 p = melt(px, t), hand = melt(cursor.xy, t);
   vec3 sum = vec3(0.0);
   float total = 0.0;
   for (int i = 0; i < 6; i++) {
@@ -47,6 +52,7 @@ vec3 shade(vec2 px) {
     // start evenly around the middle, then each wanders at its own pace
     float a = 6.2832 * f / count + 0.6 * sin(t * 0.5 + f * 2.1);
     vec2 pool = vec2(wide, 1.0) * (0.36 + 0.1 * sin(t * 0.6 + f * 1.3)) * vec2(cos(a), sin(a));
+    if (f > count - 1.5) pool = mix(pool, hand, cursor.z); // the last one follows the cursor
     float weight = pow(dot(p - pool, p - pool) + 0.03, -mix(3.2, 1.1, softness));
     sum += colors[i] * colors[i] * weight;
     total += weight;
@@ -55,9 +61,9 @@ vec3 shade(vec2 px) {
 }`;
 
 /** Pools of color drifting and melting into each other, behind whatever you put inside. */
-export function ShaderGradient({ variant = "violet", colors = shaderGradientColors[variant], distortion = 1, softness = 0.6, grain = 0.5, speed, children, className }: ShaderGradientProps) {
+export function ShaderGradient({ variant = "violet", colors = shaderGradientColors[variant], distortion = 1, softness = 0.6, grain = 0.5, interactive = true, speed, children, className }: ShaderGradientProps) {
   return (
-    <ShaderCanvas shade={shade} colors={colors} values={{ distortion, softness, grain }} speed={speed} background={`linear-gradient(120deg, ${[...colors, colors.at(-1)].join(", ")})`} className={className}>
+    <ShaderCanvas shade={shade} colors={colors} values={{ distortion, softness, grain }} pointer={interactive} speed={speed} background={`linear-gradient(120deg, ${[...colors, colors.at(-1)].join(", ")})`} className={className}>
       {children}
     </ShaderCanvas>
   );

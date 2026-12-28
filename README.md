@@ -28,7 +28,6 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `color-picker`: Color picker with saturation area, hue and opacity sliders, format switching, recent colors and swatches.
 - `media-calendar`: Month calendar with artwork thumbnails that morph into a detail card with replace and remove actions.
 - `gooey-pill`: Pill nav with one stretchy blob that overshoots on a spring.
-- `highlight-text`: Paragraph whose key phrases get a staggered marker sweep when scrolled into view.
 - `notify-button`: Subscribe toggle with a ringing bell, popping badge and rolling label.
 - `command-status`: Terminal command pill with a live timer and a drawn check or cross.
 - `code-input`: One-time-code field of digit boxes with blinking caret, pop-in digits and invalid shake.
@@ -37,7 +36,6 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `task-checkbox`: Todo, done and cancelled task checkbox with a drawn check and strike-through.
 - `swipe-list`: Rows that swipe left to reveal Archive and Delete actions, with keyboard support.
 - `logo-marquee`: An endless row of logos from image files, icon libraries or SVG components.
-- `ghost-type`: A headline that types itself and accepts AI-style ghost completions.
 - `dither-wave`: Flowing waves drawn in a retro ordered dither, behind your content.
 - `ascii-waves`: A background of waves made of ASCII characters.
 - `shader-gradient`: Smooth, flowing gradients: pools of color that drift and melt into each other.
@@ -67,9 +65,6 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `peek`: Hover a link to peek at what is behind it, in five variations. One card glides from link to link.
 - `voxel-wave`: A land of tiny cubes with glowing waves rolling through it, in six color variants and three patterns.
 - `light-streak`: Streaks of grainy light gliding along curved lines, in six color variants and three patterns.
-- `phone`: A real 3D phone with your picture or video on its screen, to drag around and see from every side, in three finishes.
-- `tablet`: A real 3D tablet with your picture or video on its screen, to drag around and see from every side, in three finishes.
-- `laptop`: A real 3D laptop that opens to show your picture or video, to drag around and see from every side, in three finishes.
 - `browser`: A browser window around your own pages, with working tabs, an address that types itself and four variants.
 - `terminal`: A terminal that types your commands, works on them and prints the answers, in four variants from a plain window to an old glowing screen.
 - `application`: The window of a desktop app that springs out of its icon and folds back into it, with working views in four layouts.
@@ -84,11 +79,9 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `image-viewer`: Small pictures that grow out of the page into a full-screen viewer to swipe, zoom and pull shut, laid out in four ways: grid, cover, strip and stack.
 - `table`: A table whose rows travel to their new places when it is sorted, in five variations: plain, striped, grid, cards and a gliding highlight.
 - `context-menu`: A menu on right-click, or on press and hold, in five variations: springy, gooey, cascading, radial and glass.
-- `preview-link-card`: A link in running text that shows a card about its page on hover, in five variations: pop, tilt, flip, reveal and compact.
 - `morph-text`: Text that turns from one word into the next, in four variations: traveling letters, blur, scramble and flip.
 - `sliding-text`: A place in a line of text where one word slides away and the next takes over, in five variations: roll, letters, wheel, box and side.
 - `gooey-text`: Large text that behaves like a liquid, in four variations: it melts, pools, drips and swells.
-- `video-player`: A video with animated controls in four styles (glass, gooey, minimal, panel), chapters, captions, a picture above the timeline, and light that falls around it.
 - `menu-buttons`: The row of menus at the top of an app, such as File, Edit and View, in five variations: gliding, gooey, cascading, glass, or folded into one button.
 - `title-bar`: The bar at the top of an app window, with a title that rolls to the next one and Windows or Mac buttons, in four variations: flat, a search box, floating islands and glass.
 - `activity-bar`: The column of icons at the edge of an app that switches between its views, with badges and names, in five variations: line, fill, gooey, magnify and expand.
@@ -137,9 +130,6 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `json-viewer`: Data as a tree to fold, search and copy from, which lights up what has changed, in five variations: default, columns, raw, gooey and glass.
 - `gantt-chart`: Tasks as bars on a calendar to pull and stretch, with lines to what has to be done first, in five variations: default, milestones, compact, gooey and glass.
 - `pivot-table`: Raw rows added up by any two fields, which can be picked and swapped on the spot, in five variations: default, heatmap, bars, bubbles and glass.
-- `query-builder`: Questions to a database without writing any: pick a table, columns, filters and an order, and read the SQL, in five variations: default, split, code, gooey and glass.
-- `bulk-action-bar`: A bar that rises once things are picked, says how many and does something with all of them, in five variations: default, docked, pill, gooey and glass.
-- `artifact-canvas`: A chat whose cards grow into a panel beside it, with a preview and the code of what the AI made, in five variations: default, overlay, full, gooey and glass.
 - `response-compare`: Two to four answers next to each other, to pick the better one without knowing who wrote it, in five variations: default, stacked, swipe, gooey and glass.
 - `prompt-library`: Prompts to search, star and fill in, each of which opens into a small form, in five variations: default, list, palette, gooey and glass.
 - `agent-runs`: AI agents that work at the same time, each with its steps, its time and a way to stop it, in five variations: default, cards, compact, gooey and glass.
@@ -160,13 +150,48 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `mention-menu`: A text field that offers people while you type @, and keeps their names in one piece, in five variations: default, cards, compact, gooey and glass.
 - `video-call-grid`: The tiles of a call, which make room for each other and for whoever speaks, with its buttons, in five variations: default, speaker, floating, gooey and glass.
 - `app-sidebar`: The pages of an app in groups, with a mark that slides to the open one and a bar that folds to its icons, in five variations: default, icons, floating, gooey and glass.
-- `dashboard-grid`: Tiles to pull to another place or to another size, while the others make room, in five variations: default, dense, bento, gooey and glass.
 - `multi-step-wizard`: A long form in short pages that slide, which goes on once a page is right, in five variations: default, sidebar, progress, gooey and glass.
 - `api-key-manager`: Keys for an API to make, copy once and take back, in five variations: default, cards, compact, gooey and glass.
 - `usage-meter`: How much of a plan is used, with bars that turn yellow and red before something runs out, in five variations: default, rings, stacked, gooey and glass.
 - `incident-status-page`: Whether everything works, how it was in the last weeks and what went wrong, in five variations: default, list, map, gooey and glass.
+- `glass-wave`: Waves of see-through glass that bend the light behind them, in seven color variants, four patterns, three looks and four animations.
+- `aurora`: Northern lights hanging in folds over a night sky, in seven color variants, four patterns, three looks and four animations.
+- `nebula`: Clouds of glowing gas between the stars, in seven color variants, four patterns, three looks and four animations.
+- `caustics`: Sunlight dancing on the floor of a pool, in seven color variants, four patterns, three looks and four animations.
+- `marble`: Polished stone with veins of metal, in seven color variants, four patterns, three looks and four animations.
+- `ridgeline`: Ridges fading into the mist under a low sun, in seven color variants, four patterns, three looks and four animations.
+- `light-beam`: A beam of light that lands on a dark floor and spreads into the mist, in seven color variants, four patterns, three looks and four animations.
+- `moonlit-sea`: The moon over open water, its light glittering on the waves, in seven color variants, four patterns, three looks and four animations.
+- `planet-rings`: A ringed planet with the sun behind it, in seven color variants, four patterns, three looks and four animations.
+- `vinyl`: A record in the dark with one lamp shining across its grooves, in seven color variants, four patterns, three looks and four animations.
+- `galaxy`: A spiral galaxy with a glowing core and dark dust along its arms, in seven color variants, four patterns, three looks and four animations.
+- `glass-grid`: A wall of thick glass tiles with a line of light moving behind it, in seven color variants, four patterns, three looks and four animations.
 - `mei-icons`: Icons as components, with a size and a color.
 - `mei-logos`: Logos as components, in any color or in their brand's own.
+- `window-light`: Low sun through a window, landing on a dark wall, in seven color variants, four patterns, three looks and four animations.
+- `ripple`: Rings on dark still water that bend the reflection of one lamp, in seven color variants, four patterns, three looks and four animations.
+- `curtain`: A heavy stage curtain under one spotlight, in seven color variants, four patterns, three looks and four animations.
+- `brushed-metal`: Brushed metal with light that breaks along its fine lines, in seven color variants, four patterns, three looks and four animations.
+- `neon`: Bent neon tubes that light up the wall behind them, in seven color variants, four patterns, three looks and four animations.
+- `wet-asphalt`: City lights on a wet road at night, in seven color variants, four patterns, three looks and four animations.
+- `guilloche`: A fine engraving, as on the face of a watch, that shimmers under a lamp, in seven color variants, four patterns, three looks and four animations.
+- `strands`: A sweep of fine glossy strands with one band of light, in seven color variants, four patterns, three looks and four animations.
+- `colonnade`: A long hall with low sun falling between its columns, in seven color variants, four patterns, three looks and four animations.
+- `agate`: A slice of banded stone with a light behind it, in seven color variants, four patterns, three looks and four animations.
+- `projector`: The beam of a film projector in a dark, hazy room, in seven color variants, four patterns, three looks and four animations.
+- `smolder`: A sheet of paper that smolders along a glowing edge, in seven color variants, four patterns, three looks and four animations.
+- `dither-butterfly`: Butterflies drawn in dithered dots that fly past, in seven color variants, four patterns, three looks and four animations.
+- `perforated`: A perforated metal sheet with a light moving behind it, in seven color variants, four patterns, three looks and four animations.
+- `walnut`: Polished dark wood whose grain lights up under a lamp, in seven color variants, four patterns, three looks and four animations.
+- `laser`: A flat sheet of laser light that cuts through smoke, in seven color variants, four patterns, three looks and four animations.
+- `fiber-optics`: A spray of fine glass fibers with glowing tips, in seven color variants, four patterns, three looks and four animations.
+- `magma`: Dark crust with glowing magma between the plates, in seven color variants, four patterns, three looks and four animations.
+- `scales`: Rows of overlapping scales that catch the light one by one, in seven color variants, four patterns, three looks and four animations.
+- `plasma`: Electric arcs that crackle through the dark, in seven color variants, four patterns, three looks and four animations.
+- `coil`: A coil of wire that glows with heat, in seven color variants, four patterns, three looks and four animations.
+- `magnet`: Iron filings that line up around the poles of a magnet, in seven color variants, four patterns, three looks and four animations.
+- `silicon`: The fine circuits of a chip that change color under a lamp, in seven color variants, four patterns, three looks and four animations.
+- `mirror-ball`: A mirror ball that throws spots of light on the wall, in seven color variants, four patterns, three looks and four animations.
 
 ## License
 

@@ -1,8 +1,9 @@
 "use client";
 
-// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak and Light Flow: runs a small color shader behind some content.
+// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak, Light Flow, Topograph, Liquid Glass, Glass Wave, Eclipse, Aurora, Liquid Chrome, Nebula, Caustics, Orb, Marble, Ridgeline, Black Hole, Light Beam, Moonlit Sea, Planet Rings, Heatwave, Vinyl, Galaxy, Glass Grid, Portal, Filament, Blades, Ferrofluid, Obsidian, Ripple, Window Light, Curtain, Reeded Glass, Silk, Brushed Metal, Neon, Wet Asphalt, Guilloché, Light Trails, Strands, Lava Lamp, Colonnade, Iridescence, Agate, Projector, Smolder, Dither Butterfly, Perforated, Leather, Walnut, Laser, Oscilloscope, Fiber Optics, Magma, Scales, Plasma, Coil, Twist, Magnet, Silicon and Mirror Ball: runs a small color shader behind some content.
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
+import { followPointer } from "@/registry/mei/shader-gradient/follow-pointer";
 import { cn } from "@/lib/utils";
 
 export type ShaderCanvasProps = {
@@ -16,6 +17,10 @@ export type ShaderCanvasProps = {
   glyphs?: { characters: string; width: number; height: number };
   /** Address of an image the shader can read with texture2D(picture, uv), y up. It is black until loaded. */
   picture?: string;
+  /** Fills `cursor`, which every shader has (x and y in canvas pixels, y up, then how present it is, 0 to 1), and `uniform vec3 clicks[4]` (x, y, then seconds since that click, 0 for none). Works at speed 0 too. */
+  pointer?: boolean;
+  /** Smooths jagged edges. Off only for a slow shader whose own edges are soft in every pattern: it can double the work. Letters never need it. */
+  smooth?: boolean;
   speed?: number;
   /** CSS background shown when WebGL is missing. */
   background: string;
@@ -33,6 +38,7 @@ uniform vec3 colors[6];
 uniform sampler2D sheet, picture;
 uniform float glyphCount;
 uniform vec2 glyphSize;
+uniform vec3 cursor;
 
 float glyph(float i, vec2 uv) { return texture2D(sheet, vec2((i + uv.x) / glyphCount, uv.y)).a; }
 
@@ -49,16 +55,41 @@ vec3 palette(float v) {
   for (int i = 1; i < 6; i++) if (float(i) < count) c = mix(c, colors[i] * colors[i], smoothstep(0.0, 1.0, v - float(i - 1)));
   return sqrt(c);
 }
+// 1 at the cursor, fading out over "far" CSS px; 0 without one
+float touch(vec2 px, float far) { vec2 d = (px - cursor.xy) / (far * ratio); return cursor.z * exp(-dot(d, d)); }
+// where the cursor is, seen from the middle: -1 to 1 at the edges; 0 without one
+vec2 gaze() { return (cursor.xy / size * 2.0 - 1.0) * cursor.z; }
 `;
+// Smooth edges (anti-aliasing) for every shader. Turn 0 draws the whole picture and keeps it aside in `aaFirst`. Turn 1 shows it. The turns
+// after that draw only the pixels that differ from their neighbors again, each time a little to the side, and are averaged with it.
 const after = `
+uniform sampler2D aaFirst;
+uniform vec2 aaShift; // in canvas pixels
+uniform float aaTurn;
 void main() {
-  vec3 c = shade(gl_FragCoord.xy);
+  if (aaTurn > 0.5) {
+    vec2 at = gl_FragCoord.xy / size, one = 1.0 / size;
+    vec4 here = texture2D(aaFirst, at);
+    vec4 near = vec4(texture2D(aaFirst, at + vec2(one.x, 0)).a, texture2D(aaFirst, at - vec2(one.x, 0)).a, texture2D(aaFirst, at + vec2(0, one.y)).a, texture2D(aaFirst, at - vec2(0, one.y)).a);
+    float most = max(max(near.x, near.y), max(near.z, near.w)), least = min(min(near.x, near.y), min(near.z, near.w));
+    gl_FragColor = vec4(here.rgb, 1.0);
+    if (aaTurn < 1.5) return;
+    if (max(most, here.a) - min(least, here.a) < 0.04) discard;
+  }
+  vec3 c = shade(gl_FragCoord.xy + aaShift);
   // stronger where it is bright, like film; the small fixed part hides color banding
   float amount = 0.02 + 0.16 * grain * (0.3 + max(c.r, max(c.g, c.b)));
-  gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - 0.5) * amount, 1.0);
+  gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - 0.5) * amount, dot(c, vec3(0.3333))); // the brightness without grain, to find edges by
 }`;
+/** Where in a pixel each drawing looks, in pixels from its middle. Sharp screens and very large ones use the first two. */
+const shifts = [[-0.125, -0.375], [0.125, 0.375], [0.375, -0.125], [-0.375, 0.125]];
 
-type Gpu = { gl: WebGLRenderingContext; at: (name: string) => WebGLUniformLocation | null };
+// on a first visit the graphics card is busy with the page itself for about a second, and asking it for WebGL would freeze the page until then
+const calm = performance.now() + 1200;
+
+const CLICKS = 4, CLICK_LIFE = 6; // how many clicks the shader knows of, and for how many seconds
+
+type Gpu = { gl: WebGLRenderingContext; at: (name: string) => WebGLUniformLocation | null; first: WebGLTexture | null; aside: WebGLFramebuffer | null };
 
 /** Hands the shader to the graphics card, which may take half a second. `ready` can be asked meanwhile without waiting for it. */
 function build(canvas: HTMLCanvasElement, shade: string) {
@@ -86,7 +117,22 @@ function finish({ gl, program }: { gl: WebGLRenderingContext; program: WebGLProg
   const pos = gl.getAttribLocation(program, "pos");
   gl.enableVertexAttribArray(pos);
   gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-  return { gl, at: (name) => gl.getUniformLocation(program, name) };
+  // unit 2 holds the first drawing; unit 3 a single dot, read while the first drawing is being made
+  const [first] = [2, 3].map((unit) => {
+    const texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
+    for (const size of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, size, gl.NEAREST);
+    return texture;
+  });
+  gl.activeTexture(gl.TEXTURE0);
+  const aside = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, aside);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, first, 0);
+  gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
+  return { gl, at: (name) => gl.getUniformLocation(program, name), first, aside };
 }
 
 /** Lets the browser turn any CSS color, var() included, into 0-1 rgb. */
@@ -121,11 +167,12 @@ function drawGlyphs(canvas: HTMLCanvasElement, characters: string[], width: numb
   return sheet;
 }
 
-export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, speed = 1, background, children, className }: ShaderCanvasProps) {
+export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, pointer = false, smooth = true, speed = 1, background, children, className }: ShaderCanvasProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const gpu = useRef<Gpu | null>(null);
   const time = useRef(8); // starts mid-flow
+  const hand = useRef({ x: 0, y: 0, power: 0, clicks: [] as { x: number; y: number; age: number }[] }); // places are 0 to 1 of the canvas, y down
   const inView = useInView(ref);
   const [restored, setRestored] = useState(0);
   const [loaded, setLoaded] = useState(0); // counts up when the shader or the picture is there
@@ -134,7 +181,7 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
   // the browser can drop the GPU context (sleep, too many canvases); rebuild when it comes back
   useEffect(() => {
     const canvas = ref.current!;
-    const pause = gpu.current ? 0 : 1200; // on a first visit the graphics card is busy with the page itself for about a second, and asking it for WebGL would freeze the page until then
+    const pause = Math.max(0, calm - performance.now());
     gpu.current = null;
     const image = new Image();
     let building: ReturnType<typeof build> | undefined;
@@ -176,7 +223,7 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
   useEffect(() => {
     const canvas = ref.current!;
     if (!gpu.current || !inView) return;
-    const { gl, at } = gpu.current;
+    const { gl, at, first, aside } = gpu.current;
     const { colors, values, glyphs } = JSON.parse(settings) as Required<Pick<ShaderCanvasProps, "colors" | "values">> & Pick<ShaderCanvasProps, "glyphs">;
     // shortcut: read once per change, so var() colors that differ by theme need a re-render after a theme switch
     const list = (colors.length ? colors : ["#000"]).slice(0, 6).map((c) => toRgb(canvas, c));
@@ -186,11 +233,33 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
       if (typeof value === "number") gl.uniform1f(at(name), value);
       else gl.uniform3f(at(name), ...toRgb(canvas, value));
     }
-    const clock = at("time");
+    const clock = at("time"), cursor = at("cursor"), clicks = at("clicks"), kept = at("aaFirst"), shift = at("aaShift"), turn = at("aaTurn");
 
+    const several = smooth && !glyphs;
+    let turns = 4;
     const draw = () => {
+      const { x, y, power, clicks: all } = hand.current, { width, height } = canvas;
+      gl.uniform3f(cursor, x * width, (1 - y) * height, pointer ? power : 0);
+      if (pointer) {
+        gl.uniform3fv(clicks, Array.from({ length: CLICKS }, (_, i) => (all[i] ? [all[i].x * width, (1 - all[i].y) * height, all[i].age] : [0, 0, 0])).flat());
+      }
       gl.uniform1f(clock, time.current);
+      gl.uniform1f(turn, 0);
+      gl.uniform2f(shift, several ? shifts[0][0] : 0, several ? shifts[0][1] : 0);
+      gl.uniform1i(kept, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, several ? aside : null);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!several) return;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.uniform1i(kept, 2);
+      shifts.slice(0, turns).forEach(([x, y], i) => {
+        if (i === 1) gl.enable(gl.BLEND);
+        gl.blendColor(0, 0, 0, 1 / (i + 1)); // each one counts as much as those before it
+        gl.uniform1f(turn, i + 1);
+        gl.uniform2f(shift, x, y);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      });
+      gl.disable(gl.BLEND);
     };
     const texture = glyphs ? gl.createTexture() : null;
     let drawn = ""; // which sheet of characters the texture holds
@@ -200,7 +269,14 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(at("size"), canvas.width, canvas.height);
+      if (several) {
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, first);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.activeTexture(gl.TEXTURE0);
+      }
       gl.uniform1f(at("ratio"), ratio);
+      turns = ratio > 1.5 || canvas.width * canvas.height > 2.5e6 ? 2 : 4;
       if (glyphs) {
         const characters = [...glyphs.characters];
         const width = Math.max(2, Math.round(glyphs.width * ratio));
@@ -225,23 +301,30 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, spee
     ro.observe(canvas);
 
     let frame = 0;
-    if (!reduce && speed !== 0) {
+    const listening = new AbortController();
+    if (!reduce && (speed !== 0 || pointer)) {
       let last = performance.now();
+      const h = hand.current;
+      const follow = pointer ? followPointer(canvas, h, listening.signal, { press: (x, y) => (h.clicks = [{ x, y, age: 0.001 }, ...h.clicks].slice(0, CLICKS)) }) : () => false;
       const tick = (now: number) => {
         // capped so returning to a background tab doesn't jump
-        time.current += (Math.min(100, Math.max(0, now - last)) / 1000) * speed;
+        const step = Math.min(100, Math.max(0, now - last)) / 1000;
+        time.current += step * speed;
         last = now;
-        draw();
+        const waves = h.clicks.length > 0;
+        h.clicks = h.clicks.map((c) => ({ ...c, age: c.age + step })).filter((c) => c.age < CLICK_LIFE);
+        if (follow(step) || waves || speed !== 0) draw(); // a still picture is not drawn again
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     }
     return () => {
       ro.disconnect();
+      listening.abort();
       cancelAnimationFrame(frame);
       gl.deleteTexture(texture);
     };
-  }, [shade, settings, speed, reduce, inView, restored, loaded]);
+  }, [shade, settings, pointer, smooth, speed, reduce, inView, restored, loaded]);
 
   return (
     <div style={{ background }} className={cn("relative isolate overflow-hidden", className)}>

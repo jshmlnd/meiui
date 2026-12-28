@@ -27,6 +27,8 @@ export type DitheringProps = Partial<HeroTextProps> & {
   intensity?: number;
   /** Soft light behind the dots: 0 is none. */
   glow?: number;
+  /** Color gathers around the cursor, less so behind the text. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the pattern. */
   speed?: number;
   className?: string;
@@ -51,7 +53,8 @@ float toneAt(vec2 uv) {
   vec2 middle = 0.5 * max(vec2(textWidth, textHeight), 40.0) * ratio; // without text, only a small spot
   float corner = around(size * 0.5 / middle);
   float edge = smoothstep(0.0, 1.05, max(around(abs(uv) * size / middle) - 1.0, 0.0) / max(corner - 1.0, 0.4) * (0.3 + 1.6 * flow));
-  return clamp(edge * (0.3 + 1.1 * flow) * spread, 0.0, 1.0);
+  // color gathers around the cursor, less so behind the text
+  return clamp(edge * (0.3 + 1.1 * flow) * spread + 0.55 * touch((uv + 0.5) * size, 150.0) * mix(0.3, 1.0, smoothstep(0.0, 0.3, edge)), 0.0, 1.0);
 }
 
 vec3 shade(vec2 px) {
@@ -77,7 +80,7 @@ vec3 shade(vec2 px) {
 }`;
 
 /** A slowly flowing gradient, drawn in retro dithered dots. Any text goes in the middle, which then stays dark. */
-export function Dithering({ variant = "aurora", colors = ditheringColors[variant], pixelSize = 3, shape = "square", scale = 1, spread = 1, intensity = 1, glow = 0, speed, className, ...text }: DitheringProps) {
+export function Dithering({ variant = "aurora", colors = ditheringColors[variant], pixelSize = 3, shape = "square", scale = 1, spread = 1, intensity = 1, glow = 0, interactive = true, speed, className, ...text }: DitheringProps) {
   const box = useRef<HTMLDivElement>(null);
   const [[textWidth, textHeight], setTextSize] = useState([600, 320]);
   useEffect(() => {
@@ -90,8 +93,10 @@ export function Dithering({ variant = "aurora", colors = ditheringColors[variant
   return (
     <ShaderCanvas
       shade={flow}
+      smooth={shape !== "square"} // squares line up with the pixels
       colors={colors}
       values={{ pixelSize, textWidth, textHeight, shape: shapes.indexOf(shape), scale: Math.max(0.1, scale), spread, intensity, glow }}
+      pointer={interactive}
       speed={speed}
       background={`radial-gradient(ellipse at center, ${colors[0]} 60%, ${[...colors.slice(1), colors.at(-1)].join(", ")})`}
       className={cn("grid min-h-[37.5rem] w-full place-items-center px-6 py-24 text-center text-white", className)}

@@ -38,6 +38,8 @@ export type LightStreakProps = {
   intensity?: number;
   /** Soft haze around the streaks: 1 is normal, 0 turns it off. */
   glow?: number;
+  /** The streaks move apart around the cursor and stay lit there. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the light. */
   speed?: number;
   /** Content shown on top. */
@@ -50,7 +52,9 @@ uniform vec3 backdrop;
 uniform float pattern, streaks, curve, thickness, stretch, speckle, intensity, glow;
 
 vec3 shade(vec2 px) {
-  vec2 p = (px - 0.5 * size) / (0.5 * size.y);
+  // around the cursor the streaks move apart and stay lit
+  float near = touch(px, 170.0);
+  vec2 p = (px + (cursor.xy - px) * 0.4 * near - 0.5 * size) / (0.5 * size.y);
   float across, along, laps = 2.4;                    // across the streaks, and along them in radians
   if (pattern < 0.5) {
     across = p.y / (1.0 + 0.63 * curve * p.x * p.x);
@@ -78,6 +82,7 @@ vec3 shade(vec2 px) {
     float d = (row - middle) / max(0.01, wide);
     float beat = 0.5 + 0.5 * sin(along * laps + time * (1.0 + 0.3 * b) + c * 6.2832 + id);
     float lobe = pow(beat, 2.6 / max(0.05, stretch));
+    lobe = mix(lobe, 1.0, 0.6 * near);
     float strong = id == 0.0 ? 1.0 : smoothstep(0.25, 0.4, hash(vec2(id, 47.0)));
     float line = exp(-d * d);
     float light = line * lobe * mix(0.4, 1.5, strong);
@@ -92,12 +97,13 @@ vec3 shade(vec2 px) {
 }`;
 
 /** Streaks of grainy light gliding along curved lines, behind whatever you put inside. */
-export function LightStreak({ variant = "orchid", colors = lightStreakColors[variant], pattern = "lens", background = "#0A0A0A", streaks = 7, curve = 1, thickness = 1, length = 1, grain = 0.2, intensity = 1, glow = 1, speed, children, className }: LightStreakProps) {
+export function LightStreak({ variant = "orchid", colors = lightStreakColors[variant], pattern = "lens", background = "#0A0A0A", streaks = 7, curve = 1, thickness = 1, length = 1, grain = 0.2, intensity = 1, glow = 1, interactive = true, speed, children, className }: LightStreakProps) {
   return (
     <ShaderCanvas
       shade={shade}
       colors={colors}
       values={{ backdrop: background, pattern: patterns.indexOf(pattern), streaks, curve, thickness, stretch: length, speckle: grain, intensity, glow }}
+      pointer={interactive}
       speed={speed}
       background={`linear-gradient(transparent 46%, ${colors[1] ?? colors[0]}, transparent 54%) ${background}`}
       className={className}

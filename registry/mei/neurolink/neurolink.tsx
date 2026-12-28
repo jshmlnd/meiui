@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useInView, useReducedMotion } from "motion/react";
+import { followPointer } from "@/registry/mei/shader-gradient/follow-pointer";
 import { cn } from "@/lib/utils";
 
 export type NeurolinkVariant = "network" | "mesh" | "web" | "stars";
@@ -62,8 +63,9 @@ export function Neurolink({ color = "#22D3EE", variant = "network", density = 1.
 
     const reach = Math.max(1, linkDistance);
     const hubReach = reach * 1.5;
-    const pointer = { x: 0, y: 0, inside: false };
-    const hub = { x: 0, y: 0, power: 0 }; // follows the pointer; power fades it in and out
+    const hand = { x: 0, y: 0, power: 0 };
+    const hub = { x: 0, y: 0, power: 0 }; // where the pointer is; power fades it in and out
+    let follow: (step: number) => void = () => {};
     let live: Signal[] = [];
     let untilNext = 0.4; // seconds to the next signal that starts by itself
     let width = 0, height = 0;
@@ -80,9 +82,8 @@ export function Neurolink({ color = "#22D3EE", variant = "network", density = 1.
     const move = (dt: number) => {
       const step = dt * speed;
       grown.current = Math.min(1, grown.current + dt / 1.2);
-      hub.power += ((pointer.inside ? 1 : 0) - hub.power) * (1 - Math.exp(-dt * 6));
-      hub.x += (pointer.x - hub.x) * (1 - Math.exp(-dt * 14));
-      hub.y += (pointer.y - hub.y) * (1 - Math.exp(-dt * 14));
+      follow(dt);
+      Object.assign(hub, { x: hand.x * width, y: hand.y * height, power: hand.power });
 
       for (const n of nodes.current) {
         n.x += n.vx * step;
@@ -231,28 +232,8 @@ export function Neurolink({ color = "#22D3EE", variant = "network", density = 1.
     };
     if (reduce) return stop;
 
-    // on the container, as the canvas lies behind the content
-    const listeners = new AbortController();
-    if (interactive) {
-      const track = (e: PointerEvent) => {
-        const rect = box.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
-        if (hub.power < 0.05) [hub.x, hub.y] = [pointer.x, pointer.y]; // appears where the pointer is, not where it left
-        pointer.inside = true;
-      };
-      const leave = () => {
-        pointer.inside = false;
-      };
-      const on = { signal: listeners.signal, passive: true };
-      box.addEventListener("pointermove", track, on);
-      box.addEventListener("pointerdown", (e) => {
-        track(e);
-        fire({ x: pointer.x, y: pointer.y }, 12, 3, hubReach);
-      }, on);
-      box.addEventListener("pointerleave", leave, on);
-      box.addEventListener("pointercancel", leave, on);
-    }
+    const listening = new AbortController();
+    if (interactive) follow = followPointer(canvas, hand, listening.signal, { pace: 2, press: (x, y) => fire({ x: x * width, y: y * height }, 12, 3, hubReach) });
 
     let last = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
@@ -264,7 +245,7 @@ export function Neurolink({ color = "#22D3EE", variant = "network", density = 1.
     });
     return () => {
       stop();
-      listeners.abort();
+      listening.abort();
       cancelAnimationFrame(frame);
     };
   }, [color, variant, density, linkDistance, speed, signals, interactive, reduce, inView]);

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { followPointer, type Hand } from "@/registry/mei/shader-gradient/follow-pointer";
 
 export type DitherWaveVariant = "dither" | "halftone";
 
@@ -19,6 +20,8 @@ export type DitherWaveProps = {
   waveSize?: number;
   /** How far the crests bend; 0 gives straight bands. */
   amplitude?: number;
+  /** The waves light up around the cursor. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the waves. */
   speed?: number;
   /** Content shown on top of the waves. */
@@ -34,6 +37,7 @@ const fragment = `
 precision highp float;
 uniform float time, unit, spacing, levels, waveSize, amplitude;
 uniform vec4 color;
+uniform vec3 cursor; // where the pointer is in canvas pixels, and how present it is, 0 to 1
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -54,6 +58,9 @@ void main() {
   float bend = 0.3 * sin(p.x * 1.3 + time * 0.5) + 0.15 * sin(p.x * 2.9 - time * 0.35) + swell;
   float wave = 0.5 + 0.5 * sin(6.2832 * (p.y + amplitude * bend) - time * 0.6);
   float light = wave * wave * (0.35 + 0.65 * noise(p * 0.5 - time * 0.08 + 9.0));
+  // the waves light up around the cursor
+  vec2 off = (gl_FragCoord.xy - cursor.xy) * unit / 150.0;
+  light += 0.6 * cursor.z * exp(-dot(off, off)) * (0.35 + 0.65 * wave);
   float tone;
   if (spacing > 0.0) {
     // a print screen turned 45 degrees: ink wherever the light beats it, so dots swell, touch, then merge
@@ -104,11 +111,12 @@ function toRgba(canvas: HTMLCanvasElement) {
 }
 
 /** Slow waves drawn in retro dither or halftone dots, behind whatever you put inside. */
-export function DitherWave({ variant = "dither", color = "#4F7CFF", pixelSize = 4, levels = 4, waveSize = 220, amplitude = 1, speed = 1, children, className }: DitherWaveProps) {
+export function DitherWave({ variant = "dither", color = "#4F7CFF", pixelSize = 4, levels = 4, waveSize = 220, amplitude = 1, interactive = true, speed = 1, children, className }: DitherWaveProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const gpu = useRef<Gpu | null>(null);
   const time = useRef(12); // starts mid-flow
+  const hand = useRef<Hand>({ x: 0.5, y: 0.5, power: 0 });
   const inView = useInView(ref);
   const [restored, setRestored] = useState(0);
 
@@ -138,10 +146,11 @@ export function DitherWave({ variant = "dither", color = "#4F7CFF", pixelSize = 
     gl.uniform1f(at("levels"), Math.max(2, Math.round(levels)));
     gl.uniform1f(at("waveSize"), Math.max(1, waveSize));
     gl.uniform1f(at("amplitude"), amplitude);
-    const clock = at("time");
+    const clock = at("time"), spot = at("cursor");
 
     const draw = () => {
       gl.uniform1f(clock, time.current);
+      gl.uniform3f(spot, hand.current.x * canvas.width, (1 - hand.current.y) * canvas.height, interactive ? hand.current.power : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const resize = () => {
@@ -162,13 +171,16 @@ export function DitherWave({ variant = "dither", color = "#4F7CFF", pixelSize = 
     ro.observe(canvas.parentElement!);
 
     let frame = 0;
-    if (!reduce && speed !== 0) {
+    const listening = new AbortController();
+    if (!reduce && (speed !== 0 || interactive)) {
+      const follow = interactive ? followPointer(canvas, hand.current, listening.signal) : () => false;
       let last = performance.now();
       const tick = (now: number) => {
         // capped so returning to a background tab doesn't jump
-        time.current += (Math.min(100, Math.max(0, now - last)) / 1000) * speed;
+        const step = Math.min(100, Math.max(0, now - last)) / 1000;
+        time.current += step * speed;
         last = now;
-        draw();
+        if (follow(step) || speed !== 0) draw();
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
@@ -176,8 +188,9 @@ export function DitherWave({ variant = "dither", color = "#4F7CFF", pixelSize = 
     return () => {
       ro.disconnect();
       cancelAnimationFrame(frame);
+      listening.abort();
     };
-  }, [variant, color, pixelSize, levels, waveSize, amplitude, speed, reduce, inView, restored]);
+  }, [variant, color, pixelSize, levels, waveSize, amplitude, interactive, speed, reduce, inView, restored]);
 
   return (
     <div className={cn("relative isolate overflow-hidden", className)}>

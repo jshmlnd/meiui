@@ -36,6 +36,8 @@ export type VoxelWaveProps = {
   intensity?: number;
   /** Light above the horizon: 1 is normal, 0 turns it off. */
   glow?: number;
+  /** The land swells under the cursor. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the waves. */
   speed?: number;
   /** Content shown on top. */
@@ -49,7 +51,7 @@ uniform vec3 backdrop;
 uniform float pattern, voxel, height, curve, horizon, intensity, glow;
 
 // 0 in the valleys to 1 on the highest crests; the land itself moves towards the eye
-float wave(vec2 p) {
+float land(vec2 p) {
   float t = time * 0.52;
   if (pattern > 1.5) {
     vec2 q = p + vec2(0.0, t / 17.0);
@@ -66,6 +68,16 @@ float wave(vec2 p) {
   return pow(ridge, 1.5) * (0.5 + 0.5 * lumps);
 }
 
+// the land swells under the cursor
+vec2 hand = vec2(0.0);
+float held = 0.0;
+float wave(vec2 p) {
+  float v = land(p);
+  if (held <= 0.0) return v;
+  vec2 d = (p - hand) / 0.2;
+  return mix(v, 1.0, 0.9 * held * exp(-dot(d, d)));
+}
+
 // a line of voxels across f, w is how many of them one pixel spans; too fine to draw, it becomes its own average
 float tiles(float f, float w) {
   float inside = 0.5 - abs(fract(f) - 0.5);
@@ -80,6 +92,15 @@ vec3 shade(vec2 px) {
   float edge = -2.0 * sqrt(c);                                      // slope at which a line of sight just touches the ground
   float y = px.y / size.y - horizon - 2.0 * sqrt(bend.y);
   vec3 ray = vec3(x, y, 1.0);
+  // where the cursor points at the ground; above the horizon, the land under it far away
+  vec2 h = vec2(cursor.x - 0.5 * size.x, cursor.y) / size.y - vec2(0.0, horizon + 2.0 * sqrt(bend.y));
+  float bent = bend.x * h.x * h.x + bend.y;
+  h.y = min(h.y, -2.0 * sqrt(bent) - 0.1);
+  float deep = h.y * h.y - 4.0 * bent;
+  if (cursor.z > 0.0) {
+    held = cursor.z;
+    hand = vec2(h.x, 1.0) * (-h.y - sqrt(deep)) / (2.0 * bent);
+  }
   float aside = exp(-x * x * 1.5);
 
   float over = max(0.0, y - edge);
@@ -160,12 +181,13 @@ vec3 shade(vec2 px) {
 }`;
 
 /** A land of small cubes with waves rolling through it, behind whatever you put inside. */
-export function VoxelWave({ variant = "ember", colors = voxelWaveColors[variant], pattern = "ridges", background = "#0B090F", voxelSize = 10, height = 1, curve = 0, horizon = 0.5, intensity = 1, glow = 1, speed, children, className }: VoxelWaveProps) {
+export function VoxelWave({ variant = "ember", colors = voxelWaveColors[variant], pattern = "ridges", background = "#0B090F", voxelSize = 10, height = 1, curve = 0, horizon = 0.5, intensity = 1, glow = 1, interactive = true, speed, children, className }: VoxelWaveProps) {
   return (
     <ShaderCanvas
       shade={shade}
       colors={colors}
       values={{ backdrop: background, pattern: patterns.indexOf(pattern), voxel: Math.max(2, voxelSize), height: Math.max(0, height), curve: Math.max(0, curve), horizon, intensity, glow }}
+      pointer={interactive}
       speed={speed}
       background={`radial-gradient(120% 60% at 50% 100%, ${colors[0]}, transparent) ${background}`}
       className={className}

@@ -55,6 +55,7 @@ export function Vortex({ variant = "blue", colors = vortexColors[variant], size 
         <div style={{ width: `${Math.min(100, size)}%`, maxWidth: `${size * 0.32}rem` }} className="justify-self-center">
           <ShaderCanvas
             shade={shade}
+            smooth={false} // squares line up with the pixels
             colors={colors}
             values={{ pixelSize, ground }}
             speed={speed}

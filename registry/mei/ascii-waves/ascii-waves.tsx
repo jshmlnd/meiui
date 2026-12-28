@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { followPointer, type Hand } from "@/registry/mei/shader-gradient/follow-pointer";
 
 export type AsciiWavesVariant = "ascii" | "braille" | "lines" | "bars";
 
@@ -19,6 +20,8 @@ export type AsciiWavesProps = {
   waveSize?: number;
   /** How far the waves bend; 0 gives straight bands. */
   amplitude?: number;
+  /** A crest rises around the cursor. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the waves. */
   speed?: number;
   /** Content shown on top of the waves. */
@@ -62,10 +65,11 @@ function drawShape(pen: CanvasRenderingContext2D, variant: AsciiWavesVariant, v:
 }
 
 /** Slow waves drawn in ASCII characters, behind whatever you put inside. */
-export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color = "currentColor", cellSize = 16, waveSize = 560, amplitude = 1, speed = 1, children, className }: AsciiWavesProps) {
+export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color = "currentColor", cellSize = 16, waveSize = 560, amplitude = 1, interactive = true, speed = 1, children, className }: AsciiWavesProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const time = useRef(4); // starts mid-flow
+  const hand = useRef<Hand>({ x: 0.5, y: 0.5, power: 0 });
   const inView = useInView(ref);
 
   useEffect(() => {
@@ -82,9 +86,15 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
 
     const draw = () => {
       const k = (Math.PI * 2 * cell) / (devicePixelRatio || 1) / Math.max(1, waveSize);
+      const { x, y, power } = hand.current;
+      const near = (c: number, r: number) => {
+        if (!interactive || !power) return 0;
+        const reach = 150 * (devicePixelRatio || 1);
+        return 0.75 * power * Math.exp(-(((c + 0.5) * cell - x * canvas.width) ** 2 + ((r + 0.5) * cell - y * canvas.height) ** 2) / reach ** 2);
+      };
       for (let r = 0, i = 0; r < rows; r++)
         for (let c = 0; c < cols; c++, i++) {
-          const tone = Math.min(tones - 1, Math.floor(waveAt(c * k, r * k, time.current, amplitude) * tones));
+          const tone = Math.min(tones - 1, Math.floor((waveAt(c * k, r * k, time.current, amplitude) + near(c, r)) * tones));
           // strokes look the same every half turn, so angles wrap at π
           const turn = variant === "lines" ? ((Math.round((flowAt(c * k, r * k, time.current) / Math.PI) * TURNS) % TURNS) + TURNS) % TURNS : 0;
           const id = turn * tones + tone;
@@ -138,13 +148,16 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
     theme.observe(document.documentElement, { attributes: true });
 
     let frame = 0;
-    if (!reduce && speed !== 0) {
+    const listening = new AbortController();
+    if (!reduce && (speed !== 0 || interactive)) {
+      const follow = interactive ? followPointer(canvas, hand.current, listening.signal) : () => false;
       let last = performance.now();
       const tick = (now: number) => {
         // capped so returning to a background tab doesn't jump
-        time.current += (Math.min(100, Math.max(0, now - last)) / 1000) * speed;
+        const step = Math.min(100, Math.max(0, now - last)) / 1000;
+        time.current += step * speed;
         last = now;
-        draw();
+        if (follow(step) || speed !== 0) draw();
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
@@ -153,8 +166,9 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
       ro.disconnect();
       theme.disconnect();
       cancelAnimationFrame(frame);
+      listening.abort();
     };
-  }, [variant, characters, color, cellSize, waveSize, amplitude, speed, reduce, inView]);
+  }, [variant, characters, color, cellSize, waveSize, amplitude, interactive, speed, reduce, inView]);
 
   return (
     <div className={cn("relative isolate overflow-hidden", className)}>

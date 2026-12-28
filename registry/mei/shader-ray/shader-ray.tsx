@@ -28,6 +28,8 @@ export type ShaderRayProps = {
   reach?: number;
   /** Film grain, 0 to 1. */
   grain?: number;
+  /** One more beam points at the cursor. */
+  interactive?: boolean;
   /** 1 is normal, 0 freezes the light. */
   speed?: number;
   /** Content shown on top. */
@@ -47,6 +49,9 @@ vec3 shade(vec2 px) {
   // two sets of beams sliding past each other: they brighten where they cross
   float beams = noise(vec2(a + t * 0.6, t * 0.5)) * 0.65 + noise(vec2(a * 2.1 - t * 0.9, t * 0.4 + 7.0)) * 0.35;
   beams = smoothstep(0.22, 0.8, beams);
+  // one more beam points at the cursor
+  float aim = clamp(atan(cursor.x - origin * size.x, size.y * 1.12 - cursor.y) / spread, -0.8, 0.8);
+  beams += 0.6 * cursor.z * exp(-pow((across - aim) * 6.0, 2.0));
   float fan = 1.0 - smoothstep(0.55, 1.0, abs(across));
   float light = fan * (0.2 + 1.35 * beams) * exp(-far / reach * 0.95);
   light += 0.3 * exp(-far * 5.0); // glow at the source
@@ -55,9 +60,9 @@ vec3 shade(vec2 px) {
 }`;
 
 /** A fan of colored light slowly sweeping down, behind whatever you put inside. */
-export function ShaderRay({ variant = "violet", colors = shaderRayColors[variant], background = "#010005", origin = 0.5, spread = 65, rays = 14, reach = 1.1, grain = 0.5, speed, children, className }: ShaderRayProps) {
+export function ShaderRay({ variant = "violet", colors = shaderRayColors[variant], background = "#010005", origin = 0.5, spread = 65, rays = 14, reach = 1.1, grain = 0.5, interactive = true, speed, children, className }: ShaderRayProps) {
   return (
-    <ShaderCanvas shade={shade} colors={colors} values={{ backdrop: background, origin, spread: (Math.max(1, spread) * Math.PI) / 180, rays, reach: Math.max(0.05, reach), grain }} speed={speed} background={background} className={className}>
+    <ShaderCanvas shade={shade} colors={colors} values={{ backdrop: background, origin, spread: (Math.max(1, spread) * Math.PI) / 180, rays, reach: Math.max(0.05, reach), grain }} pointer={interactive} speed={speed} background={background} className={className}>
       {children}
     </ShaderCanvas>
   );
