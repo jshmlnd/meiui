@@ -1,6 +1,7 @@
 "use client";
 
 import { ShaderCanvas } from "@/registry/mei/shader-gradient/shader-canvas";
+import { asphalt } from "@/registry/mei/wet-asphalt/asphalt";
 
 /** The dark road, the light spread over it, the bright reflections and their hottest point. */
 export const wetAsphaltColors = {
@@ -45,8 +46,6 @@ export type WetAsphaltProps = {
   intensity?: number;
   /** Film grain, 0 to 1. */
   grain?: number;
-  /** Rings spread over the wet road from the cursor and bend the reflections. */
-  interactive?: boolean;
   /** 0 freezes it. With reduced motion it is always still. */
   speed?: number;
   children?: React.ReactNode;
@@ -77,18 +76,20 @@ float cloud(vec2 p) {
 
 vec2 place(vec2 px) { return (px - 0.5 * size) / (spread * ratio) - vec2(left, lift) / spread; }
 
-float one(float a, float mid, float wide) { return exp(-pow((a - mid) / wide, 2.0)); }
+// one lamp: a narrow bright core in a wide soft glow
+float one(float a, float mid, float wide) { float d = abs(a - mid) / wide; return 0.78 * exp(-d * d) + 0.22 * exp(-d * 0.45); }
 
 // the lights along the street, seen in the direction r; blur widens them
 float street(vec3 r, float blur) {
-  float a = r.x / max(0.05, r.z), e = r.y / max(0.05, r.z), sum = 0.0, high = smoothstep(0.0, 0.3, e) * smoothstep(1.7, 0.5, e), t = time * 0.12;
+  // on a narrow screen the lights stand closer together
+  float a = r.x / max(0.05, r.z), e = r.y / max(0.05, r.z), sum = 0.0, near = clamp(size.x / (1.6 * spread * ratio), 0.35, 1.0), high = smoothstep(0.08, 0.42, e) * smoothstep(1.9, 0.5, e), thin = 1.0 / (1.0 + 2.2 * blur);
   if (motion > 1.5 && motion < 2.5) a += 0.35 * sin(time * 0.09); // the lights drive past
-  if (pattern < 0.5) sum = one(a, 0.42, 0.07 + blur) + 0.55 * one(a, -0.55, 0.035 + blur) + 0.4 * one(a, 0.02, 0.02 + blur);
-  else if (pattern < 1.5) for (int i = 0; i < 4; i++) { float k = float(i); sum += (one(a, 0.16 + 0.26 * k, 0.022 + 0.01 * k + blur) + one(a, -0.16 - 0.26 * k, 0.022 + 0.01 * k + blur)) * (0.3 + 0.2 * k); }
-  else if (pattern < 2.5) sum = 1.1 * one(a, 0.1, 0.045 + blur);
-  else { sum = smoothstep(0.42 + blur, 0.42 - blur, abs(a - 0.15)); high = one(e, 0.62, 0.05 + blur * 0.7) + 0.7 * one(e, 0.85, 0.025 + blur * 0.7); }
+  if (pattern < 0.5) sum = one(a, 0.34 * near, 0.024 + blur) + 0.45 * one(a, -0.62 * near, 0.016 + blur) + 0.28 * one(a, -0.2 * near, 0.008 + blur);
+  else if (pattern < 1.5) for (int i = 0; i < 4; i++) { float k = float(i); sum += (one(a, (0.12 + 0.24 * k) * near, 0.007 + 0.006 * k + blur) + one(a, (-0.12 - 0.24 * k) * near, 0.007 + 0.006 * k + blur)) * (0.3 + 0.2 * k) * (0.45 + 0.55 * near); }
+  else if (pattern < 2.5) sum = 1.15 * one(a, 0.1, 0.03 + blur);
+  else { sum = smoothstep(0.46 + blur, 0.46 - blur, abs(a - 0.15)); high = one(e, 0.62, 0.05 + blur * 0.7) + 0.7 * one(e, 0.85, 0.025 + blur * 0.7); }
   if (motion > 2.5) sum *= 0.7 + 0.3 * smoothstep(0.3, 0.6, noise(vec2(time * 1.6, floor(a * 2.0))));
-  return sum * high;
+  return sum * high * thin;
 }
 
 vec3 shade(vec2 px) {
@@ -96,44 +97,49 @@ vec3 shade(vec2 px) {
   float pixel = 1.0 / (spread * ratio), lean = radians(tilt), sa = sin(lean), ca = cos(lean);
   vec3 ray = normalize(vec3(p.x, p.y * ca - 1.7 * sa, 1.7 * ca + p.y * sa));
   if (ray.y > -0.03) return colors[0];
-  float away = 1.5 / -ray.y, foot = away * away * pixel * 0.5, stone = 0.0;
-  vec2 at = ray.xz * away + vec2(0.0, motion < 0.5 ? time * 0.12 : 0.0), g = vec2(0.0);
-  float damp = smoothstep(0.35, 0.62, cloud(at * 0.55 + vec2(4.6, 1.0)));
-  if (look > 0.5) damp = look < 1.5 ? 1.0 : 0.0;
-  for (int i = 0; i < 3; i++) {
-    float k = i == 0 ? 16.0 : i == 1 ? 37.0 : 80.0; vec2 q = at * k + float(i) * 5.0;
-    float f = exp(-k * k * foot * foot * 0.8), v = noise(q);
-    stone += f * (v - 0.5) * 0.4;
-    g += f * vec2(noise(q + vec2(0.2, 0.0)) - v, noise(q + vec2(0.0, 0.2)) - v) / 0.2;
-  }
-  float bump = mix(0.16, 0.035, damp) * rough;
-  if (look > 0.5 && look < 1.5) { // standing water: long calm waves instead of stones
-    bump *= 0.35; stone *= 0.2;
-    vec2 w = at * 2.4; float s = time * 0.35;
-    g += vec2(noise(w + s) - 0.5, noise(w + 9.0 - s) - 0.5) * 3.2;
-  }
+  float away = 1.5 / -ray.y, foot = away * away * pixel * (ratio > 1.5 ? 0.95 : 0.5); // sharp screens are drawn with fewer samples, so they get softer edges
+  vec2 at = ray.xz * away + vec2(0.0, motion < 0.5 ? time * 0.12 : 0.0);
+
+  // a photographed road: how every stone leans, and how bright it is; none of it where a stone is smaller than a pixel
+  float seen = exp(-pow(34.0 * foot, 2.0));
+  vec3 photo = texture2D(picture, at * 0.62, ratio > 1.5 ? 1.0 : 0.0).rgb; // a softer copy on sharp screens
+  vec2 stone = photo.r > 0.0 ? photo.rg * 2.0 - 1.0 : vec2(0.0); // flat until the photo is there
+  float top = photo.b;
+
+  // water stands where the road is low, and the highest stones stick out of it at the shore
+  float ground = cloud(at * 0.5 + vec2(4.6, 1.0)), level = look < 0.5 ? 0.555 : look < 1.5 ? 0.2 : 2.0;
+  float shore = ground - 0.11 * (top - 0.46) * seen - level, wide = 0.012 + 3.0 * foot;
+  float wet = look > 0.5 && look < 1.5 ? smoothstep(-wide, wide, shore + 0.04) : smoothstep(-wide, wide, shore);
+
+  float s = time * 0.3;
+  vec2 w = at * 1.7, g = (vec2(noise(w + s) - 0.5, noise(w + 9.0 - s) - 0.5) + 0.6 * vec2(noise(at * 6.0 - s * 2.0) - 0.5, noise(at * 6.0 + 7.0 + s * 2.0) - 0.5) * exp(-foot * 30.0)) * 0.055;
   if (motion > 0.5 && motion < 1.5) for (int i = 0; i < 3; i++) { // rings of falling rain
-    vec2 q = at * 2.6 + float(i) * 3.7, id = floor(q); float when = time * 0.9 + hash(id + float(i)) * 7.0, age = when - floor(when);
-    vec2 d = q - id - 0.5 - 0.25 * (vec2(hash(id + floor(when)), hash(id + 5.0 + floor(when))) - 0.5); float far = length(d), ring = (far - 0.4 * age) / 0.035;
-    g += d / max(0.01, far) * ring * exp(-ring * ring) * (1.0 - age) * 9.0 * exp(-foot * foot * 900.0) * (0.3 + damp);
+    vec2 r = at * 2.6 + float(i) * 3.7, cell = floor(r); float when = time * 0.9 + hash(cell + float(i)) * 7.0, age = when - floor(when);
+    vec2 d = r - cell - 0.5 - 0.25 * (vec2(hash(cell + floor(when)), hash(cell + 5.0 + floor(when))) - 0.5); float far = length(d), ring = (far - 0.4 * age) / 0.035;
+    g += d / max(0.01, far) * ring * exp(-ring * ring) * (1.0 - age) * 0.3 * exp(-foot * foot * 900.0);
   }
-  vec2 d = p - place(cursor.xy); d.y *= 2.2; // rings spread over the water from the cursor
-  float far = length(d);
-  g += vec2(d.x, -d.y) / max(0.02, far) * sin(far * 34.0 - time * 3.5) * exp(-far * far * 9.0) * cursor.z * mix(1.2, 2.6, damp) * smoothstep(0.0, 0.05, far) / (look > 0.5 && look < 1.5 ? 0.6 : 1.0);
-  vec3 n = normalize(vec3(-g.x * bump, 1.0, -g.y * bump * 1.6)), soft = normalize(vec3(-g.x * bump * 0.25, 1.0, -g.y * bump * 0.25));
-  float glint = street(reflect(ray, n), 0.012 + 0.45 * bump + (pattern > 2.5 ? 0.11 : 0.0)), smear = street(reflect(ray, soft), mix(0.2, 0.06, damp)), glow = street(reflect(ray, vec3(0.0, 1.0, 0.0)), 0.42);
-  float l = glint * mix(0.45, 0.4, damp) + smear * mix(0.12, 0.42, damp) + glow * 0.13;
-  return lit(colors[0], l * (0.8 + stone) * exp(-0.02 * away * away) * 1.15 + 0.015);
+
+  // water is a mirror; every stone is a small rounded one that catches a light only if it leans the right way
+  vec3 flat1 = vec3(0.0, 1.0, 0.0), water = normalize(vec3(-g.x * rough, 1.0, -g.y * rough));
+  vec2 lean1 = -stone * 0.5 * rough + g * 0.6 * (1.0 - seen);
+  vec3 rock = normalize(vec3(lean1.x, 1.0, lean1.y));
+  float glow = street(reflect(ray, flat1), 0.4), mirror = street(reflect(ray, water), 0.004 + 0.012 * rough + 0.3 * foot);
+  float glint = street(reflect(ray, rock), (pattern > 2.5 ? 0.2 : 0.1) + 0.10 * rough * (1.0 - seen) + 2.5 * foot);
+  float dry = glint * mix(0.5, 2.6 * top * top, seen) + glow * mix(0.16, 0.5 * top * top, seen);
+  dry *= mix(0.22, 1.0, smoothstep(1.1, 3.4, away)); // the stones at your feet are farthest from the lamps
+  float bed = exp(-max(0.0, shore) * 22.0) * seen * top * top; // the stones show through where the water is shallow
+  float l = mix(dry, mirror * (1.02 - 0.35 * bed) + glow * (0.13 + 0.5 * bed), wet);
+  return lit(colors[0], l * exp(-0.012 * away * away) + 0.012);
 }`;
 
 /** City lights on a wet road at night, behind whatever you put inside. */
-export function WetAsphalt({ variant = "night", colors = wetAsphaltColors[variant], pattern = "lights", look = "damp", animation = "glide", size = 520, tilt = 24, roughness = 1, offsetX = 0, offsetY = 0, intensity = 1, grain = 0.3, interactive = true, speed, children, className }: WetAsphaltProps) {
+export function WetAsphalt({ variant = "night", colors = wetAsphaltColors[variant], pattern = "lights", look = "damp", animation = "glide", size = 520, tilt = 24, roughness = 1, offsetX = 0, offsetY = 0, intensity = 1, grain = 0.3, speed, children, className }: WetAsphaltProps) {
   return (
     <ShaderCanvas
       shade={shade}
       colors={colors}
       values={{ pattern: patterns.indexOf(pattern), look: looks.indexOf(look), motion: animations.indexOf(animation), spread: Math.max(100, size), tilt: Math.min(45, Math.max(14, tilt)), rough: Math.min(2.5, Math.max(0.2, roughness)), left: offsetX, lift: offsetY, intensity, grain }}
-      pointer={interactive}
+      picture={asphalt}
       speed={speed}
       background={colors[0] ?? "#000"}
       className={className}

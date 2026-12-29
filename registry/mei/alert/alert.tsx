@@ -35,7 +35,7 @@ export type AlertProps = {
   className?: string;
 };
 
-const colors: Record<AlertStatus, string> = { info: "#3B82F6", success: "#22C55E", warning: "#F59E0B", error: "#EF4444" };
+export const alertColors: Record<AlertStatus, string> = { info: "#3B82F6", success: "#22C55E", warning: "#F59E0B", error: "#EF4444" };
 /** The outline of each icon, then the marks inside it. */
 const drawings: Record<AlertStatus, string[]> = {
   info: ["M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18", "M12 11.5v5", "M12 8v.01"],
@@ -102,7 +102,7 @@ export function Alert({ title, children, status = "info", variant = "soft", icon
         >
           <div
             role={status === "warning" || status === "error" ? "alert" : "status"}
-            style={tint(color ?? colors[status])}
+            style={tint(color ?? alertColors[status])}
             className={cn("relative flex w-full gap-3 overflow-hidden rounded-2xl p-4 text-card-foreground", looks[variant], className)}
           >
             {variant === "bar" && <motion.span aria-hidden className="absolute inset-y-0 left-0 w-1 origin-top bg-primary" initial={{ scaleY: reduce ? 1 : 0 }} animate={{ scaleY: 1 }} transition={{ duration: 0.45, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }} />}

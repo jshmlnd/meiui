@@ -1,6 +1,6 @@
 "use client";
 
-// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak, Light Flow, Topograph, Liquid Glass, Glass Wave, Eclipse, Aurora, Liquid Chrome, Nebula, Caustics, Orb, Marble, Ridgeline, Black Hole, Light Beam, Moonlit Sea, Planet Rings, Heatwave, Vinyl, Galaxy, Glass Grid, Portal, Filament, Blades, Ferrofluid, Obsidian, Ripple, Window Light, Curtain, Reeded Glass, Silk, Brushed Metal, Neon, Wet Asphalt, Guilloché, Light Trails, Strands, Lava Lamp, Colonnade, Iridescence, Agate, Projector, Smolder, Dither Butterfly, Perforated, Leather, Walnut, Laser, Oscilloscope, Fiber Optics, Magma, Scales, Plasma, Coil, Twist, Magnet, Silicon and Mirror Ball: runs a small color shader behind some content.
+// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak, Light Flow, Topograph, Liquid Glass, Eclipse, Aurora, Liquid Chrome, Nebula, Caustics, Orb, Marble, Ridgeline, Black Hole, Light Beam, Planet Rings, Heatwave, Vinyl, Galaxy, Glass Grid, Portal, Filament, Blades, Ferrofluid, Obsidian, Ripple, Window Light, Curtain, Reeded Glass, Silk, Brushed Metal, Neon, Wet Asphalt, Guilloché, Light Trails, Strands, Lava Lamp, Colonnade, Iridescence, Agate, Projector, Dither Butterfly, Leather, Walnut, Laser, Oscilloscope, Fiber Optics, Plasma, Twist, Magnet, Silicon, Mirror Ball, Origami, LED Wall, Dither Cloud, Dither Knot, Dither Drape, Dither Jellyfish, Dither Ribbon, ASCII Eye, ASCII Helix, ASCII Tree, ASCII Koi, ASCII City, Carbon Fiber, Slats, Echo, Twisted Glass: runs a small color shader behind some content.
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { followPointer } from "@/registry/mei/shader-gradient/follow-pointer";
@@ -15,7 +15,7 @@ export type ShaderCanvasProps = {
   values?: Record<string, number | string>;
   /** Characters the shader can draw with glyph(index, uv), in cells of glyphSize canvas pixels. width and height are of one cell in CSS px. */
   glyphs?: { characters: string; width: number; height: number };
-  /** Address of an image the shader can read with texture2D(picture, uv), y up. It is black until loaded. */
+  /** Address of an image the shader can read with texture2D(picture, uv), y up. It is black until loaded. One of 256, 512, 1024 or 2048 px on both sides repeats, and stays smooth in the distance. */
   picture?: string;
   /** Fills `cursor`, which every shader has (x and y in canvas pixels, y up, then how present it is, 0 to 1), and `uniform vec3 clicks[4]` (x, y, then seconds since that click, 0 for none). Works at speed 0 too. */
   pointer?: boolean;
@@ -88,6 +88,17 @@ const shifts = [[-0.125, -0.375], [0.125, 0.375], [0.375, -0.125], [-0.375, 0.12
 const calm = performance.now() + 1200;
 
 const CLICKS = 4, CLICK_LIFE = 6; // how many clicks the shader knows of, and for how many seconds
+
+/** WebGL can only repeat an image, and make it smaller beforehand for the distance, if its sides are powers of two. */
+function tile(gl: WebGLRenderingContext, { width, height }: HTMLImageElement) {
+  const repeats = [width, height].every((side) => side > 0 && (side & (side - 1)) === 0);
+  for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, repeats ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, repeats ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  if (!repeats) return;
+  gl.generateMipmap(gl.TEXTURE_2D);
+  const slant = gl.getExtension("EXT_texture_filter_anisotropic"); // sharper where the surface is seen from the side
+  if (slant) gl.texParameterf(gl.TEXTURE_2D, slant.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+}
 
 type Gpu = { gl: WebGLRenderingContext; at: (name: string) => WebGLUniformLocation | null; first: WebGLTexture | null; aside: WebGLFramebuffer | null };
 
@@ -200,8 +211,7 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, poin
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        tile(gl, image);
         gl.activeTexture(gl.TEXTURE0);
         gl.uniform1i(at("picture"), 1);
         setLoaded((n) => n + 1);

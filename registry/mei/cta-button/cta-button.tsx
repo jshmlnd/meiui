@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/registry/mei/reduced-motion/use-reduced-moti
 import { inkOn } from "@/registry/mei/tint/tint";
 
 // surface and ink at rest, fill and fillInk for the badge that floods the button, light for the edge and the glow
-const variants = {
+export const ctaThemes = {
   // follows the site's own primary color, light and dark
   mono: { surface: "var(--primary)", ink: "var(--primary-foreground)", fill: "var(--primary-foreground)", fillInk: "var(--primary)", light: "var(--muted-foreground)" },
   aurora: { surface: "#06201F", ink: "#E9FFF8", fill: "linear-gradient(100deg, #22C7B8, #8CFFC9)", fillInk: "#04211C", light: "#5CF2C6" },
@@ -18,7 +18,7 @@ const variants = {
   olive: { surface: "#1A1D0A", ink: "#F7F8E8", fill: "linear-gradient(100deg, #8A9A3B, #D3DB8C)", fillInk: "#171A06", light: "#B4C25A" },
 };
 
-export type CtaButtonVariant = keyof typeof variants;
+export type CtaButtonVariant = keyof typeof ctaThemes;
 
 // motion redefines the drag and animation handlers with its own types
 type Native<T extends "a" | "button"> = Omit<React.ComponentProps<T>, "style" | "onPointerMove" | "onPointerLeave" | "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart">;
@@ -40,7 +40,7 @@ export function CtaButton({ children, variant = "mono", color, className, ...pro
   const y = useSpring(0, { stiffness: 260, damping: 18 });
   const { surface, ink, fill, fillInk, light } = color
     ? { surface: `color-mix(in oklab, ${color} 20%, #08080A)`, ink: "#FFFFFF", fill: color, fillInk: inkOn(color), light: color }
-    : variants[variant];
+    : ctaThemes[variant];
 
   const shared = {
     // leans towards the mouse; its own offset is taken out, or it would chase itself

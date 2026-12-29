@@ -4879,32 +4879,6 @@
       ]
     },
     {
-      "name": "glass-wave",
-      "type": "registry:component",
-      "title": "Glass Wave",
-      "description": "Waves of see-through glass that bend the light behind them, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/glass-wave/glass-wave.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "aurora",
       "type": "registry:component",
       "title": "Aurora",
@@ -5048,32 +5022,6 @@
       "files": [
         {
           "path": "registry/mei/light-beam/light-beam.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "moonlit-sea",
-      "type": "registry:component",
-      "title": "Moonlit Sea",
-      "description": "The moon over open water, its light glittering on the waves, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/moonlit-sea/moonlit-sea.tsx",
           "type": "registry:component"
         },
         {
@@ -5350,7 +5298,7 @@
       "name": "wet-asphalt",
       "type": "registry:component",
       "title": "Wet Asphalt",
-      "description": "City lights on a wet road at night, in seven color variants, four patterns, three looks and four animations.",
+      "description": "City lights on a wet road of real asphalt at night, in seven color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5360,6 +5308,10 @@
       "files": [
         {
           "path": "registry/mei/wet-asphalt/wet-asphalt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/wet-asphalt/asphalt.ts",
           "type": "registry:component"
         },
         {
@@ -5503,32 +5455,6 @@
       ]
     },
     {
-      "name": "smolder",
-      "type": "registry:component",
-      "title": "Smolder",
-      "description": "A sheet of paper that smolders along a glowing edge, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/smolder/smolder.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "dither-butterfly",
       "type": "registry:component",
       "title": "Dither Butterfly",
@@ -5542,32 +5468,6 @@
       "files": [
         {
           "path": "registry/mei/dither-butterfly/dither-butterfly.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "perforated",
-      "type": "registry:component",
-      "title": "Perforated",
-      "description": "A perforated metal sheet with a light moving behind it, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/perforated/perforated.tsx",
           "type": "registry:component"
         },
         {
@@ -5659,58 +5559,6 @@
       ]
     },
     {
-      "name": "magma",
-      "type": "registry:component",
-      "title": "Magma",
-      "description": "Dark crust with glowing magma between the plates, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/magma/magma.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "scales",
-      "type": "registry:component",
-      "title": "Scales",
-      "description": "Rows of overlapping scales that catch the light one by one, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/scales/scales.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "plasma",
       "type": "registry:component",
       "title": "Plasma",
@@ -5724,32 +5572,6 @@
       "files": [
         {
           "path": "registry/mei/plasma/plasma.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "coil",
-      "type": "registry:component",
-      "title": "Coil",
-      "description": "A coil of wire that glows with heat, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/coil/coil.tsx",
           "type": "registry:component"
         },
         {
@@ -5828,6 +5650,188 @@
       "files": [
         {
           "path": "registry/mei/mirror-ball/mirror-ball.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dither-cloud",
+      "type": "registry:component",
+      "title": "Dither Cloud",
+      "description": "Banks of clouds drawn in dithered dots, lit by a low sun, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/dither-cloud/dither-cloud.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dither-knot",
+      "type": "registry:component",
+      "title": "Dither Knot",
+      "description": "A thick knot that turns in the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/dither-knot/dither-knot.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dither-drape",
+      "type": "registry:component",
+      "title": "Dither Drape",
+      "description": "Heavy cloth in deep folds, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/dither-drape/dither-drape.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dither-ribbon",
+      "type": "registry:component",
+      "title": "Dither Ribbon",
+      "description": "Wide ribbons that twist through the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/dither-ribbon/dither-ribbon.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ascii-helix",
+      "type": "registry:component",
+      "title": "ASCII Helix",
+      "description": "DNA made of characters, with its strands joined by the letters A, T, C and G, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/ascii-helix/ascii-helix.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ascii-tree",
+      "type": "registry:component",
+      "title": "ASCII Tree",
+      "description": "A tree made of characters that sways and loses its petals, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/ascii-tree/ascii-tree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ascii-city",
+      "type": "registry:component",
+      "title": "ASCII City",
+      "description": "A city at night made of characters, with lit windows that mirror in the water, in seven color variants, four patterns, three looks and four animations.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/ascii-city/ascii-city.tsx",
           "type": "registry:component"
         },
         {

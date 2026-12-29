@@ -2,7 +2,7 @@
 
 import { ShaderCanvas } from "@/registry/mei/shader-gradient/shader-canvas";
 
-/** The dark wood, the light in the wood, the bright grain and the hottest point. */
+/** The dark wood, the light in the wood, the bright grain and the hottest point. In birch: the pale wood, its warm tone, the growth lines and the flecks. */
 export const walnutColors = {
   walnut: ["#080504", "#6B3414", "#E0995A", "#FFEFD8"],
   cherry: ["#0A0304", "#A3182B", "#FF8F80", "#FFF1EA"],
@@ -10,7 +10,7 @@ export const walnutColors = {
   ebony: ["#070708", "#4C4F57", "#CDCFD6", "#FFFFFF"],
   rosewood: ["#0A0306", "#8A1638", "#F2939F", "#FFF1EC"],
   moss: ["#030806", "#0B6B50", "#86EBC0", "#FFFFFF"],
-  birch: ["#F6F1E8", "#DCCDB8", "#A48C70", "#6B543C"],
+  birch: ["#F4E8D2", "#E3C79A", "#BC9160", "#7C5432"],
 };
 const patterns = ["knot", "straight", "burl", "planks"] as const;
 const looks = ["oiled", "lacquered", "raw"] as const;
@@ -57,18 +57,17 @@ export type WalnutProps = {
 
 const shade = `uniform float pattern, look, motion, spread, rings, figure, angle, left, lift, intensity;
 
-vec3 add(vec3 under, vec3 light, float much, bool pale) {
+vec3 add(vec3 under, vec3 light, float much) {
   much = 1.0 - exp(-max(0.0, much));
-  return pale ? mix(under, light, much) : 1.0 - (1.0 - under) * (1.0 - light * much);
+  return 1.0 - (1.0 - under) * (1.0 - light * much);
 }
 
 // colors one brightness: the deep color first, the bright one where there is more, white only at the hottest point
 vec3 lit(vec3 c, float l) {
-  bool pale = dot(colors[0], vec3(0.333)) > 0.5;
   l = max(0.0, l);
-  c = add(c, palette(0.333), l * 1.5 * intensity, pale);
-  c = add(c, palette(0.667), l * l * 1.6 * intensity, pale);
-  return add(c, palette(1.0), l * l * l * l * 1.2 * intensity, pale);
+  c = add(c, palette(0.333), l * 1.5 * intensity);
+  c = add(c, palette(0.667), l * l * 1.6 * intensity);
+  return add(c, palette(1.0), l * l * l * l * 1.2 * intensity);
 }
 
 mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
@@ -83,6 +82,27 @@ vec2 place(vec2 px) { return (px - 0.5 * size) / (spread * ratio) - vec2(left, l
 
 // a light that rests at a and follows the cursor while it is there
 vec2 follow(vec2 a) { return mix(a, place(cursor.xy), 0.85 * cursor.z); }
+
+// light wood, seen everywhere and not only under the lamp: thin growth lines, small flecks and a satin sheen
+vec3 birch(vec2 q, vec2 to, float ring, float f, float wide, float pixel, float curl, float bright, float gap) {
+  float id = floor(ring), k = ring - id, near = 1.0 - smoothstep(0.15, 0.6, wide);
+  float line = (0.30 * smoothstep(0.15, 0.92, k) + 0.70 * smoothstep(0.72, 0.95, k)) * smoothstep(1.0, 0.96 - min(wide, 0.3), k) * (0.35 + 0.65 * hash(vec2(id, 3.0)));
+  float fibre = mix(0.5, noise(vec2(q.x * 4.0, f * 190.0)), exp(-120.0 * pixel)), fleck = smoothstep(0.76, 0.88, noise(vec2(q.x * 15.0, f * 230.0))) * smoothstep(0.45, 0.65, noise(vec2(q.x * 9.0, q.y * 150.0))) * exp(-200.0 * pixel);
+  if (pattern < 0.5) fleck *= smoothstep(0.5, 1.2, length((q - vec2(-0.75, 0.12)) * vec2(1.6, 3.2))); // around knots they would break into dashes
+  else if (pattern > 1.5 && pattern < 2.5) fleck = 0.0;
+  float tone = 0.02 + 0.55 * noise(vec2(q.x * 0.6, f * 5.0) + 4.0) + 0.45 * (fibre - 0.5) + 0.8 * (bright - 1.0);
+  float satin = exp(-dot(to, to) * 0.9), wave = curl * (0.35 + 0.65 * satin);
+  vec3 c = mix(colors[0], palette(0.333), clamp(tone, 0.0, 1.0));
+  c = mix(c, palette(0.667), 0.52 * mix(0.25, line, near));
+  c = mix(c, palette(0.9), 0.55 * fleck);
+  c *= 1.0 - intensity * (0.15 * (1.0 - satin) + 0.13 * max(0.0, wave)); // away from the lamp it is a little darker
+  float lamp = pow(dot(to, vec2(0.35, 0.94)) - 0.1, 2.0), shine = 0.30 * satin * max(0.0, 0.35 - wave);
+  if (look < 0.5) shine += 0.22 * exp(-lamp / 0.012) * satin;
+  else if (look < 1.5) shine += 0.75 * exp(-lamp / 0.0009) * satin + 0.18 * exp(-lamp / 0.03) * satin;
+  else shine *= 0.3;
+  c = mix(c, vec3(1.0), min(0.9, shine * intensity));
+  return mix(palette(1.0) * 0.8, c, gap);
+}
 
 vec3 shade(vec2 px) {
   vec2 p = place(px), q = turn(-radians(angle)) * p, at = vec2(0.32, 0.12);
@@ -104,6 +124,7 @@ vec3 shade(vec2 px) {
   if (motion < 0.5) at += vec2(0.3 * sin(time * 0.15), 0.12 * cos(time * 0.11));
   else if (motion < 1.5) at.x = 0.95 * sin(time * 0.2);
   vec2 to = p - follow(at);
+  if (dot(colors[0], vec3(0.333)) > 0.5) return birch(q, to, ring, f, wide, pixel, curl, bright, gap);
   float fall = 1.0 / (0.7 + 4.2 * dot(to, to)), shine = exp(-pow(to.x * 0.9 + curl * 0.75, 2.0) * 5.0), wood = (0.35 + 0.65 * (1.0 - 0.75 * grain)) * (0.75 + 0.5 * fine) * (1.0 - 0.6 * pore) * bright;
   float l = wood * (0.25 + 0.54 * shine * (look > 1.5 ? 0.35 : 1.0)) * fall + 0.02 * wood, lamp = pow(dot(to, vec2(0.35, 0.94)) - 0.1, 2.0);
   if (look < 0.5) l += 0.14 * exp(-lamp / 0.004) * fall * (0.8 + 0.3 * fine);

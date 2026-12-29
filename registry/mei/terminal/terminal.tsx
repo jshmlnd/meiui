@@ -37,7 +37,7 @@ const read = (line: string): Line => {
   return kind ? { kind, text: line.slice(2) } : { kind: "print", text: line };
 };
 
-const accents: Record<TerminalVariant, string> = { window: "#6EE7A8", minimal: "var(--primary)", blocks: "#8AB4FF", retro: "#FFB454" };
+export const terminalColors: Record<TerminalVariant, string> = { window: "#6EE7A8", minimal: "var(--primary)", blocks: "#8AB4FF", retro: "#FFB454" };
 
 function Row({ line, typed, working, caret }: { line: Line; typed: number; working: boolean; caret: boolean }) {
   const { kind, text } = line;
@@ -87,7 +87,7 @@ export function Terminal({ lines, title = "Terminal", variant = "window", color,
     return after({ command: 350, work: 1100, note: 250, print: 110 }[line.kind], { at: at + 1, typed: 0 });
   }, [all, at, typed, inView, reduce, loop, speed]);
 
-  const accent = color ?? accents[variant];
+  const accent = color ?? terminalColors[variant];
   const glow = `color-mix(in oklab, ${accent} 80%, white)`;
   const retro = variant === "retro", blocks = variant === "blocks";
   const surface = variant === "minimal" ? undefined : paint(retro ? `color-mix(in oklab, ${accent} 7%, #070707)` : "#101116");

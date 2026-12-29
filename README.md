@@ -154,14 +154,12 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `api-key-manager`: Keys for an API to make, copy once and take back, in five variations: default, cards, compact, gooey and glass.
 - `usage-meter`: How much of a plan is used, with bars that turn yellow and red before something runs out, in five variations: default, rings, stacked, gooey and glass.
 - `incident-status-page`: Whether everything works, how it was in the last weeks and what went wrong, in five variations: default, list, map, gooey and glass.
-- `glass-wave`: Waves of see-through glass that bend the light behind them, in seven color variants, four patterns, three looks and four animations.
 - `aurora`: Northern lights hanging in folds over a night sky, in seven color variants, four patterns, three looks and four animations.
 - `nebula`: Clouds of glowing gas between the stars, in seven color variants, four patterns, three looks and four animations.
 - `caustics`: Sunlight dancing on the floor of a pool, in seven color variants, four patterns, three looks and four animations.
 - `marble`: Polished stone with veins of metal, in seven color variants, four patterns, three looks and four animations.
 - `ridgeline`: Ridges fading into the mist under a low sun, in seven color variants, four patterns, three looks and four animations.
 - `light-beam`: A beam of light that lands on a dark floor and spreads into the mist, in seven color variants, four patterns, three looks and four animations.
-- `moonlit-sea`: The moon over open water, its light glittering on the waves, in seven color variants, four patterns, three looks and four animations.
 - `planet-rings`: A ringed planet with the sun behind it, in seven color variants, four patterns, three looks and four animations.
 - `vinyl`: A record in the dark with one lamp shining across its grooves, in seven color variants, four patterns, three looks and four animations.
 - `galaxy`: A spiral galaxy with a glowing core and dark dust along its arms, in seven color variants, four patterns, three looks and four animations.
@@ -173,25 +171,27 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `curtain`: A heavy stage curtain under one spotlight, in seven color variants, four patterns, three looks and four animations.
 - `brushed-metal`: Brushed metal with light that breaks along its fine lines, in seven color variants, four patterns, three looks and four animations.
 - `neon`: Bent neon tubes that light up the wall behind them, in seven color variants, four patterns, three looks and four animations.
-- `wet-asphalt`: City lights on a wet road at night, in seven color variants, four patterns, three looks and four animations.
+- `wet-asphalt`: City lights on a wet road of real asphalt at night, in seven color variants, four patterns, three looks and four animations.
 - `guilloche`: A fine engraving, as on the face of a watch, that shimmers under a lamp, in seven color variants, four patterns, three looks and four animations.
 - `strands`: A sweep of fine glossy strands with one band of light, in seven color variants, four patterns, three looks and four animations.
 - `colonnade`: A long hall with low sun falling between its columns, in seven color variants, four patterns, three looks and four animations.
 - `agate`: A slice of banded stone with a light behind it, in seven color variants, four patterns, three looks and four animations.
 - `projector`: The beam of a film projector in a dark, hazy room, in seven color variants, four patterns, three looks and four animations.
-- `smolder`: A sheet of paper that smolders along a glowing edge, in seven color variants, four patterns, three looks and four animations.
 - `dither-butterfly`: Butterflies drawn in dithered dots that fly past, in seven color variants, four patterns, three looks and four animations.
-- `perforated`: A perforated metal sheet with a light moving behind it, in seven color variants, four patterns, three looks and four animations.
 - `walnut`: Polished dark wood whose grain lights up under a lamp, in seven color variants, four patterns, three looks and four animations.
 - `laser`: A flat sheet of laser light that cuts through smoke, in seven color variants, four patterns, three looks and four animations.
 - `fiber-optics`: A spray of fine glass fibers with glowing tips, in seven color variants, four patterns, three looks and four animations.
-- `magma`: Dark crust with glowing magma between the plates, in seven color variants, four patterns, three looks and four animations.
-- `scales`: Rows of overlapping scales that catch the light one by one, in seven color variants, four patterns, three looks and four animations.
 - `plasma`: Electric arcs that crackle through the dark, in seven color variants, four patterns, three looks and four animations.
-- `coil`: A coil of wire that glows with heat, in seven color variants, four patterns, three looks and four animations.
 - `magnet`: Iron filings that line up around the poles of a magnet, in seven color variants, four patterns, three looks and four animations.
 - `silicon`: The fine circuits of a chip that change color under a lamp, in seven color variants, four patterns, three looks and four animations.
 - `mirror-ball`: A mirror ball that throws spots of light on the wall, in seven color variants, four patterns, three looks and four animations.
+- `dither-cloud`: Banks of clouds drawn in dithered dots, lit by a low sun, in seven color variants, four patterns, three looks and four animations.
+- `dither-knot`: A thick knot that turns in the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.
+- `dither-drape`: Heavy cloth in deep folds, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.
+- `dither-ribbon`: Wide ribbons that twist through the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.
+- `ascii-helix`: DNA made of characters, with its strands joined by the letters A, T, C and G, in seven color variants, four patterns, three looks and four animations.
+- `ascii-tree`: A tree made of characters that sways and loses its petals, in seven color variants, four patterns, three looks and four animations.
+- `ascii-city`: A city at night made of characters, with lit windows that mirror in the water, in seven color variants, four patterns, three looks and four animations.
 
 ## License
 
