@@ -1,6 +1,6 @@
 "use client";
 
-// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak, Light Flow, Topograph, Liquid Glass, Eclipse, Aurora, Liquid Chrome, Nebula, Caustics, Orb, Marble, Ridgeline, Black Hole, Light Beam, Planet Rings, Heatwave, Vinyl, Galaxy, Glass Grid, Portal, Filament, Blades, Ferrofluid, Obsidian, Ripple, Window Light, Curtain, Reeded Glass, Silk, Brushed Metal, Neon, Wet Asphalt, Guilloché, Light Trails, Strands, Lava Lamp, Colonnade, Iridescence, Agate, Projector, Dither Butterfly, Leather, Walnut, Laser, Oscilloscope, Fiber Optics, Plasma, Twist, Magnet, Silicon, Mirror Ball, Origami, LED Wall, Dither Cloud, Dither Knot, Dither Drape, Dither Jellyfish, Dither Ribbon, ASCII Eye, ASCII Helix, ASCII Tree, ASCII Koi, ASCII City, Carbon Fiber, Slats, Echo, Twisted Glass: runs a small color shader behind some content.
+// Shared by Shader Gradient, Shader Wave, Shader Ray, Dithering, Vortex, Glass Shift, Voxel Wave, ASCII Blaze, ASCII Map, Light Streak, Light Flow, Topograph, Liquid Glass, Eclipse, Aurora, Liquid Chrome, Nebula, Caustics, Orb, Marble, Ridgeline, Black Hole, Light Beam, Planet Rings, Heatwave, Vinyl, Galaxy, Glass Grid, Portal, Filament, Blades, Ferrofluid, Obsidian, Ripple, Window Light, Curtain, Reeded Glass, Silk, Brushed Metal, Neon, Wet Asphalt, Guilloché, Light Trails, Strands, Lava Lamp, Colonnade, Iridescence, Agate, Projector, Dither Butterfly, Leather, Walnut, Laser, Oscilloscope, Fiber Optics, Plasma, Twist, Magnet, Silicon, Mirror Ball, Origami, LED Wall, Dither Cloud, Dither Knot, Dither Drape, Dither Jellyfish, Dither Ribbon, ASCII Eye, ASCII Helix, ASCII Tree, ASCII Koi, ASCII City, Carbon Fiber, Slats, Echo, Twisted Glass, Turbine, Aperture, Chain, Feather, Tiger Eye, ASCII Lily: runs a small color shader behind some content.
 import { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { followPointer } from "@/registry/mei/shader-gradient/follow-pointer";
@@ -13,8 +13,8 @@ export type ShaderCanvasProps = {
   colors: string[];
   /** Extra uniforms: numbers become floats, strings are CSS colors and become vec3. */
   values?: Record<string, number | string>;
-  /** Characters the shader can draw with glyph(index, uv), in cells of glyphSize canvas pixels. width and height are of one cell in CSS px. */
-  glyphs?: { characters: string; width: number; height: number };
+  /** Characters the shader can draw with glyph(index, uv), in cells of glyphSize canvas pixels. width and height are of one cell in CSS px. With `once`, shade() is first asked for one color per cell, with `asking` at 1 and px in cells from the corner of a grid one cell larger on every side. In the real picture it reads them from `aaFirst`: much faster for a costly scene. */
+  glyphs?: { characters: string; width: number; height: number; once?: boolean };
   /** Address of an image the shader can read with texture2D(picture, uv), y up. It is black until loaded. One of 256, 512, 1024 or 2048 px on both sides repeats, and stays smooth in the distance. */
   picture?: string;
   /** Fills `cursor`, which every shader has (x and y in canvas pixels, y up, then how present it is, 0 to 1), and `uniform vec3 clicks[4]` (x, y, then seconds since that click, 0 for none). Works at speed 0 too. */
@@ -36,7 +36,8 @@ uniform vec2 size;
 uniform float time, ratio, count, grain; // ratio is canvas pixels per CSS px, grain is 0 to 1
 uniform vec3 colors[6];
 uniform sampler2D sheet, picture;
-uniform float glyphCount;
+uniform float glyphCount, asking;
+uniform sampler2D aaFirst; // what was drawn first and kept aside
 uniform vec2 glyphSize;
 uniform vec3 cursor;
 
@@ -63,7 +64,6 @@ vec2 gaze() { return (cursor.xy / size * 2.0 - 1.0) * cursor.z; }
 // Smooth edges (anti-aliasing) for every shader. Turn 0 draws the whole picture and keeps it aside in `aaFirst`. Turn 1 shows it. The turns
 // after that draw only the pixels that differ from their neighbors again, each time a little to the side, and are averaged with it.
 const after = `
-uniform sampler2D aaFirst;
 uniform vec2 aaShift; // in canvas pixels
 uniform float aaTurn;
 void main() {
@@ -77,6 +77,7 @@ void main() {
     if (max(most, here.a) - min(least, here.a) < 0.04) discard;
   }
   vec3 c = shade(gl_FragCoord.xy + aaShift);
+  if (asking > 0.5) { gl_FragColor = vec4(c, 1.0); return; }
   // stronger where it is bright, like film; the small fixed part hides color banding
   float amount = 0.02 + 0.16 * grain * (0.3 + max(c.r, max(c.g, c.b)));
   gl_FragColor = vec4(c + (hash(gl_FragCoord.xy) - 0.5) * amount, dot(c, vec3(0.3333))); // the brightness without grain, to find edges by
@@ -243,10 +244,11 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, poin
       if (typeof value === "number") gl.uniform1f(at(name), value);
       else gl.uniform3f(at(name), ...toRgb(canvas, value));
     }
-    const clock = at("time"), cursor = at("cursor"), clicks = at("clicks"), kept = at("aaFirst"), shift = at("aaShift"), turn = at("aaTurn");
+    const clock = at("time"), cursor = at("cursor"), clicks = at("clicks"), kept = at("aaFirst"), shift = at("aaShift"), turn = at("aaTurn"), asking = at("asking");
 
     const several = smooth && !glyphs;
     let turns = 4;
+    let grid = [1, 1]; // cells across and down, with one more on every side
     const draw = () => {
       const { x, y, power, clicks: all } = hand.current, { width, height } = canvas;
       gl.uniform3f(cursor, x * width, (1 - y) * height, pointer ? power : 0);
@@ -257,6 +259,15 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, poin
       gl.uniform1f(turn, 0);
       gl.uniform2f(shift, several ? shifts[0][0] : 0, several ? shifts[0][1] : 0);
       gl.uniform1i(kept, 3);
+      if (glyphs?.once) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, aside);
+        gl.viewport(0, 0, grid[0], grid[1]);
+        gl.uniform1f(asking, 1);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.uniform1f(asking, 0);
+        gl.viewport(0, 0, width, height);
+        gl.uniform1i(kept, 2);
+      }
       gl.bindFramebuffer(gl.FRAMEBUFFER, several ? aside : null);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!several) return;
@@ -291,6 +302,13 @@ export function ShaderCanvas({ shade, colors, values = {}, glyphs, picture, poin
         const characters = [...glyphs.characters];
         const width = Math.max(2, Math.round(glyphs.width * ratio));
         const height = Math.max(2, Math.round(glyphs.height * ratio));
+        if (glyphs.once) {
+          grid = [Math.ceil(canvas.width / width) + 2, Math.ceil(canvas.height / height) + 2];
+          gl.activeTexture(gl.TEXTURE2);
+          gl.bindTexture(gl.TEXTURE_2D, first);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, grid[0], grid[1], 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          gl.activeTexture(gl.TEXTURE0);
+        }
         const id = `${width} ${height}`;
         const sheet = id === drawn ? null : drawGlyphs(canvas, characters, width, height);
         if (sheet) {
