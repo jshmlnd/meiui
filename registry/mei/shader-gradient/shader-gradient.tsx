@@ -3,6 +3,7 @@
 import { ShaderCanvas } from "@/registry/mei/shader-gradient/shader-canvas";
 
 export const shaderGradientColors = {
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
   violet: ["#05010F", "#2B0A86", "#4A1DF7", "#8B7CFF"],
   sunset: ["#1A0616", "#8E1550", "#F2553D", "#FFB25C"],
   ocean: ["#020B1C", "#0A3A8C", "#1788F0", "#7FE0FF"],
@@ -61,7 +62,7 @@ vec3 shade(vec2 px) {
 }`;
 
 /** Pools of color drifting and melting into each other, behind whatever you put inside. */
-export function ShaderGradient({ variant = "violet", colors = shaderGradientColors[variant], distortion = 1, softness = 0.6, grain = 0.5, interactive = true, speed, children, className }: ShaderGradientProps) {
+export function ShaderGradient({ variant = "plum", colors = shaderGradientColors[variant], distortion = 1, softness = 0.6, grain = 0.3, interactive = true, speed, children, className }: ShaderGradientProps) {
   return (
     <ShaderCanvas shade={shade} colors={colors} values={{ distortion, softness, grain }} pointer={interactive} speed={speed} background={`linear-gradient(120deg, ${[...colors, colors.at(-1)].join(", ")})`} className={className}>
       {children}

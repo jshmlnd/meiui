@@ -82,78 +82,6 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `morph-text`: Text that turns from one word into the next, in four variations: traveling letters, blur, scramble and flip.
 - `sliding-text`: A place in a line of text where one word slides away and the next takes over, in five variations: roll, letters, wheel, box and side.
 - `gooey-text`: Large text that behaves like a liquid, in four variations: it melts, pools, drips and swells.
-- `menu-buttons`: The row of menus at the top of an app, such as File, Edit and View, in five variations: gliding, gooey, cascading, glass, or folded into one button.
-- `title-bar`: The bar at the top of an app window, with a title that rolls to the next one and Windows or Mac buttons, in four variations: flat, a search box, floating islands and glass.
-- `activity-bar`: The column of icons at the edge of an app that switches between its views, with badges and names, in five variations: line, fill, gooey, magnify and expand.
-- `file-tree`: Files and folders to open and look through with the mouse or keyboard, with icons per file type and change marks, in four variations: default, lines, cascade and gooey.
-- `editor-tab`: Tabs of files over Microsoft's Monaco Editor, the one in VS Code, to edit, drag around, save and close, in four variations: default, notch, pill and gooey.
-- `text-input`: One line of text with a label, a hint or an error, and a button that empties it, in five variations: ring, line, flood, a gliding caret and a spotlight.
-- `tabs`: Tabs whose panel slides the way you went and springs to its new height, in five variations: pill, underline, gooey, folder and vertical.
-- `message-prompt-box`: Chat messages whose words fade in as an answer comes, and the box to write the next one with files and a stop button, in five variations: default, gooey, minimal, glow and glass.
-- `ai-model-picker`: A button that shows the chosen AI model and opens the others, grouped by maker and searchable, in four variations: list, gooey, cards and a drum to turn.
-- `status-bar`: The thin bar along the bottom of an app, whose labels roll over when they change, in five variations: default, wave, gooey, islands and glass.
-- `confirm-dialog`: Asks before something happens, waits while it does and says so when it fails, in five variations: default, gooey, hold, flip and glass.
-- `multi-line-text-field`: Room for more than one line, which grows as you type and counts your letters, in five variations: ring, line, a drawn outline, ruled paper and a spotlight.
-- `resizable-split-panels`: Panels with dividers to pull with the mouse, a finger or the arrow keys, in five variations: default, grip, gooey, elastic and cards.
-- `list`: Sections that open and close on their own, so any number can be open at once, in five variations: default, cards, rail, gooey and fold.
-- `tool-call-card`: One tool an AI called in a chat: how it is going, a question when it needs your OK, and what went in and came out once you open it, in five variations: default, inline, gooey, glow and steps.
-- `markdown`: Markdown as components, safe for text you did not write and shown while an AI answer still comes in, in five variations: default, article, fold, cards and terminal.
-- `code-rendering`: Code with colors, line numbers, marked lines and a copy button, in five variations: default, cascade, typed out, focus and glass.
-- `node-graph`: Nodes joined by lines that people can edit: drag, join, rename, add, delete, undo, move around and zoom, in five variations: default, flow, gooey, step and blueprint.
-- `command-palette`: A window that finds and runs any command, with groups, lists inside lists and a hotkey, in five variations: default, gooey, cascade, spotlight and glass.
-- `breadcrumbs`: The way to where you are, with menus to the places beside it and a middle that folds away, in five variations: default, arrows, gooey, fold and glass.
-- `diff-viewer`: Old and new code side by side or in one column, with buttons to accept or reject each change, in five variations: default, cascade, slider, focus and glass.
-- `terminal-panel`: Terminal tabs with a prompt, colors, a history and a dot for what is still running, in five variations: default, type, crt, gooey and glass.
-- `problems-panel`: Errors and warnings by file, with filters and a button that fixes them, in five variations: default, tree, cards, gooey and glass.
-- `source-control`: Changed files to stage and commit, with branches, a message and a button that syncs, in five variations: default, cards, gooey, launch and glass.
-- `keyboard-shortcuts`: A list of shortcuts to search and to record anew, with a warning when two are the same, in five variations: default, keycaps, gooey, cards and glass.
-- `inspector`: A panel of numbers to pull, colors, sliders and switches for whatever is selected, in five variations: default, cards, tabs, gooey and glass.
-- `chat-thread`: A conversation with an AI that follows new words, with copy, retry, edit and votes, in five variations: default, gooey, minimal, glow and glass.
-- `thinking`: What an AI thinks before it answers, live and then folded into one line with the time it took, in five variations: default, peek, steps, gooey and glass.
-- `agent-plan`: The steps an AI is working through, with what is done, failed or next, in five variations: default, rail, gooey, focus and glass.
-- `permission-request`: A card that asks before an AI does something: once, always or not at all, in five variations: default, gooey, stamp, glow and glass.
-- `sources`: The sources of an answer, with numbers in the text that show each one, in five variations: default, stack, list, gooey and glass.
-- `context-meter`: How much of a model's memory, a budget or a plan is used, and what uses it, in five variations: default, bar, cells, liquid and gauge.
-- `voice-input`: A button that records your voice and moves with it, in five variations: default, line, gooey, rings and glass.
-- `kanban-board`: Columns of cards to drag with a pointer, a finger or the keyboard, in five variations: default, lanes, gooey, compact and glass.
-- `date-picker`: A calendar for one day or a range, with times, limits and full keyboard control, in five variations: default, gooey, flip, months and glass.
-- `charts`: Lines, bars, areas and donuts with a tooltip, a legend that hides series and a table, in five variations: default, soft, glow, sketch and glass.
-- `activity-timeline`: Who did what and when, by day, with more to open and older entries to load, in five variations: default, cards, sides, gooey and compact.
-- `calendar-schedule`: A day, week or month of events to drag, stretch and add, in five variations: default, solid, gooey, flip and glass.
-- `filter-builder`: Rules that find what you look for, with fields for text, numbers, dates and choices, in five variations: default, chips, sentence, gooey and glass.
-- `settings-panel`: Settings by section, with a bar that comes up to save or undo what changed, in five variations: default, page, cards, gooey and glass.
-- `account-switcher`: Shows who is signed in, and changes to another account or workspace, in five variations: default, gooey, stack, flip and glass.
-- `avatar-group`: People on top of each other with their status, and a list of those who don't fit, in five variations: default, spread, wave, gooey and rings.
-- `onboarding-tour`: Points at parts of a page one after the other, and says what they are for, in five variations: default, gooey, pulse, outline and glass.
-- `empty-state`: What shows where there is nothing yet, with a moving picture and a way to begin, in five variations: default, stack, gooey, orbit and grid.
-- `data-grid`: A table with columns to sort, stretch and hide, rows to find and pick, and cells to edit from the keyboard, in five variations: default, striped, cards, gooey and glass.
-- `json-viewer`: Data as a tree to fold, search and copy from, which lights up what has changed, in five variations: default, columns, raw, gooey and glass.
-- `gantt-chart`: Tasks as bars on a calendar to pull and stretch, with lines to what has to be done first, in five variations: default, milestones, compact, gooey and glass.
-- `pivot-table`: Raw rows added up by any two fields, which can be picked and swapped on the spot, in five variations: default, heatmap, bars, bubbles and glass.
-- `response-compare`: Two to four answers next to each other, to pick the better one without knowing who wrote it, in five variations: default, stacked, swipe, gooey and glass.
-- `prompt-library`: Prompts to search, star and fill in, each of which opens into a small form, in five variations: default, list, palette, gooey and glass.
-- `agent-runs`: AI agents that work at the same time, each with its steps, its time and a way to stop it, in five variations: default, cards, compact, gooey and glass.
-- `memory-manager`: What an AI remembers about somebody, to read, change, pin and forget, in five variations: default, chips, cards, gooey and glass.
-- `image-generator-panel`: A prompt with shapes and styles, and pictures that clear up out of a mist as they arrive, in five variations: default, filmstrip, focus, gooey and glass.
-- `block-editor`: A page made of blocks: type / for headings, lists, tasks, quotes and code, and pull blocks to move them, in five variations: default, outlined, document, gooey and glass.
-- `spreadsheet`: Cells with formulas, a selection that glides, a corner to fill from and copy and paste with other sheets, in five variations: default, minimal, dark, gooey and glass.
-- `file-manager`: Files and folders as a grid, a list or columns, to pull into folders, rename and delete, in five variations: default, cards, compact, gooey and glass.
-- `upload-queue`: Files on their way in a corner of the page, with how far they are and a second try for what failed, in five variations: default, stack, bar, gooey and glass.
-- `version-history`: Older versions of something to look at, play through and bring back, in five variations: default, slider, list, gooey and glass.
-- `find-and-replace`: A field that finds words in a text, jumps from hit to hit and replaces one or all of them, in five variations: default, popover, sidebar, gooey and glass.
-- `image-cropper`: A frame to pull over a picture, with shapes that it springs into, in five variations: default, circle, corners, gooey and glass.
-- `media-timeline`: Tracks with clips to move and trim, a line that plays along and ends that snap together, in five variations: default, compact, waveform, gooey and glass.
-- `comment-thread`: Pins on a picture or a page, each with a small conversation to answer and to settle, in five variations: default, sidebar, bubble, gooey and glass.
-- `live-cursors`: The pointers of everyone else on the page, with their names and what they write, in five variations: default, bubble, spotlight, gooey and glass.
-- `notification-center`: A bell with a number that opens a list to read, filter and push away, in five variations: default, panel, grouped, gooey and glass.
-- `share-dialog`: A window to invite people, say what each can do and copy the link, in five variations: default, popover, sheet, gooey and glass.
-- `mention-menu`: A text field that offers people while you type @, and keeps their names in one piece, in five variations: default, cards, compact, gooey and glass.
-- `video-call-grid`: The tiles of a call, which make room for each other and for whoever speaks, with its buttons, in five variations: default, speaker, floating, gooey and glass.
-- `app-sidebar`: The pages of an app in groups, with a mark that slides to the open one and a bar that folds to its icons, in five variations: default, icons, floating, gooey and glass.
-- `multi-step-wizard`: A long form in short pages that slide, which goes on once a page is right, in five variations: default, sidebar, progress, gooey and glass.
-- `api-key-manager`: Keys for an API to make, copy once and take back, in five variations: default, cards, compact, gooey and glass.
-- `usage-meter`: How much of a plan is used, with bars that turn yellow and red before something runs out, in five variations: default, rings, stacked, gooey and glass.
-- `incident-status-page`: Whether everything works, how it was in the last weeks and what went wrong, in five variations: default, list, map, gooey and glass.
 - `aurora`: Northern lights hanging in folds over a night sky, in seven color variants, four patterns, three looks and four animations.
 - `nebula`: Clouds of glowing gas between the stars, in seven color variants, four patterns, three looks and four animations.
 - `caustics`: Sunlight dancing on the floor of a pool, in seven color variants, four patterns, three looks and four animations.
@@ -164,11 +92,21 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `vinyl`: A record in the dark with one lamp shining across its grooves, in seven color variants, four patterns, three looks and four animations.
 - `galaxy`: A spiral galaxy with a glowing core and dark dust along its arms, in seven color variants, four patterns, three looks and four animations.
 - `glass-grid`: A wall of thick glass tiles with a line of light moving behind it, in seven color variants, four patterns, three looks and four animations.
+- `carousel`: Slides that move with your finger all the way and carry on after a flick, in five variations: coverflow, deck, wheel, tunnel and parallax.
+- `image-compare`: Two pictures on top of each other with an edge to pull across them, in five variations: bend, line, lens, blinds and pixels.
+- `live-island`: A small dark pill for what is going on right now, such as a timer, a song or a delivery, which opens into a panel, in five variations: pill, gooey, notch, ring and stack.
+- `wheel-picker`: Columns to spin with a finger, the mouse wheel or the keys, for a time, a date or a size, in five variations: drum, flat, lens, tape and gooey.
+- `reaction-picker`: A button that offers a few emoji and takes the chosen one in as it flies over, in five variations: bar, arc, gooey, balloons and chips.
+- `folder`: A folder that lets its photos and papers out when you press it, in five variations: folder, envelope, glass, box and sleeve.
+- `scratch-card`: Something hidden below a cover that you rub, wipe, peel or tear off, in five variations: foil, frost, ink, peel and tear.
+- `rating`: A rating to give by a press, a pull or the keys, or only to show, in five variations: stars, face, gooey, bars and coins.
+- `decode-text`: A line that deciphers itself, whenever its words change or it is pointed at, in five variations: cipher, rain, redact, glitch and pixel.
+- `text-link`: A link whose words answer when it is pointed at or focused, in five variations: roll, draw, flood, arrow and strip.
 - `mei-icons`: Icons as components, with a size and a color.
 - `mei-logos`: Logos as components, in any color or in their brand's own.
 - `window-light`: Low sun through a window, landing on a dark wall, in seven color variants, four patterns, three looks and four animations.
 - `ripple`: Rings on dark still water that bend the reflection of one lamp, in seven color variants, four patterns, three looks and four animations.
-- `curtain`: A heavy stage curtain under one spotlight, in seven color variants, four patterns, three looks and four animations.
+- `curtain`: A heavy stage curtain under one spotlight, in eight color variants, four patterns, three looks and four animations.
 - `brushed-metal`: Brushed metal with light that breaks along its fine lines, in seven color variants, four patterns, three looks and four animations.
 - `neon`: Bent neon tubes that light up the wall behind them, in seven color variants, four patterns, three looks and four animations.
 - `wet-asphalt`: City lights on a wet road of real asphalt at night, in seven color variants, four patterns, three looks and four animations.
@@ -182,16 +120,28 @@ For shadcn projects on Tailwind v4 that use the Radix base (`npx shadcn@latest i
 - `laser`: A flat sheet of laser light that cuts through smoke, in seven color variants, four patterns, three looks and four animations.
 - `fiber-optics`: A spray of fine glass fibers with glowing tips, in seven color variants, four patterns, three looks and four animations.
 - `plasma`: Electric arcs that crackle through the dark, in seven color variants, four patterns, three looks and four animations.
-- `magnet`: Iron filings that line up around the poles of a magnet, in seven color variants, four patterns, three looks and four animations.
 - `silicon`: The fine circuits of a chip that change color under a lamp, in seven color variants, four patterns, three looks and four animations.
 - `mirror-ball`: A mirror ball that throws spots of light on the wall, in seven color variants, four patterns, three looks and four animations.
 - `dither-cloud`: Banks of clouds drawn in dithered dots, lit by a low sun, in seven color variants, four patterns, three looks and four animations.
-- `dither-knot`: A thick knot that turns in the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.
-- `dither-drape`: Heavy cloth in deep folds, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.
-- `dither-ribbon`: Wide ribbons that twist through the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.
-- `ascii-helix`: DNA made of characters, with its strands joined by the letters A, T, C and G, in seven color variants, four patterns, three looks and four animations.
-- `ascii-tree`: A tree made of characters that sways and loses its petals, in seven color variants, four patterns, three looks and four animations.
+- `dither-knot`: A thick knot that turns in the dark, shaded in dithered dots, in eight color variants, four patterns, three looks and four animations.
+- `dither-drape`: Heavy cloth in deep folds, shaded in dithered dots, in eight color variants, four patterns, three looks and four animations.
+- `dither-ribbon`: Wide ribbons that twist through the dark, shaded in dithered dots, in eight color variants, four patterns, three looks and four animations.
+- `ascii-helix`: DNA made of characters, with its strands joined by the letters A, T, C and G, in eight color variants, four patterns, three looks and four animations.
+- `ascii-tree`: A tree made of characters that sways and loses its petals, in eight color variants, four patterns, three looks and four animations.
 - `ascii-city`: A city at night made of characters, with lit windows that mirror in the water, in seven color variants, four patterns, three looks and four animations.
+- `hold-button`: A button for what can't be undone, which only acts when it is held long enough, in five variations: fill, ring, press, count and scan.
+- `flip-button`: A button or link that turns to show its other side, such as a price, in five variations: cube, coin, blinds, peel and door.
+- `vanish-button`: A delete button that destroys itself and leaves an undo that runs out, in four variations: dust, shred, crumple and suck.
+- `submit-button`: A button that turns into its own progress and then into the answer, sent or failed, in four variations: ring, bar, gooey and steps.
+- `undo-bar`: A bar that lets people take back what they just did while its time runs out, in four variations: ring, fuse, gooey and drain.
+- `save-bar`: A bar that comes up while something is unsaved and shakes when someone tries to leave, in four variations: bar, island, gooey and stack.
+- `poll`: One question whose results grow out of your vote, in four variations: bars, split, jars and dots.
+- `pull-to-refresh`: A list to pull down for the news, with something that answers to every pixel, in four variations: drop, string, coil and dial.
+- `password-field`: A field for a new password that shows how good it is while you type, in four variations: bars, lock, gooey and outline.
+- `tag-input`: A field that turns the words you type into tags, in four variations: chips, gooey, stack and labels.
+- `time-picker`: A time of day, chosen by its place in the day instead of by typing, in four variations: clock, sun, tape and gooey.
+- `radio-cards`: One out of a few, each on a card with room to say what it is, in four variations: hop, gooey, hand and open.
+- `amount-input`: A sum of money in large digits that move as you type, in four variations: pop, keypad, coins and gooey.
 
 ## License
 

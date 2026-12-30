@@ -11,6 +11,7 @@ export const asciiTreeColors = {
   frost: ["#05080B", "#3F627C", "#9FD0EC", "#FAFEFF"],
   mono: ["#070708", "#4A4C53", "#A9ACB4", "#FFFFFF"],
   paper: ["#F8F5F3", "#E3AFBC", "#B4536F", "#3A2028"],
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
 };
 /** The characters of each look, from faint to heavy. */
 export const asciiTreeCharacters = { letters: " .,:;-~=+*xoXO#%&@", code: "01", blocks: " ░▒▓█" };

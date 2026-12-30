@@ -11,6 +11,7 @@ export const asciiHelixColors = {
   coral: ["#0A0606", "#8E2F2A", "#FF8F74", "#FFF4EE"],
   mono: ["#070708", "#4A4C53", "#A9ACB4", "#FFFFFF"],
   paper: ["#F5F7F6", "#A9C4BC", "#3F8876", "#0F3A31"],
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
 };
 /** The characters of each look, from faint to heavy. */
 export const asciiHelixCharacters = { letters: " .,:;-~=+*xoXO#%&@", code: "01", blocks: " ░▒▓█" };

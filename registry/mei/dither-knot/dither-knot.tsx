@@ -11,6 +11,7 @@ export const ditherKnotColors = {
   ruby: ["#0A0406", "#9C1236", "#FF7F8E", "#FFF1EE"],
   mono: ["#060607", "#45474D", "#B4B7BE", "#FFFFFF"],
   paper: ["#F6F5F1", "#C9C6BE", "#7A7670", "#1C1B1A"],
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
 };
 const patterns = ["trefoil", "star", "links", "band"] as const;
 const looks = ["pixels", "dots", "lines"] as const;

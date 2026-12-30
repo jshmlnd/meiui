@@ -11,6 +11,7 @@ export const ditherDrapeColors = {
   mauve: ["#090610", "#5E2F86", "#DE9BE8", "#FFF5FF"],
   mono: ["#060607", "#45474D", "#B4B7BE", "#FFFFFF"],
   linen: ["#F7F5F0", "#D8CFC0", "#A08E7A", "#4A3D33"],
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
 };
 const patterns = ["gathered", "hung", "wound", "pleats"] as const;
 const looks = ["pixels", "dots", "lines"] as const;

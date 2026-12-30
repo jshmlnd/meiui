@@ -4,13 +4,14 @@ import * as React from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { MaterialLayer, materialStyles, type CardMaterial } from "@/registry/mei/pricing-card/card-material";
 import { GlowLayer, glowPalettes, glowStyle, type GlowTone } from "@/registry/mei/stat-card/card-glow";
 
 export type BillingPeriod = "monthly" | "yearly";
 
 export type PricingCtaVariant = "solid" | "outline" | "ghost";
 
-export type PricingTheme = "default" | "light" | "gradient" | "glass" | GlowTone;
+export type PricingTheme = "default" | "light" | "gradient" | "glass" | GlowTone | CardMaterial;
 
 // light and dark palettes the themed cards pin, so they look the same on any page theme
 const lightTokens = {
@@ -22,6 +23,7 @@ const darkTokens = {
   "--muted-foreground": "#a3a3a3", "--border": "rgb(255 255 255 / 0.14)", "--primary": "#fafafa", "--primary-foreground": "#0a0a0a",
 };
 const isGlow = (theme: PricingTheme): theme is GlowTone => theme in glowPalettes;
+const isMaterial = (theme: PricingTheme): theme is CardMaterial => theme in materialStyles;
 const themeStyle = (theme: PricingTheme, accent: string): React.CSSProperties | undefined =>
   ({
     default: undefined,
@@ -41,6 +43,7 @@ const themeStyle = (theme: PricingTheme, accent: string): React.CSSProperties | 
     ember: glowStyle,
     lime: glowStyle,
     iris: glowStyle,
+    ...materialStyles,
   })[theme] as React.CSSProperties | undefined;
 
 const ctaStyles: Record<PricingCtaVariant, string> = {
@@ -94,7 +97,7 @@ export function PricingCard({
   priceSuffix?: string;
   /** Any CSS color: the savings badge and the yearly-extra check marks. */
   accent?: string;
-  /** Card palette: the page theme, always light, an accent-tinted dark gradient, frosted glass, or a grainy ember, lime or iris glow. */
+  /** Card palette: the page theme, always light, an accent-tinted dark gradient, frosted glass, a grainy ember, lime or iris glow, or a material lit by the pointer: brushed silver, polished gold or cut diamond. */
   theme?: PricingTheme;
   /** Replaces the check mark in front of the regular features. */
   featureIcon?: React.ReactNode;
@@ -127,6 +130,7 @@ export function PricingCard({
   return (
     <div style={themeStyle(theme, accent)} className={cn("relative isolate flex w-72 flex-col rounded-3xl bg-card p-2 text-card-foreground shadow-xl shadow-black/40 ring-1 ring-border", className)}>
       {isGlow(theme) && <GlowLayer tone={theme} />}
+      {isMaterial(theme) && <MaterialLayer material={theme} />}
       {showToggle && (
       <div role="radiogroup" aria-label="Billing period" className="grid grid-cols-2 rounded-2xl bg-muted p-1">
         {(["monthly", "yearly"] as const).map((v) => {
@@ -147,7 +151,7 @@ export function PricingCard({
               {selected && (
                 <motion.div
                   layoutId={`${id}-pill`}
-                  className="absolute inset-0 rounded-xl bg-foreground/15 shadow-sm"
+                  className={cn("absolute inset-0 rounded-xl shadow-sm", isMaterial(theme) ? "bg-white/60" : "bg-foreground/15")}
                   transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 32 }}
                 />
               )}
@@ -159,7 +163,7 @@ export function PricingCard({
       )}
 
       {/* grows, so in a row of equally tall cards the buttons line up */}
-      <div className="flex-1 px-3 pt-4">
+      <div className={cn("flex-1 px-3 pt-4", isMaterial(theme) && "[text-shadow:0_1px_0_rgb(255_255_255/0.35)]")}>
         <div className="flex items-center justify-between">
           <span className="text-base font-semibold">{plan}</span>
           <AnimatePresence>
@@ -170,7 +174,7 @@ export function PricingCard({
                 exit={{ opacity: 0 }}
                 transition={fade}
                 className="rounded-full px-3 py-1 text-xs font-medium"
-                style={{ color: accent, backgroundColor: `color-mix(in oklab, ${accent} 15%, ${isGlow(theme) ? "rgb(11 11 13 / 0.5)" : "transparent"})` }}
+                style={{ color: accent, backgroundColor: `color-mix(in oklab, ${accent} 15%, ${isMaterial(theme) ? "#0b0b0d" : isGlow(theme) ? "rgb(11 11 13 / 0.5)" : "transparent"})` }}
               >
                 {savingsLabel}
               </motion.span>

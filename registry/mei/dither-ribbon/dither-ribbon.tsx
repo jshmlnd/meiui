@@ -11,6 +11,7 @@ export const ditherRibbonColors = {
   iris: ["#070512", "#5B34C8", "#C9A6FF", "#FFF8FF"],
   mono: ["#060607", "#45474D", "#B4B7BE", "#FFFFFF"],
   porcelain: ["#F7F7F5", "#BFC8DA", "#6F80A6", "#1E2B4A"],
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
 };
 const patterns = ["swing", "braid", "twist", "fan"] as const;
 const looks = ["pixels", "dots", "lines"] as const;

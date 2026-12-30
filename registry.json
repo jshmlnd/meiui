@@ -76,6 +76,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/mei/pricing-card/card-material.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/mei/stat-card/card-glow.tsx",
           "type": "registry:component"
         },
@@ -1805,3080 +1809,6 @@
       ]
     },
     {
-      "name": "menu-buttons",
-      "type": "registry:component",
-      "title": "Menu Buttons",
-      "description": "The row of menus at the top of an app, such as File, Edit and View, in five variations: gliding, gooey, cascading, glass, or folded into one button.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/menu-buttons/menu-buttons.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "title-bar",
-      "type": "registry:component",
-      "title": "Title Bar",
-      "description": "The bar at the top of an app window, with a title that rolls to the next one and Windows or Mac buttons, in four variations: flat, a search box, floating islands and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/title-bar/title-bar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "activity-bar",
-      "type": "registry:component",
-      "title": "Activity Bar",
-      "description": "The column of icons at the edge of an app that switches between its views, with badges and names, in five variations: line, fill, gooey, magnify and expand.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/activity-bar/activity-bar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "file-tree",
-      "type": "registry:component",
-      "title": "File Tree",
-      "description": "Files and folders to open and look through with the mouse or keyboard, with icons per file type and change marks, in four variations: default, lines, cascade and gooey.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/file-tree/file-tree.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "editor-tab",
-      "type": "registry:component",
-      "title": "Editor Tab",
-      "description": "Tabs of files over Microsoft's Monaco Editor, the one in VS Code, to edit, drag around, save and close, in four variations: default, notch, pill and gooey.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react",
-        "@monaco-editor/react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/editor-tab/editor-tab.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "text-input",
-      "type": "registry:component",
-      "title": "Text Input",
-      "description": "One line of text with a label, a hint or an error, and a button that empties it, in five variations: ring, line, flood, a gliding caret and a spotlight.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/text-input/text-input.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "tabs",
-      "type": "registry:component",
-      "title": "Tabs",
-      "description": "Tabs whose panel slides the way you went and springs to its new height, in five variations: pill, underline, gooey, folder and vertical.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/tabs/tabs.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "message-prompt-box",
-      "type": "registry:component",
-      "title": "Message & Prompt Box",
-      "description": "Chat messages whose words fade in as an answer comes, and the box to write the next one with files and a stop button, in five variations: default, gooey, minimal, glow and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/message-prompt-box/message-prompt-box.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "ai-model-picker",
-      "type": "registry:component",
-      "title": "AI Model Picker",
-      "description": "A button that shows the chosen AI model and opens the others, grouped by maker and searchable, in four variations: list, gooey, cards and a drum to turn.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react",
-        "cmdk"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/ai-model-picker/ai-model-picker.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "status-bar",
-      "type": "registry:component",
-      "title": "Status Bar",
-      "description": "The thin bar along the bottom of an app, whose labels roll over when they change, in five variations: default, wave, gooey, islands and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/status-bar/status-bar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "confirm-dialog",
-      "type": "registry:component",
-      "title": "Confirm Dialog",
-      "description": "Asks before something happens, waits while it does and says so when it fails, in five variations: default, gooey, hold, flip and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/confirm-dialog/confirm-dialog.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "multi-line-text-field",
-      "type": "registry:component",
-      "title": "Multi-line Text Field",
-      "description": "Room for more than one line, which grows as you type and counts your letters, in five variations: ring, line, a drawn outline, ruled paper and a spotlight.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/multi-line-text-field/multi-line-text-field.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "resizable-split-panels",
-      "type": "registry:component",
-      "title": "Resizable Split Panels",
-      "description": "Panels with dividers to pull with the mouse, a finger or the arrow keys, in five variations: default, grip, gooey, elastic and cards.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/resizable-split-panels/resizable-split-panels.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "list",
-      "type": "registry:component",
-      "title": "List",
-      "description": "Sections that open and close on their own, so any number can be open at once, in five variations: default, cards, rail, gooey and fold.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/list/list.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "tool-call-card",
-      "type": "registry:component",
-      "title": "Tool-call Card",
-      "description": "One tool an AI called in a chat: how it is going, a question when it needs your OK, and what went in and came out once you open it, in five variations: default, inline, gooey, glow and steps.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/tool-call-card/tool-call-card.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-ink/code-ink.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "markdown",
-      "type": "registry:component",
-      "title": "Markdown",
-      "description": "Markdown as components, safe for text you did not write and shown while an AI answer still comes in, in five variations: default, article, fold, cards and terminal.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "marked",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/markdown/markdown.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-ink/code-ink.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-rendering/code-rendering.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "code-rendering",
-      "type": "registry:component",
-      "title": "Code Rendering",
-      "description": "Code with colors, line numbers, marked lines and a copy button, in five variations: default, cascade, typed out, focus and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/code-rendering/code-rendering.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-ink/code-ink.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "node-graph",
-      "type": "registry:component",
-      "title": "Node Graph",
-      "description": "Nodes joined by lines that people can edit: drag, join, rename, add, delete, undo, move around and zoom, in five variations: default, flow, gooey, step and blueprint.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/node-graph/node-graph.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "command-palette",
-      "type": "registry:component",
-      "title": "Command Palette",
-      "description": "A window that finds and runs any command, with groups, lists inside lists and a hotkey, in five variations: default, gooey, cascade, spotlight and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react",
-        "cmdk"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/command-palette/command-palette.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "breadcrumbs",
-      "type": "registry:component",
-      "title": "Breadcrumbs",
-      "description": "The way to where you are, with menus to the places beside it and a middle that folds away, in five variations: default, arrows, gooey, fold and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/breadcrumbs/breadcrumbs.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "diff-viewer",
-      "type": "registry:component",
-      "title": "Diff Viewer",
-      "description": "Old and new code side by side or in one column, with buttons to accept or reject each change, in five variations: default, cascade, slider, focus and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/diff-viewer/diff-viewer.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-ink/code-ink.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/diff-viewer/diff.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fit-width/use-width.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "terminal-panel",
-      "type": "registry:component",
-      "title": "Terminal Panel",
-      "description": "Terminal tabs with a prompt, colors, a history and a dot for what is still running, in five variations: default, type, crt, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/terminal-panel/terminal-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "problems-panel",
-      "type": "registry:component",
-      "title": "Problems Panel",
-      "description": "Errors and warnings by file, with filters and a button that fixes them, in five variations: default, tree, cards, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/problems-panel/problems-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "source-control",
-      "type": "registry:component",
-      "title": "Source Control",
-      "description": "Changed files to stage and commit, with branches, a message and a button that syncs, in five variations: default, cards, gooey, launch and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/source-control/source-control.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "keyboard-shortcuts",
-      "type": "registry:component",
-      "title": "Keyboard Shortcuts",
-      "description": "A list of shortcuts to search and to record anew, with a warning when two are the same, in five variations: default, keycaps, gooey, cards and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/keyboard-shortcuts/keyboard-shortcuts.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "inspector",
-      "type": "registry:component",
-      "title": "Inspector",
-      "description": "A panel of numbers to pull, colors, sliders and switches for whatever is selected, in five variations: default, cards, tabs, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/inspector/inspector.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "chat-thread",
-      "type": "registry:component",
-      "title": "Chat Thread",
-      "description": "A conversation with an AI that follows new words, with copy, retry, edit and votes, in five variations: default, gooey, minimal, glow and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/chat-thread/chat-thread.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/message-prompt-box/message-prompt-box.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "thinking",
-      "type": "registry:component",
-      "title": "Thinking",
-      "description": "What an AI thinks before it answers, live and then folded into one line with the time it took, in five variations: default, peek, steps, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/thinking/thinking.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "agent-plan",
-      "type": "registry:component",
-      "title": "Agent Plan",
-      "description": "The steps an AI is working through, with what is done, failed or next, in five variations: default, rail, gooey, focus and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/agent-plan/agent-plan.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "permission-request",
-      "type": "registry:component",
-      "title": "Permission Request",
-      "description": "A card that asks before an AI does something: once, always or not at all, in five variations: default, gooey, stamp, glow and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/permission-request/permission-request.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-ink/code-ink.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "sources",
-      "type": "registry:component",
-      "title": "Sources",
-      "description": "The sources of an answer, with numbers in the text that show each one, in five variations: default, stack, list, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/sources/sources.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "context-meter",
-      "type": "registry:component",
-      "title": "Context Meter",
-      "description": "How much of a model's memory, a budget or a plan is used, and what uses it, in five variations: default, bar, cells, liquid and gauge.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/context-meter/context-meter.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "voice-input",
-      "type": "registry:component",
-      "title": "Voice Input",
-      "description": "A button that records your voice and moves with it, in five variations: default, line, gooey, rings and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/voice-input/voice-input.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "kanban-board",
-      "type": "registry:component",
-      "title": "Kanban Board",
-      "description": "Columns of cards to drag with a pointer, a finger or the keyboard, in five variations: default, lanes, gooey, compact and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/kanban-board/kanban-board.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "date-picker",
-      "type": "registry:component",
-      "title": "Date Picker",
-      "description": "A calendar for one day or a range, with times, limits and full keyboard control, in five variations: default, gooey, flip, months and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/date-picker/date-picker.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/dates/dates.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "charts",
-      "type": "registry:component",
-      "title": "Charts",
-      "description": "Lines, bars, areas and donuts with a tooltip, a legend that hides series and a table, in five variations: default, soft, glow, sketch and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/charts/charts.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "activity-timeline",
-      "type": "registry:component",
-      "title": "Activity Timeline",
-      "description": "Who did what and when, by day, with more to open and older entries to load, in five variations: default, cards, sides, gooey and compact.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/activity-timeline/activity-timeline.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "calendar-schedule",
-      "type": "registry:component",
-      "title": "Calendar Schedule",
-      "description": "A day, week or month of events to drag, stretch and add, in five variations: default, solid, gooey, flip and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/calendar-schedule/calendar-schedule.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/dates/dates.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fit-width/use-width.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "filter-builder",
-      "type": "registry:component",
-      "title": "Filter Builder",
-      "description": "Rules that find what you look for, with fields for text, numbers, dates and choices, in five variations: default, chips, sentence, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/filter-builder/filter-builder.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "settings-panel",
-      "type": "registry:component",
-      "title": "Settings Panel",
-      "description": "Settings by section, with a bar that comes up to save or undo what changed, in five variations: default, page, cards, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/settings-panel/settings-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "account-switcher",
-      "type": "registry:component",
-      "title": "Account Switcher",
-      "description": "Shows who is signed in, and changes to another account or workspace, in five variations: default, gooey, stack, flip and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/account-switcher/account-switcher.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "avatar-group",
-      "type": "registry:component",
-      "title": "Avatar Group",
-      "description": "People on top of each other with their status, and a list of those who don't fit, in five variations: default, spread, wave, gooey and rings.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/avatar-group/avatar-group.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "onboarding-tour",
-      "type": "registry:component",
-      "title": "Onboarding Tour",
-      "description": "Points at parts of a page one after the other, and says what they are for, in five variations: default, gooey, pulse, outline and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/onboarding-tour/onboarding-tour.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "empty-state",
-      "type": "registry:component",
-      "title": "Empty State",
-      "description": "What shows where there is nothing yet, with a moving picture and a way to begin, in five variations: default, stack, gooey, orbit and grid.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/empty-state/empty-state.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "data-grid",
-      "type": "registry:component",
-      "title": "Data Grid",
-      "description": "A table with columns to sort, stretch and hide, rows to find and pick, and cells to edit from the keyboard, in five variations: default, striped, cards, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/data-grid/data-grid.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/animated-checkbox/animated-checkbox.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-menu/app-menu.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/follow/follow.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "json-viewer",
-      "type": "registry:component",
-      "title": "JSON Viewer",
-      "description": "Data as a tree to fold, search and copy from, which lights up what has changed, in five variations: default, columns, raw, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/json-viewer/json-viewer.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/code-ink/code-ink.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "gantt-chart",
-      "type": "registry:component",
-      "title": "Gantt Chart",
-      "description": "Tasks as bars on a calendar to pull and stretch, with lines to what has to be done first, in five variations: default, milestones, compact, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/gantt-chart/gantt-chart.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/dates/dates.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/follow/follow.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "pivot-table",
-      "type": "registry:component",
-      "title": "Pivot Table",
-      "description": "Raw rows added up by any two fields, which can be picked and swapped on the spot, in five variations: default, heatmap, bars, bubbles and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/pivot-table/pivot-table.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "response-compare",
-      "type": "registry:component",
-      "title": "Response Compare",
-      "description": "Two to four answers next to each other, to pick the better one without knowing who wrote it, in five variations: default, stacked, swipe, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/response-compare/response-compare.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "prompt-library",
-      "type": "registry:component",
-      "title": "Prompt Library",
-      "description": "Prompts to search, star and fill in, each of which opens into a small form, in five variations: default, list, palette, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/prompt-library/prompt-library.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "agent-runs",
-      "type": "registry:component",
-      "title": "Agent Runs",
-      "description": "AI agents that work at the same time, each with its steps, its time and a way to stop it, in five variations: default, cards, compact, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/agent-runs/agent-runs.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/roll/roll.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "memory-manager",
-      "type": "registry:component",
-      "title": "Memory Manager",
-      "description": "What an AI remembers about somebody, to read, change, pin and forget, in five variations: default, chips, cards, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/memory-manager/memory-manager.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/roll/roll.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "image-generator-panel",
-      "type": "registry:component",
-      "title": "Image Generator Panel",
-      "description": "A prompt with shapes and styles, and pictures that clear up out of a mist as they arrive, in five variations: default, filmstrip, focus, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/image-generator-panel/image-generator-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "block-editor",
-      "type": "registry:component",
-      "title": "Block Editor",
-      "description": "A page made of blocks: type / for headings, lists, tasks, quotes and code, and pull blocks to move them, in five variations: default, outlined, document, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/block-editor/block-editor.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/animated-checkbox/animated-checkbox.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-menu/app-menu.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "spreadsheet",
-      "type": "registry:component",
-      "title": "Spreadsheet",
-      "description": "Cells with formulas, a selection that glides, a corner to fill from and copy and paste with other sheets, in five variations: default, minimal, dark, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/spreadsheet/spreadsheet.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/spreadsheet/formula.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "file-manager",
-      "type": "registry:component",
-      "title": "File Manager",
-      "description": "Files and folders as a grid, a list or columns, to pull into folders, rename and delete, in five variations: default, cards, compact, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/file-manager/file-manager.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-menu/app-menu.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-dropzone/file-utils.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/follow/follow.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "upload-queue",
-      "type": "registry:component",
-      "title": "Upload Queue",
-      "description": "Files on their way in a corner of the page, with how far they are and a second try for what failed, in five variations: default, stack, bar, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/upload-queue/upload-queue.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-dropzone/file-utils.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/file-icon/file-icon.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/roll/roll.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "version-history",
-      "type": "registry:component",
-      "title": "Version History",
-      "description": "Older versions of something to look at, play through and bring back, in five variations: default, slider, list, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/version-history/version-history.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "find-and-replace",
-      "type": "registry:component",
-      "title": "Find and Replace",
-      "description": "A field that finds words in a text, jumps from hit to hit and replaces one or all of them, in five variations: default, popover, sidebar, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/find-and-replace/find-and-replace.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/roll/roll.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "image-cropper",
-      "type": "registry:component",
-      "title": "Image Cropper",
-      "description": "A frame to pull over a picture, with shapes that it springs into, in five variations: default, circle, corners, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/image-cropper/image-cropper.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/follow/follow.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "media-timeline",
-      "type": "registry:component",
-      "title": "Media Timeline",
-      "description": "Tracks with clips to move and trim, a line that plays along and ends that snap together, in five variations: default, compact, waveform, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/media-timeline/media-timeline.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/follow/follow.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "comment-thread",
-      "type": "registry:component",
-      "title": "Comment Thread",
-      "description": "Pins on a picture or a page, each with a small conversation to answer and to settle, in five variations: default, sidebar, bubble, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/comment-thread/comment-thread.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "live-cursors",
-      "type": "registry:component",
-      "title": "Live Cursors",
-      "description": "The pointers of everyone else on the page, with their names and what they write, in five variations: default, bubble, spotlight, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/live-cursors/live-cursors.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "notification-center",
-      "type": "registry:component",
-      "title": "Notification Center",
-      "description": "A bell with a number that opens a list to read, filter and push away, in five variations: default, panel, grouped, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/notification-center/notification-center.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/roll/roll.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "share-dialog",
-      "type": "registry:component",
-      "title": "Share Dialog",
-      "description": "A window to invite people, say what each can do and copy the link, in five variations: default, popover, sheet, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/share-dialog/share-dialog.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/pop-panel/pop-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "mention-menu",
-      "type": "registry:component",
-      "title": "Mention Menu",
-      "description": "A text field that offers people while you type @, and keeps their names in one piece, in five variations: default, cards, compact, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/mention-menu/mention-menu.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "video-call-grid",
-      "type": "registry:component",
-      "title": "Video Call Grid",
-      "description": "The tiles of a call, which make room for each other and for whoever speaks, with its buttons, in five variations: default, speaker, floating, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/video-call-grid/video-call-grid.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/avatar/avatar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "app-sidebar",
-      "type": "registry:component",
-      "title": "App Sidebar",
-      "description": "The pages of an app in groups, with a mark that slides to the open one and a bar that folds to its icons, in five variations: default, icons, floating, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/app-sidebar/app-sidebar.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "multi-step-wizard",
-      "type": "registry:component",
-      "title": "Multi-step Wizard",
-      "description": "A long form in short pages that slide, which goes on once a page is right, in five variations: default, sidebar, progress, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/multi-step-wizard/multi-step-wizard.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "api-key-manager",
-      "type": "registry:component",
-      "title": "API Key Manager",
-      "description": "Keys for an API to make, copy once and take back, in five variations: default, cards, compact, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "radix-ui",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/api-key-manager/api-key-manager.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/confirm-dialog/confirm-dialog.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fields/fields.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/glide/glide.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/menu-panel/menu-panel.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "usage-meter",
-      "type": "registry:component",
-      "title": "Usage Meter",
-      "description": "How much of a plan is used, with bars that turn yellow and red before something runs out, in five variations: default, rings, stacked, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/usage-meter/usage-meter.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/roll/roll.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
-      "name": "incident-status-page",
-      "type": "registry:component",
-      "title": "Incident Status Page",
-      "description": "Whether everything works, how it was in the last weeks and what went wrong, in five variations: default, list, map, gooey and glass.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/incident-status-page/incident-status-page.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/app-look/app-look.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/fold/fold.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/goo/goo.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/incident-status-page/land.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/tint/tint.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "aurora",
       "type": "registry:component",
       "title": "Aurora",
@@ -5139,6 +2069,339 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Slides that move with your finger all the way and carry on after a flick, in five variations: coverflow, deck, wheel, tunnel and parallax.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/carousel/carousel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/follow/follow.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-compare",
+      "type": "registry:component",
+      "title": "Image Compare",
+      "description": "Two pictures on top of each other with an edge to pull across them, in five variations: bend, line, lens, blinds and pixels.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/image-compare/image-compare.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "live-island",
+      "type": "registry:component",
+      "title": "Live Island",
+      "description": "A small dark pill for what is going on right now, such as a timer, a song or a delivery, which opens into a panel, in five variations: pill, gooey, notch, ring and stack.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/live-island/live-island.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:component",
+      "title": "Wheel Picker",
+      "description": "Columns to spin with a finger, the mouse wheel or the keys, for a time, a date or a size, in five variations: drum, flat, lens, tape and gooey.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/wheel-picker/wheel-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/follow/follow.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reaction-picker",
+      "type": "registry:component",
+      "title": "Reaction Picker",
+      "description": "A button that offers a few emoji and takes the chosen one in as it flies over, in five variations: bar, arc, gooey, balloons and chips.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/reaction-picker/reaction-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "folder",
+      "type": "registry:component",
+      "title": "Folder",
+      "description": "A folder that lets its photos and papers out when you press it, in five variations: folder, envelope, glass, box and sleeve.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/folder/folder.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scratch-card",
+      "type": "registry:component",
+      "title": "Scratch Card",
+      "description": "Something hidden below a cover that you rub, wipe, peel or tear off, in five variations: foil, frost, ink, peel and tear.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/scratch-card/scratch-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "A rating to give by a press, a pull or the keys, or only to show, in five variations: stars, face, gooey, bars and coins.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/rating/rating.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "decode-text",
+      "type": "registry:component",
+      "title": "Decode Text",
+      "description": "A line that deciphers itself, whenever its words change or it is pointed at, in five variations: cipher, rain, redact, glitch and pixel.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/decode-text/decode-text.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-link",
+      "type": "registry:component",
+      "title": "Text Link",
+      "description": "A link whose words answer when it is pointed at or focused, in five variations: roll, draw, flood, arrow and strip.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/text-link/text-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "mei-icons",
       "type": "registry:component",
       "title": "Icons",
@@ -5220,7 +2483,7 @@
       "name": "curtain",
       "type": "registry:component",
       "title": "Curtain",
-      "description": "A heavy stage curtain under one spotlight, in seven color variants, four patterns, three looks and four animations.",
+      "description": "A heavy stage curtain under one spotlight, in eight color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5585,32 +2848,6 @@
       ]
     },
     {
-      "name": "magnet",
-      "type": "registry:component",
-      "title": "Magnet",
-      "description": "Iron filings that line up around the poles of a magnet, in seven color variants, four patterns, three looks and four animations.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/mei/magnet/magnet.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/shader-canvas.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/mei/shader-gradient/follow-pointer.ts",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "silicon",
       "type": "registry:component",
       "title": "Silicon",
@@ -5692,7 +2929,7 @@
       "name": "dither-knot",
       "type": "registry:component",
       "title": "Dither Knot",
-      "description": "A thick knot that turns in the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.",
+      "description": "A thick knot that turns in the dark, shaded in dithered dots, in eight color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5718,7 +2955,7 @@
       "name": "dither-drape",
       "type": "registry:component",
       "title": "Dither Drape",
-      "description": "Heavy cloth in deep folds, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.",
+      "description": "Heavy cloth in deep folds, shaded in dithered dots, in eight color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5744,7 +2981,7 @@
       "name": "dither-ribbon",
       "type": "registry:component",
       "title": "Dither Ribbon",
-      "description": "Wide ribbons that twist through the dark, shaded in dithered dots, in seven color variants, four patterns, three looks and four animations.",
+      "description": "Wide ribbons that twist through the dark, shaded in dithered dots, in eight color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5770,7 +3007,7 @@
       "name": "ascii-helix",
       "type": "registry:component",
       "title": "ASCII Helix",
-      "description": "DNA made of characters, with its strands joined by the letters A, T, C and G, in seven color variants, four patterns, three looks and four animations.",
+      "description": "DNA made of characters, with its strands joined by the letters A, T, C and G, in eight color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5796,7 +3033,7 @@
       "name": "ascii-tree",
       "type": "registry:component",
       "title": "ASCII Tree",
-      "description": "A tree made of characters that sways and loses its petals, in seven color variants, four patterns, three looks and four animations.",
+      "description": "A tree made of characters that sways and loses its petals, in eight color variants, four patterns, three looks and four animations.",
       "registryDependencies": [
         "utils"
       ],
@@ -5840,6 +3077,505 @@
         },
         {
           "path": "registry/mei/shader-gradient/follow-pointer.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold Button",
+      "description": "A button for what can't be undone, which only acts when it is held long enough, in five variations: fill, ring, press, count and scan.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/hold-button/hold-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flip-button",
+      "type": "registry:component",
+      "title": "Flip Button",
+      "description": "A button or link that turns to show its other side, such as a price, in five variations: cube, coin, blinds, peel and door.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/flip-button/flip-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vanish-button",
+      "type": "registry:component",
+      "title": "Vanish Button",
+      "description": "A delete button that destroys itself and leaves an undo that runs out, in four variations: dust, shred, crumple and suck.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/vanish-button/vanish-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "submit-button",
+      "type": "registry:component",
+      "title": "Submit Button",
+      "description": "A button that turns into its own progress and then into the answer, sent or failed, in four variations: ring, bar, gooey and steps.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/submit-button/submit-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "undo-bar",
+      "type": "registry:component",
+      "title": "Undo Bar",
+      "description": "A bar that lets people take back what they just did while its time runs out, in four variations: ring, fuse, gooey and drain.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/undo-bar/undo-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "save-bar",
+      "type": "registry:component",
+      "title": "Save Bar",
+      "description": "A bar that comes up while something is unsaved and shakes when someone tries to leave, in four variations: bar, island, gooey and stack.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/save-bar/save-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fit-width/use-width.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "poll",
+      "type": "registry:component",
+      "title": "Poll",
+      "description": "One question whose results grow out of your vote, in four variations: bars, split, jars and dots.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/poll/poll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:component",
+      "title": "Pull to Refresh",
+      "description": "A list to pull down for the news, with something that answers to every pixel, in four variations: drop, string, coil and dial.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/pull-to-refresh/pull-to-refresh.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/follow/follow.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:component",
+      "title": "Password Field",
+      "description": "A field for a new password that shows how good it is while you type, in four variations: bars, lock, gooey and outline.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/password-field/password-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "A field that turns the words you type into tags, in four variations: chips, gooey, stack and labels.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/tag-input/tag-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:component",
+      "title": "Time Picker",
+      "description": "A time of day, chosen by its place in the day instead of by typing, in four variations: clock, sun, tape and gooey.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react",
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/time-picker/time-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fields/fields.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/follow/follow.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/menu-panel/menu-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/roll/roll.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "radio-cards",
+      "type": "registry:component",
+      "title": "Radio Cards",
+      "description": "One out of a few, each on a card with room to say what it is, in four variations: hop, gooey, hand and open.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/radio-cards/radio-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/glide/glide.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "amount-input",
+      "type": "registry:component",
+      "title": "Amount Input",
+      "description": "A sum of money in large digits that move as you type, in four variations: pop, keypad, coins and gooey.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/mei/amount-input/amount-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/app-look/app-look.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/fold/fold.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/goo/goo.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/reduced-motion/use-reduced-motion.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/mei/tint/tint.ts",
           "type": "registry:component"
         }
       ]

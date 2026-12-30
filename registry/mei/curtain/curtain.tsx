@@ -7,10 +7,11 @@ export const curtainColors = {
   crimson: ["#070304", "#8E0F22", "#FF6A55", "#FFE6D2"],
   emerald: ["#020605", "#0A5A41", "#5FD9A2", "#F1FFE8"],
   midnight: ["#03040A", "#1A3596", "#7FA6FF", "#FFFFFF"],
-  plum: ["#060309", "#56207F", "#CF8CF0", "#FFEFFA"],
+  violet: ["#060309", "#56207F", "#CF8CF0", "#FFEFFA"],
   gold: ["#070502", "#7A4B0C", "#F0B652", "#FFF6DC"],
   graphite: ["#050506", "#3D4048", "#B4B8C2", "#FFFFFF"],
   ivory: ["#F7F1E6", "#DCCBB0", "#A0835F", "#5E4630"],
+  plum: ["#050608", "#71006B", "#B80075", "#FF0E76"],
 };
 const patterns = ["drape", "pleats", "parted", "gathered"] as const;
 const looks = ["velvet", "satin", "sheer"] as const;

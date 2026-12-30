@@ -5,6 +5,10 @@ import { useInView, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { followPointer, type Hand } from "@/registry/mei/shader-gradient/follow-pointer";
 
+/** The colors from the faintest characters to the heaviest. mono has none of its own and uses `color`. */
+export const asciiWavesThemes = { mono: [], plum: ["#71006B", "#B80075", "#FF0E76"] };
+
+export type AsciiWavesTheme = keyof typeof asciiWavesThemes;
 export type AsciiWavesVariant = "ascii" | "braille" | "lines" | "bars";
 
 export type AsciiWavesProps = {
@@ -12,7 +16,9 @@ export type AsciiWavesProps = {
   variant?: AsciiWavesVariant;
   /** Characters from faintest to heaviest, for the ascii variant. */
   characters?: string;
-  /** Any CSS color; follows the text color by default. */
+  /** One color, or a set that gets brighter toward the crests. Put a dark background behind plum. */
+  theme?: AsciiWavesTheme;
+  /** Any CSS color for the mono theme; follows the text color by default. */
   color?: string;
   /** Size of one character cell in px. */
   cellSize?: number;
@@ -65,7 +71,7 @@ function drawShape(pen: CanvasRenderingContext2D, variant: AsciiWavesVariant, v:
 }
 
 /** Slow waves drawn in ASCII characters, behind whatever you put inside. */
-export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color = "currentColor", cellSize = 16, waveSize = 560, amplitude = 1, interactive = true, speed = 1, children, className }: AsciiWavesProps) {
+export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", theme = "mono", color = "currentColor", cellSize = 16, waveSize = 560, amplitude = 1, interactive = true, speed = 1, children, className }: AsciiWavesProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const time = useRef(4); // starts mid-flow
@@ -116,7 +122,7 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
       pen.font = `700 ${cell * 0.85}px ${style.fontFamily}`;
       pen.textAlign = "center";
       pen.textBaseline = "middle";
-      pen.fillStyle = style.color;
+      const colors = asciiWavesThemes[theme];
       for (let turn = 0; turn < turns; turn++)
         for (let i = 0; i < tones; i++) {
           pen.save();
@@ -125,7 +131,8 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
           pen.clip();
           pen.translate(i * cell + Math.floor(cell / 2), turn * cell + Math.floor(cell / 2));
           pen.rotate((turn / TURNS) * Math.PI);
-          pen.globalAlpha = variant === "ascii" ? 0.3 + (0.7 * (i + 1)) / tones : 0.2 + (0.8 * i) / (tones - 1);
+          pen.fillStyle = colors[Math.floor((i * colors.length) / tones)] ?? style.color;
+          pen.globalAlpha = colors.length ? 1 : variant === "ascii" ? 0.3 + (0.7 * (i + 1)) / tones : 0.2 + (0.8 * i) / (tones - 1);
           if (variant === "ascii") pen.fillText(glyphs[i], 0, 0);
           else drawShape(pen, variant, i / (tones - 1), cell);
           pen.restore();
@@ -144,8 +151,8 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
     const ro = new ResizeObserver(build);
     ro.observe(box);
     // theme switches usually flip a class or attribute on <html>, which can change the color
-    const theme = new MutationObserver(build);
-    theme.observe(document.documentElement, { attributes: true });
+    const page = new MutationObserver(build);
+    page.observe(document.documentElement, { attributes: true });
 
     let frame = 0;
     const listening = new AbortController();
@@ -164,11 +171,11 @@ export function AsciiWaves({ variant = "ascii", characters = " .:-+*=%@#", color
     }
     return () => {
       ro.disconnect();
-      theme.disconnect();
+      page.disconnect();
       cancelAnimationFrame(frame);
       listening.abort();
     };
-  }, [variant, characters, color, cellSize, waveSize, amplitude, interactive, speed, reduce, inView]);
+  }, [variant, characters, theme, color, cellSize, waveSize, amplitude, interactive, speed, reduce, inView]);
 
   return (
     <div className={cn("relative isolate overflow-hidden", className)}>

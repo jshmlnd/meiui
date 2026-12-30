@@ -3,6 +3,7 @@
 import { ShaderCanvas } from "@/registry/mei/shader-gradient/shader-canvas";
 
 export const shaderRayColors = {
+  plum: ["#71006B", "#B80075", "#71006B", "#FF0E76"],
   violet: ["#2B1BD6", "#4A1DF7", "#7B6CFF", "#6A1CFF"],
   sunset: ["#FF3D6E", "#FF6A3D", "#FFB347", "#FF5C8A"],
   ocean: ["#0B5CFF", "#1FA2FF", "#6FE3FF", "#2563EB"],
@@ -60,7 +61,7 @@ vec3 shade(vec2 px) {
 }`;
 
 /** A fan of colored light slowly sweeping down, behind whatever you put inside. */
-export function ShaderRay({ variant = "violet", colors = shaderRayColors[variant], background = "#010005", origin = 0.5, spread = 65, rays = 14, reach = 1.1, grain = 0.5, interactive = true, speed, children, className }: ShaderRayProps) {
+export function ShaderRay({ variant = "plum", colors = shaderRayColors[variant], background = "#050608", origin = 0.5, spread = 65, rays = 14, reach = 1.1, grain = 0.5, interactive = true, speed, children, className }: ShaderRayProps) {
   return (
     <ShaderCanvas shade={shade} colors={colors} values={{ backdrop: background, origin, spread: (Math.max(1, spread) * Math.PI) / 180, rays, reach: Math.max(0.05, reach), grain }} pointer={interactive} speed={speed} background={background} className={className}>
       {children}
